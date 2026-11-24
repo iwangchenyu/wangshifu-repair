@@ -1,0 +1,76 @@
+<!--pages/master-order-detail/master-order-detail.wxml-->
+<view class="container">
+  <view class="card order-info-card">
+    <view class="status-bar">
+      <text class="status-text {{order.status >= 80 ? 'success' : order.status >= 60 ? 'primary' : 'warning'}}">{{order.status_text}}</text>
+    </view>
+
+    <view class="info-section">
+      <text class="section-title text-bold">服务信息</text>
+      <view class="info-row flex-between">
+        <text class="text-secondary">服务</text>
+        <text>{{order.service_name}}</text>
+      </view>
+      <view class="info-row flex-between">
+        <text class="text-secondary">地址</text>
+        <text>{{order.address}}</text>
+      </view>
+      <view class="info-row flex-between">
+        <text class="text-secondary">预约时间</text>
+        <text>{{order.appointment_date}} {{order.appointment_time}}</text>
+      </view>
+    </view>
+
+    <view class="info-section" wx:if="{{order.problem_desc}}">
+      <text class="section-title text-bold">问题描述</text>
+      <text class="text-sm">{{order.problem_desc}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-panel">
+    <view wx:if="{{order.status === 10}}" class="action-group">
+      <button class="btn btn-primary btn-block" bindtap="acceptOrder">接受订单</button>
+      <button class="btn btn-outline btn-block mt-16" bindtap="rejectOrder">拒绝订单</button>
+    </view>
+
+    <view wx:if="{{order.status === 20}}" class="action-group">
+      <button class="btn btn-primary btn-block" bindtap="checkIn">到达签到</button>
+    </view>
+
+    <view wx:if="{{order.status === 30 || order.status === 40 || action === 'quote'}}" class="action-group">
+      <text class="section-title text-bold">诊断报价</text>
+      <view class="quote-form">
+        <view class="form-item">
+          <text class="form-label">人工费</text>
+          <input type="digit" placeholder="请输入人工费" value="{{quote.labor}}" bindinput="onLaborInput" class="form-input" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">配件费</text>
+          <input type="digit" placeholder="请输入配件费" value="{{quote.material}}" bindinput="onMaterialInput" class="form-input" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">报价说明</text>
+          <textarea placeholder="说明维修内容和所需材料" value="{{quote.description}}" bindinput="onDescInput" class="form-textarea" />
+        </view>
+        <button class="btn btn-primary btn-block mt-24" bindtap="submitQuote">提交报价</button>
+      </view>
+    </view>
+
+    <view wx:if="{{order.status === 60}}" class="action-group">
+      <button class="btn btn-primary btn-block" bindtap="completeOrder">完工提交</button>
+    </view>
+
+    <view wx:if="{{order.status === 70}}" class="action-group">
+      <text class="text-sm text-secondary">等待用户验收...</text>
+    </view>
+
+    <view wx:if="{{order.status >= 80}}" class="action-group">
+      <text class="text-sm text-success">订单已完成</text>
+      <view wx:if="{{order.warranty}}" class="warranty-info mt-16">
+        <text class="text-sm text-secondary">保修卡: {{order.warranty.warranty_no}}</text>
+        <text class="text-sm text-secondary">保修期: {{order.warranty.start_date}} 至 {{order.warranty.end_date}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,59 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+.next/
+out/
+
+# 环境与密钥
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# 运行日志与上传
+*.log
+wangshifu-backend/public/uploads/*
+!wangshifu-backend/public/uploads/.gitkeep
+
+# 归档与临时
+archive/
+*.tar.gz
+
+# 内部工作目录（会话临时文件）
+.dumate/
+.tmp/
+
+# 顶层上传素材（可能含业主照片）
+uploads/
+
+# 浏览器登录态（含第三方账号 cookie，禁止入库）
+.dumate-browser-auth-state/
+
+# 内部文档与运维资料（公开仓库不收录）
+GEO-站点一致性附录（内部）.md
+Gitee-上传指引.md
+Gitee发布与项目介绍.md
+*.docx
+wangshifu-backend-online/
+wangshifu-deploy/
+add_seo.py
+apply_differentiated_css.py
+check_root.py
+deploy_dist.py
+console-*.log
+
+# 浏览器自动化产物与打包文件
+page-*.yml
+*.zip
+
+# 内部审查与工作文档（含服务器地址等运维信息）
+网站全面审查.md
+项目分析.md
+本地测试报告.md
+王师傅维修平台-*.md
+王师傅维修平台-*.html
+fix_appliance.py

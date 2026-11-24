@@ -1,0 +1,131 @@
+/* pages/master-dashboard/master-dashboard.wxss */
+.master-header {
+  background: linear-gradient(135deg, #1677ff 0%, #4096ff 100%);
+  padding: 48rpx 24rpx 32rpx;
+  margin: -24rpx -24rpx 24rpx;
+  color: #fff;
+}
+
+.master-avatar-lg {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.3);
+  margin-right: 24rpx;
+}
+
+.master-meta {
+  flex: 1;
+}
+
+.master-name {
+  color: #fff;
+}
+
+.master-rating {
+  color: rgba(255,255,255,0.9);
+}
+
+.work-status-bar {
+  background: rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  margin-top: 32rpx;
+}
+
+.status-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-top: 4rpx;
+}
+
+.status-text.working {
+  color: #a8e6cf;
+}
+
+.status-text.rest {
+  color: #ffd3b6;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin: 0 8rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.stat-card:first-child {
+  margin-left: 0;
+}
+
+.stat-card:last-child {
+  margin-right: 0;
+}
+
+.stat-num {
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.action-card {
+  padding: 32rpx 24rpx;
+}
+
+.action-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.action-img {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: var(--text);
+}
+
+.pending-order-item {
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.pending-order-item:last-child {
+  border-bottom: none;
+}
+
+.switch-role {
+  text-align: center;
+  padding: 32rpx;
+}

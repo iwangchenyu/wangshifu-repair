@@ -1,0 +1,92 @@
+<!--pages/masters/masters.wxml-->
+<view class="container masters-page">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="sort-tabs">
+      <view
+        class="sort-tab {{sort === 'distance' ? 'sort-active' : ''}}"
+        bindtap="onSortChange"
+        data-sort="distance"
+      >距离最近</view>
+      <view
+        class="sort-tab {{sort === 'rating' ? 'sort-active' : ''}}"
+        bindtap="onSortChange"
+        data-sort="rating"
+      >评分最高</view>
+      <view
+        class="sort-tab {{sort === 'orders' ? 'sort-active' : ''}}"
+        bindtap="onSortChange"
+        data-sort="orders"
+      >接单最多</view>
+    </view>
+    <view class="category-filter" wx:if="{{categories.length > 0}}">
+      <scroll-view scroll-x class="category-scroll">
+        <view
+          class="category-pill {{categoryId === item.id ? 'category-active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="id"
+          bindtap="onCategoryChange"
+          data-id="{{item.id}}"
+        >{{item.name}}</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 师傅列表 -->
+  <view class="master-list" wx:if="{{masters.length > 0}}">
+    <view
+      class="card master-card"
+      wx:for="{{masters}}"
+      wx:key="id"
+      bindtap="onMasterTap"
+      data-id="{{item.id}}"
+    >
+      <view class="master-main">
+        <image class="master-avatar" src="{{item.avatar || '/images/avatar-default.png'}}" mode="aspectFill" />
+        <view class="master-info">
+          <view class="master-header">
+            <text class="master-name">{{item.name}}</text>
+            <view class="master-tags">
+              <text class="tag tag-primary" wx:if="{{item.level}}">{{item.level}}</text>
+              <text class="tag tag-success" wx:if="{{item.is_certified}}">已认证</text>
+            </view>
+          </view>
+          <view class="master-stats">
+            <view class="stat-item">
+              <text class="stat-value text-warning">{{item.rating || 5.0}}</text>
+              <text class="stat-label">评分</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat-item">
+              <text class="stat-value">{{item.order_count || 0}}</text>
+              <text class="stat-label">单量</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat-item">
+              <text class="stat-value text-primary">{{item.distance_text || '未知'}}</text>
+              <text class="stat-label">距离</text>
+            </view>
+          </view>
+          <view class="master-categories" wx:if="{{item.categories && item.categories.length > 0}}">
+            <text class="category-tag" wx:for="{{item.categories}}" wx:for-item="cat" wx:key="index">{{cat}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="master-action">
+        <button class="btn btn-primary btn-sm" catchtap="onBookTap" data-id="{{item.id}}">立即预约</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && masters.length === 0}}">
+    <image src="/images/empty-masters.png" mode="aspectFit" />
+    <text class="text-secondary">附近暂无师傅</text>
+    <text class="text-muted text-sm">试试调整筛选条件</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-footer" wx:if="{{loading}}">
+    <text class="text-muted text-sm">加载中...</text>
+  </view>
+</view>

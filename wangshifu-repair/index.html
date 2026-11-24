@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="王师傅维修平台原型导航系统，快速访问C端、师傅端和管理后台。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/index.html">
+<meta property="og:title" content="王师傅维修平台 - 原型导航">
+<meta property="og:description" content="王师傅维修平台原型导航系统，快速访问C端、师傅端和管理后台。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/index.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="王师傅维修平台 - 原型导航">
+<meta name="twitter:description" content="王师傅维修平台原型导航系统，快速访问C端、师傅端和管理后台。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>王师傅维修平台 - 原型导航</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--bg:#f0f2f5;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#e8e8e8}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:40px 20px}
+.container{max-width:960px;margin:0 auto}
+.header{text-align:center;margin-bottom:40px}
+.header h1{font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.header p{font-size:15px;color:var(--text-3)}
+.header .company{font-size:13px;color:var(--text-2);margin-top:4px}
+.end-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px}
+.end-card{background:var(--card);border-radius:16px;padding:28px 24px;box-shadow:0 4px 20px rgba(0,0,0,.06);cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none;color:inherit;display:block}
+.end-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.end-card .icon{font-size:40px;margin-bottom:12px}
+.end-card h2{font-size:18px;font-weight:700;margin-bottom:6px}
+.end-card .desc{font-size:13px;color:var(--text-3);margin-bottom:16px;line-height:1.5}
+.end-card .tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:12px;margin-right:4px;margin-bottom:4px}
+.end-card .tag.blue{background:#e6f4ff;color:var(--primary)}
+.end-card .tag.orange{background:#fff7e6;color:#d48806}
+.end-card .tag.green{background:#f6ffed;color:var(--success)}
+.end-card .tag.new{background:#fff1f0;color:#ff4d4f;font-weight:600}
+.page-list{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.page-list h3{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.page-links{display:flex;flex-wrap:wrap;gap:8px}
+.page-links a{display:flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid var(--border);border-radius:20px;font-size:13px;color:var(--text-2);text-decoration:none;transition:all .15s}
+.page-links a:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.page-links a.new{border-color:var(--accent);color:var(--accent);font-weight:500}
+.page-links a.new:hover{background:var(--accent);color:#fff}
+.module-section{margin-bottom:24px}
+.feature-section{background:var(--card);border-radius:16px;padding:24px;margin-bottom:32px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.feature-section h3{font-size:16px;font-weight:700;margin-bottom:16px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature-item{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:8px;background:#fafafa}
+.feature-item .f-icon{font-size:20px;flex-shrink:0}
+.feature-item .f-text{font-size:13px;color:var(--text-2);line-height:1.5}
+.feature-item .f-text b{color:var(--text)}
+.footer{text-align:center;padding:24px;font-size:12px;color:var(--text-3);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🔧 王师傅维修平台</h1>
+<p>上门维修预约平台 · 高保真界面原型 V7</p>
+<p class="company">西安王师傅装修工程有限公司</p>
+</div>
+<div class="end-grid">
+<a class="end-card" href="c-user/index.html">
+<div class="icon">📱</div>
+<h2>C端用户端</h2>
+<p class="desc">搜索·拍照报修·在线预约·师傅诊断报价·确认施工·验收支付·保修跟踪·投诉退款</p>
+<span class="tag blue">小程序/H5</span>
+<span class="tag blue">26个页面</span>
+<span class="tag new">+3新页面</span>
+</a>
+<a class="end-card" href="master/master-index.html">
+<div class="icon">👷</div>
+<h2>师傅端</h2>
+<p class="desc">工作台·接单诊断·配件管理·施工验收·排班休息·位置共享·保修处理·申诉中心</p>
+<span class="tag orange">小程序/H5</span>
+<span class="tag orange">18个页面</span>
+<span class="tag new">+5新页面</span>
+</a>
+<a class="end-card" href="admin/dashboard.html">
+<div class="icon">🖥️</div>
+<h2>PC后台管理端</h2>
+<p class="desc">数据看板·订单·师傅·用户·位置·配件·报价监控·保修·投诉·财务·营销·内容·权限·日志·数据导出</p>
+<span class="tag green">PC Web</span>
+<span class="tag green">16个页面</span>
+<span class="tag new">+5新页面</span>
+</a>
+</div>
+
+<div class="feature-section">
+<h3>🆕 V7版本核心功能</h3>
+<div class="feature-grid">
+<div class="feature-item"><span class="f-icon">📋</span><div class="f-text"><b>到场诊断报价流</b><br>师傅到场诊断→提交工费+料费报价→客户确认→施工→验收→付尾款</div></div>
+<div class="feature-item"><span class="f-icon">📸</span><div class="f-text"><b>问题图片/视频上传</b><br>客户拍照描述问题+AI智能分析，师傅提前了解配件需求</div></div>
+<div class="feature-item"><span class="f-icon">👤</span><div class="f-text"><b>注册登录入驻</b><br>C端手机号注册登录，师傅4步入驻（实名认证+技能认证+资料上传+审核）</div></div>
+<div class="feature-item"><span class="f-icon">💬</span><div class="f-text"><b>在线客服IM</b><br>C端与客服实时对话，快捷问答入口，提升服务响应速度</div></div>
+<div class="feature-item"><span class="f-icon">🔍</span><div class="f-text"><b>全局搜索</b><br>搜索服务/师傅/问题，热门搜索推荐，历史搜索记录</div></div>
+<div class="feature-item"><span class="f-icon">📦</span><div class="f-text"><b>配件管理系统</b><br>师傅车上库存清单、缺货采购提醒、工费料费分开报价</div></div>
+<div class="feature-item"><span class="f-icon">🛡️</span><div class="f-text"><b>保修售后跟踪</b><br>电子保修凭证、维修部位90天质保、保修期内免费返修</div></div>
+<div class="feature-item"><span class="f-icon">📤</span><div class="f-text"><b>投诉与申诉</b><br>C端投诉提交、师傅申诉中心、PC后台投诉处理全流程</div></div>
+<div class="feature-item"><span class="f-icon">👥</span><div class="f-text"><b>用户管理</b><br>C端用户列表、用户详情、搜索筛选、用户画像分析</div></div>
+<div class="feature-item"><span class="f-icon">⚙️</span><div class="f-text"><b>平台设置与权限</b><br>服务定价/保修规则/抽佣比例/短信/支付配置、角色权限管理</div></div>
+</div>
+</div>
+
+<div class="page-list">
+<div class="module-section">
+<h3>📱 C端用户端页面（26个）</h3>
+<div class="page-links">
+<a href="c-user/index.html">🏠 首页</a>
+<a href="c-user/search.html" class="new">🔍 搜索服务</a>
+<a href="c-user/diagnose.html" class="new">📸 拍照报修</a>
+<a href="c-user/categories.html">🔧 维修品类</a>
+<a href="c-user/service-detail.html">📋 服务详情</a>
+<a href="c-user/master-map.html">📍 附近师傅地图</a>
+<a href="c-user/booking.html">📝 预约下单</a>
+<a href="c-user/orders.html">📦 订单列表</a>
+<a href="c-user/order-detail.html">📄 订单详情</a>
+<a href="c-user/quote-confirm.html" class="new">💰 报价确认</a>
+<a href="c-user/quote-rejected.html" class="new">❌ 拒绝报价引导</a>
+<a href="c-user/acceptance.html" class="new">✅ 验收确认</a>
+<a href="c-user/payment.html">💳 在线支付</a>
+<a href="c-user/payment-result.html" class="new">📤 支付结果</a>
+<a href="c-user/review.html">⭐ 评价服务</a>
+<a href="c-user/warranty.html" class="new">🛡️ 保修卡</a>
+<a href="c-user/refund.html" class="new">💸 退款申请</a>
+<a href="c-user/complaint.html" class="new">📮 投诉反馈</a>
+<a href="c-user/messages.html" class="new">📬 消息中心</a>
+<a href="c-user/addresses.html" class="new">📍 地址管理</a>
+<a href="c-user/coupons.html">🎫 优惠券</a>
+<a href="c-user/profile.html">👤 个人中心</a>
+<a href="c-user/chat.html" class="new">💬 在线客服</a>
+<a href="c-user/login.html" class="new">🔑 登录</a>
+<a href="c-user/register.html" class="new">📝 注册</a>
+<a href="c-user/forgot-password.html" class="new">🔒 忘记密码</a>
+</div>
+</div>
+<div class="module-section">
+<h3>👷 师傅端页面（18个）</h3>
+<div class="page-links">
+<a href="master/master-index.html">🏠 工作台首页</a>
+<a href="master/master-order.html">📋 订单接单</a>
+<a href="master/master-diagnose.html" class="new">🔍 诊断报价</a>
+<a href="master/master-checkin.html">📍 上门签到</a>
+<a href="master/service-record.html">🔧 施工中记录</a>
+<a href="master/master-parts.html" class="new">📦 配件管理</a>
+<a href="master/master-location.html">📡 位置设置</a>
+<a href="master/schedule.html" class="new">📅 排班休息</a>
+<a href="master/master-warranty.html" class="new">🛡️ 保修处理</a>
+<a href="master/master-income.html">💰 收入结算</a>
+<a href="master/master-credit.html">⭐ 等级信用</a>
+<a href="master/messages.html" class="new">📬 消息中心</a>
+<a href="master/appeal.html" class="new">📮 申诉中心</a>
+<a href="master/register.html" class="new">📝 师傅注册</a>
+<a href="master/verify-id.html" class="new">🆔 实名认证</a>
+<a href="master/verify-skill.html" class="new">✅ 技能认证</a>
+<a href="master/upload-docs.html" class="new">📤 资料上传</a>
+<a href="master/audit-status.html" class="new">📋 审核状态</a>
+</div>
+</div>
+<div class="module-section">
+<h3>🖥️ PC后台管理端页面（16个）</h3>
+<div class="page-links">
+<a href="admin/dashboard.html">📊 数据看板</a>
+<a href="admin/orders.html">📋 订单管理</a>
+<a href="admin/masters.html">👷 师傅管理</a>
+<a href="admin/users.html" class="new">👤 用户管理</a>
+<a href="admin/parts.html" class="new">📦 配件管理</a>
+<a href="admin/quote-monitor.html" class="new">💰 报价监控</a>
+<a href="admin/warranty.html" class="new">🛡️ 保修管理</a>
+<a href="admin/complaints.html" class="new">📮 投诉管理</a>
+<a href="admin/finance.html">💰 财务管理</a>
+<a href="admin/marketing.html">🎁 营销管理</a>
+<a href="admin/content.html" class="new">📝 内容管理</a>
+<a href="admin/master-location.html">📍 位置管理</a>
+<a href="admin/settings.html" class="new">⚙️ 平台设置</a>
+<a href="admin/roles.html" class="new">🔐 权限管理</a>
+<a href="admin/logs.html" class="new">📋 操作日志</a>
+<a href="admin/export.html" class="new">📤 数据导出</a>
+</div>
+</div>
+</div>
+
+<div class="footer">
+维修行业核心流程：拍照报修 → 预约上门费定金 → 师傅到场诊断 → 报价确认 → 施工 → 验收付尾款 → 电子保修凭证<br>
+V7新增：注册登录入驻 · 用户管理 · 内容管理 · 权限管理 · 操作日志 · 后台5大新模块 · C端/师傅端全端覆盖<br>
+共61个页面 · Mock数据 · 可在浏览器直接打开预览 · 主色#1677FF 强调色#FF8C00<br>
+PC端5种差异化响应式适配：工作台卡片网格 / 列表双列网格 / 详情两栏布局 / 表单宽屏inline / 设置双列网格
+</div>
+</div>
+</body>
+</html>

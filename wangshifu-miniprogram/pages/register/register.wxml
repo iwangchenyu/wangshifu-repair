@@ -1,0 +1,79 @@
+<!--pages/register/register.wxml-->
+<view class="container register-page">
+  <view class="register-header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit" />
+    <text class="logo-text">王师傅维修</text>
+    <text class="slogan">创建账号，开启便捷维修服务</text>
+  </view>
+
+  <view class="card register-form">
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input
+        type="number"
+        placeholder="请输入手机号"
+        maxlength="11"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+        class="form-input"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">短信验证码</text>
+      <view class="sms-row">
+        <input
+          type="number"
+          placeholder="请输入验证码"
+          maxlength="6"
+          value="{{smsCode}}"
+          bindinput="onSmsCodeInput"
+          class="form-input sms-input"
+        />
+        <button
+          class="btn btn-sm {{countdown > 0 ? 'btn-disabled' : 'btn-outline'}}"
+          bindtap="onSendSms"
+          disabled="{{countdown > 0}}"
+        >
+          {{countdown > 0 ? countdown + 's后重发' : '获取验证码'}}
+        </button>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input
+        type="password"
+        placeholder="请设置密码（至少6位）"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+        class="form-input"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">确认密码</text>
+      <input
+        type="password"
+        placeholder="请再次输入密码"
+        value="{{confirmPassword}}"
+        bindinput="onConfirmPasswordInput"
+        class="form-input"
+      />
+    </view>
+
+    <button class="btn btn-primary btn-block" bindtap="onRegister">注册</button>
+
+    <view class="register-options flex-between mt-24">
+      <text class="text-secondary text-sm">已有账号？</text>
+      <text class="text-primary text-sm" bindtap="navigateToLogin">去登录</text>
+    </view>
+  </view>
+
+  <view class="register-footer">
+    <text class="text-muted text-sm">注册即表示同意</text>
+    <text class="text-primary text-sm">《用户协议》</text>
+    <text class="text-muted text-sm">和</text>
+    <text class="text-primary text-sm">《隐私政策》</text>
+  </view>
+</view>

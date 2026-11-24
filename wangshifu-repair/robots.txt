@@ -1,0 +1,17 @@
+# robots.txt for 王师傅维修平台
+# https://wangshifu.com/robots.txt
+
+User-agent: *
+Allow: /
+Allow: /c-user/
+Allow: /master/
+
+# 后台管理页面建议屏蔽搜索引擎抓取
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://wangshifu.com/sitemap.xml
+
+# 王师傅维修 - 西安上门维修平台
+# 提供水电维修、管道疏通、卫浴维修、门窗维修、墙面翻新等家庭维修服务
+# 持证师傅、价格透明、90天质保

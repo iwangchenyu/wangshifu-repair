@@ -1,0 +1,44 @@
+<!--pages/payment/payment.wxml-->
+<view class="container">
+  <view wx:if="{{order}}" class="card">
+    <view class="order-header">
+      <text class="text-bold">订单 {{order.order_no}}</text>
+      <text class="text-xs text-secondary mt-4">{{order.service_name}}</text>
+    </view>
+    <view class="fee-list mt-16">
+      <view class="fee-row flex-between">
+        <text>上门定金</text>
+        <text class="text-bold">¥{{order.deposit_amount || 30}}</text>
+      </view>
+      <view wx:if="{{order.actual_amount}}" class="fee-row flex-between mt-8">
+        <text>维修费用</text>
+        <text class="text-bold">¥{{order.actual_amount}}</text>
+      </view>
+      <view class="fee-total flex-between mt-16">
+        <text class="text-bold">应付金额</text>
+        <text class="text-danger text-bold text-lg">¥{{order.status === 10 ? (order.deposit_amount || 30) : (order.actual_amount || order.total_amount)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card mt-16">
+    <text class="text-sm text-secondary">支付方式</text>
+    <view class="pay-method flex mt-8">
+      <image class="pay-icon" src="/images/icon-wechat.png" mode="aspectFit" />
+      <view class="flex-1">
+        <text class="text-bold">微信支付</text>
+        <text class="text-xs text-secondary">推荐使用微信支付</text>
+      </view>
+      <view class="pay-check checked"></view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bottom-info">
+      <text class="text-sm text-secondary">实付</text>
+      <text class="text-danger text-bold text-xl">¥{{order.status === 10 ? (order.deposit_amount || 30) : (order.actual_amount || order.total_amount)}}</text>
+    </view>
+    <button wx:if="{{order.status === 10}}" class="btn btn-primary btn-submit" bindtap="payDeposit" disabled="{{paying}}">{{paying ? '支付中...' : '支付定金'}}</button>
+    <button wx:if="{{order.status === 60}}" class="btn btn-primary btn-submit" bindtap="payBalance" disabled="{{paying}}">{{paying ? '支付中...' : '支付尾款'}}</button>
+  </view>
+</view>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/admin/export.html">
+<meta property="og:title" content="数据导出 - 王师傅维修管理后台">
+<meta property="og:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/admin/export.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数据导出 - 王师傅维修管理后台">
+<meta name="twitter:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>数据导出 - 王师傅维修管理后台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f0f2f5;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#e8e8e8;--sidebar:#001529;--sidebar-active:#1677ff}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--sidebar);color:rgba(255,255,255,.65);position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+.sidebar .logo{padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar .logo h1{color:#fff;font-size:18px;font-weight:700}
+.sidebar .logo p{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+.nav-group{padding:8px 0}
+.nav-group .group-title{padding:8px 20px;font-size:11px;color:rgba(255,255,255,.35);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;font-size:14px;transition:all .2s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--sidebar-active);color:#fff}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+.main{flex:1;margin-left:220px;padding:20px}
+.topbar{background:#fff;border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.topbar .breadcrumb{font-size:16px;font-weight:600}
+.export-card{background:#fff;border-radius:8px;padding:24px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.export-card h3{font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.form-row{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.form-group{flex:1;min-width:200px}
+.form-group label{display:block;font-size:13px;color:var(--text-2);margin-bottom:6px;font-weight:500}
+.form-group select,.form-group input{width:100%;border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:13px;outline:none;font-family:inherit}
+.form-group select:focus,.form-group input:focus{border-color:var(--primary)}
+.field-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.field-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:all .15s}
+.field-item:hover{border-color:var(--primary)}
+.field-item.checked{background:#e6f4ff;border-color:var(--primary)}
+.field-item input[type="checkbox"]{width:16px;height:16px;accent-color:var(--primary)}
+.field-item .name{font-size:13px}
+.format-row{display:flex;gap:12px;margin-bottom:16px}
+.format-option{padding:10px 20px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:8px;transition:all .15s}
+.format-option:hover{border-color:var(--primary)}
+.format-option.active{border-color:var(--primary);background:#e6f4ff;color:var(--primary);font-weight:600}
+.format-option .icon{font-size:18px}
+.btn-group{display:flex;gap:12px;justify-content:flex-end}
+.btn{padding:10px 24px;border-radius:6px;font-size:14px;cursor:pointer;border:none;font-weight:500}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.outline{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:12px;padding:32px;width:420px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.modal .icon{font-size:48px;margin-bottom:16px}
+.modal h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.modal p{font-size:14px;color:var(--text-2);margin-bottom:20px}
+.progress-bar{height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),#4096ff);border-radius:4px;width:0;transition:width .3s}
+.modal .status{font-size:13px;color:var(--text-3);margin-bottom:20px}
+.modal .btn{width:100%}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo"><h1>🔧 王师傅维修</h1><p>管理后台</p></div>
+<div class="nav-group">
+<div class="group-title">核心管理</div>
+<div class="nav-item" onclick="location.href='dashboard.html'"><span class="icon">📊</span>数据看板</div>
+<div class="nav-item" onclick="location.href='orders.html'"><span class="icon">📋</span>订单管理</div>
+<div class="nav-item" onclick="location.href='masters.html'"><span class="icon">👷</span>师傅管理</div>
+<div class="nav-item" onclick="location.href='users.html'"><span class="icon">👤</span>用户管理</div>
+<div class="nav-item" onclick="location.href='parts.html'"><span class="icon">📦</span>配件管理</div>
+<div class="nav-item" onclick="location.href='quote-monitor.html'"><span class="icon">💰</span>报价监控</div>
+<div class="nav-item" onclick="location.href='warranty.html'"><span class="icon">🛡️</span>保修管理</div>
+<div class="nav-item" onclick="location.href='complaints.html'"><span class="icon">🚨</span>投诉管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">运营</div>
+<div class="nav-item" onclick="location.href='finance.html'"><span class="icon">💰</span>财务管理</div>
+<div class="nav-item" onclick="location.href='marketing.html'"><span class="icon">🎁</span>营销管理</div>
+<div class="nav-item" onclick="location.href='content.html'"><span class="icon">📝</span>内容管理</div>
+<div class="nav-item" onclick="location.href='master-location.html'"><span class="icon">📍</span>位置管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">系统</div>
+<div class="nav-item" onclick="location.href='settings.html'"><span class="icon">⚙️</span>平台设置</div>
+<div class="nav-item" onclick="location.href='roles.html'"><span class="icon">🔐</span>权限管理</div>
+<div class="nav-item" onclick="location.href='logs.html'"><span class="icon">📋</span>操作日志</div>
+<div class="nav-item active" onclick="location.href='export.html'"><span class="icon">📤</span>数据导出</div>
+</div>
+</div>
+
+<div class="main">
+<div class="topbar">
+<div class="breadcrumb">&#128229; 数据导出</div>
+</div>
+
+<div class="export-card">
+<h3>&#128197; 导出范围</h3>
+<div class="form-row">
+<div class="form-group">
+<label>数据类型</label>
+<select>
+<option>订单数据</option>
+<option>师傅数据</option>
+<option>财务流水</option>
+<option>保修记录</option>
+<option>投诉记录</option>
+</select>
+</div>
+<div class="form-group">
+<label>开始日期</label>
+<input type="date" value="2026-08-01">
+</div>
+<div class="form-group">
+<label>结束日期</label>
+<input type="date" value="2026-09-05">
+</div>
+</div>
+</div>
+
+<div class="export-card">
+<h3>&#9745; 导出字段</h3>
+<div class="field-grid">
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">订单编号</span></div>
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">客户信息</span></div>
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">服务项目</span></div>
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">服务师傅</span></div>
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">订单金额</span></div>
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">上门费</span></div>
+<div class="field-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="name">维修费</span></div>
+<div class="field-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="name">材料费</span></div>
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">订单状态</span></div>
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">下单时间</span></div>
+<div class="field-item checked" onclick="toggleCheck(this)"><input type="checkbox" checked><span class="name">完成时间</span></div>
+<div class="field-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="name">客户评价</span></div>
+</div>
+<div style="display:flex;gap:10px;margin-top:8px">
+<button class="btn outline" style="padding:6px 16px;font-size:12px" onclick="checkAll(true)">全选</button>
+<button class="btn outline" style="padding:6px 16px;font-size:12px" onclick="checkAll(false)">取消全选</button>
+</div>
+</div>
+
+<div class="export-card">
+<h3>&#128190; 导出格式</h3>
+<div class="format-row">
+<div class="format-option active" onclick="selectFormat(this)"><span class="icon">&#128196;</span>Excel (.xlsx)</div>
+<div class="format-option" onclick="selectFormat(this)"><span class="icon">&#128220;</span>CSV (.csv)</div>
+<div class="format-option" onclick="selectFormat(this)"><span class="icon">&#128240;</span>PDF (.pdf)</div>
+</div>
+</div>
+
+<div class="btn-group">
+<button class="btn outline">重置条件</button>
+<button class="btn primary" onclick="startExport()">开始导出</button>
+</div>
+</div>
+
+<div class="modal-overlay" id="exportModal">
+<div class="modal">
+<div class="icon" id="modalIcon">&#128229;</div>
+<h3 id="modalTitle">正在导出数据</h3>
+<p id="modalDesc">请勿关闭页面，数据导出中...</p>
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="status" id="modalStatus">正在准备数据... 0%</div>
+<button class="btn outline" id="modalBtn" style="display:none" onclick="closeModal()">关闭</button>
+</div>
+</div>
+
+<script>
+function toggleCheck(el){
+var cb=el.querySelector('input');
+cb.checked=!cb.checked;
+if(cb.checked){el.classList.add('checked');}else{el.classList.remove('checked');}
+}
+function checkAll(checked){
+document.querySelectorAll('.field-item').forEach(function(el){
+el.querySelector('input').checked=checked;
+if(checked){el.classList.add('checked');}else{el.classList.remove('checked');}
+});
+}
+function selectFormat(el){
+document.querySelectorAll('.format-option').forEach(function(opt){opt.classList.remove('active');});
+el.classList.add('active');
+}
+function startExport(){
+var modal=document.getElementById('exportModal');
+var fill=document.getElementById('progressFill');
+var status=document.getElementById('modalStatus');
+var icon=document.getElementById('modalIcon');
+var title=document.getElementById('modalTitle');
+var desc=document.getElementById('modalDesc');
+var btn=document.getElementById('modalBtn');
+
+modal.classList.add('show');
+fill.style.width='0%';
+btn.style.display='none';
+icon.textContent='&#128229;';
+title.textContent='正在导出数据';
+desc.textContent='请勿关闭页面，数据导出中...';
+status.textContent='正在准备数据... 0%';
+
+var progress=0;
+var interval=setInterval(function(){
+progress+=Math.floor(Math.random()*15)+5;
+if(progress>100)progress=100;
+fill.style.width=progress+'%';
+if(progress<30){status.textContent='正在准备数据... '+progress+'%';}
+else if(progress<60){status.textContent='正在读取数据库... '+progress+'%';}
+else if(progress<90){status.textContent='正在生成文件... '+progress+'%';}
+else{status.textContent='导出完成！ '+progress+'%';}
+
+if(progress>=100){
+clearInterval(interval);
+icon.textContent='&#9989;';
+title.textContent='导出成功';
+desc.textContent='订单数据_20260801_20260905.xlsx 已生成';
+status.textContent='文件大小：156KB | 记录数：1,248条';
+btn.style.display='block';
+}
+},400);
+}
+function closeModal(){
+document.getElementById('exportModal').classList.remove('show');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!--pages/order-create/order-create.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="form-section">
+      <text class="section-title text-bold">服务信息</text>
+      <view class="form-row flex-between">
+        <text>服务项目</text>
+        <text class="text-primary">{{serviceName || '请选择服务'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section">
+      <text class="section-title text-bold">服务地址</text>
+      <view class="address-selector" bindtap="selectAddress">
+        <view wx:if="{{selectedAddress}}" class="selected-address">
+          <text class="text-bold">{{selectedAddress.contact_name}} {{selectedAddress.contact_phone}}</text>
+          <text class="text-sm text-secondary mt-8">{{selectedAddress.address}}</text>
+        </view>
+        <view wx:else class="address-placeholder">
+          <text class="text-muted">请选择服务地址</text>
+          <text class="text-primary">去选择 ></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section">
+      <text class="section-title text-bold">预约时间</text>
+      <picker mode="date" value="{{appointmentDate}}" start="{{today}}" bindchange="onDateChange">
+        <view class="picker flex-between">
+          <text>日期</text>
+          <text class="text-primary">{{appointmentDate}}</text>
+        </view>
+      </picker>
+      <picker mode="selector" range="{{timeSlots}}" value="{{timeSlotIndex}}" bindchange="onTimeChange">
+        <view class="picker flex-between mt-16">
+          <text>时段</text>
+          <text class="text-primary">{{timeSlots[timeSlotIndex]}}</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section">
+      <text class="section-title text-bold">问题描述</text>
+      <textarea 
+        class="problem-input" 
+        placeholder="请描述您遇到的问题..."
+        value="{{problemDesc}}"
+        bindinput="onProblemInput"
+        maxlength="500"
+      />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section">
+      <text class="section-title text-bold">指定师傅（可选）</text>
+      <view wx:if="{{selectedMaster}}" class="master-preview flex">
+        <image class="master-avatar-sm" src="{{selectedMaster.avatar}}" mode="aspectFill" />
+        <view class="master-preview-info">
+          <text class="text-bold">{{selectedMaster.name}}</text>
+          <text class="text-sm text-secondary">{{selectedMaster.distance}}km · {{selectedMaster.eta}}分钟</text>
+        </view>
+      </view>
+      <view wx:else class="master-placeholder" bindtap="selectMaster">
+        <text class="text-muted">不指定，由平台分配最近师傅</text>
+        <text class="text-primary">去选师傅 ></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section">
+      <text class="section-title text-bold">费用说明</text>
+      <view class="fee-row flex-between">
+        <text>上门费（定金）</text>
+        <text class="text-danger text-bold">¥30.00</text>
+      </view>
+      <view class="fee-row flex-between mt-8">
+        <text>维修费</text>
+        <text class="text-muted">师傅上门诊断后报价</text>
+      </view>
+      <view class="fee-total flex-between mt-16">
+        <text class="text-bold">预估总价</text>
+        <text class="text-danger text-bold text-lg">¥30起</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bottom-info">
+      <text class="text-sm text-secondary">定金</text>
+      <text class="text-danger text-bold text-xl">¥30.00</text>
+    </view>
+    <button class="btn btn-primary btn-submit" bindtap="submitOrder">立即预约</button>
+  </view>
+</view>

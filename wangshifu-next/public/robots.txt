@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /pay/
+Disallow: /orders/
+Disallow: /profile/
+Disallow: /addresses/
+Disallow: /login/
+
+Sitemap: https://xiu.iwangshifu.com/sitemap.xml

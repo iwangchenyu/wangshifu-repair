@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="设置常驻地址和当天位置，客户按距离选择师傅。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/master/master-location.html">
+<meta property="og:title" content="位置设置 - 王师傅维修">
+<meta property="og:description" content="设置常驻地址和当天位置，客户按距离选择师傅。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/master/master-location.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="位置设置 - 王师傅维修">
+<meta name="twitter:description" content="设置常驻地址和当天位置，客户按距离选择师傅。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>位置设置 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;padding-bottom:60px}
+.top-bar{height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.top-bar .back{font-size:20px;width:28px;cursor:pointer}
+.top-bar h1{font-size:16px;font-weight:600;flex:1;text-align:center}
+.top-bar .save{font-size:13px;color:var(--primary);cursor:pointer;width:28px;text-align:right}
+
+.content{padding:12px 16px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.card-title .tag{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:400}
+.card-title .tag.home{background:#fff7e6;color:var(--accent)}
+.card-title .tag.today{background:#f6ffed;color:var(--success)}
+
+.loc-status{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;margin-bottom:14px}
+.loc-status.active{background:#f6ffed;border:1px solid #b7eb8f}
+.loc-status.offline{background:#fff1f0;border:1px solid #ffa39e}
+.loc-status .dot{width:10px;height:10px;border-radius:50%}
+.loc-status.active .dot{background:var(--success);box-shadow:0 0 6px var(--success)}
+.loc-status.offline .dot{background:var(--danger)}
+.loc-status .text{flex:1;font-size:13px}
+.loc-status.active .text{color:var(--success)}
+.loc-status.offline .text{color:var(--danger)}
+
+.map-mini{height:160px;border-radius:8px;overflow:hidden;position:relative;margin-bottom:12px}
+.map-mini .map-bg{width:100%;height:100%;background:linear-gradient(135deg,#e8f0fe 0%,#e0e8f5 50%,#d8e0ef 100%);position:relative}
+.map-mini .map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(22,119,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,119,255,.05) 1px,transparent 1px);background-size:25px 25px}
+.map-mini .road{position:absolute;background:#fff;height:3px;border-radius:2px;opacity:.6}
+.map-mini .road.h{top:40%;left:0;right:0}
+.map-mini .road.v{left:50%;top:0;bottom:0;width:3px}
+.map-mini .pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5}
+.map-mini .pin .pulse{width:16px;height:16px;border-radius:50%;background:rgba(22,119,255,.2);animation:pulse 2s infinite}
+.map-mini .pin .core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.map-mini .pin.home .core{background:var(--accent)}
+.map-mini .pin.today .core{background:var(--success)}
+.map-mini .pin .label{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#fff;padding:1px 6px;border-radius:6px;font-size:9px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.map-mini .pin.home .label{color:var(--accent)}
+.map-mini .pin.today .label{color:var(--success)}
+@keyframes pulse{0%{width:16px;height:16px;opacity:.6}100%{32px,32px,0}}
+
+.loc-info{display:flex;flex-direction:column;gap:8px}
+.loc-field{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.loc-field:last-child{border-bottom:none}
+.loc-field .l-label{font-size:13px;color:var(--text-3);width:65px;flex-shrink:0}
+.loc-field .l-value{flex:1;font-size:14px;color:var(--text)}
+.loc-field .l-edit{color:var(--primary);font-size:13px;cursor:pointer}
+
+.loc-actions{display:flex;gap:8px;margin-top:12px}
+.loc-btn{flex:1;text-align:center;padding:10px 0;border-radius:8px;font-size:13px;cursor:pointer;border:none}
+.loc-btn.primary{background:var(--primary);color:#fff}
+.loc-btn.outline{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+
+.switch-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.switch-row:last-child{border-bottom:none}
+.switch-row .s-label{font-size:14px}
+.switch-row .s-desc{font-size:12px;color:var(--text-3);margin-top:2px}
+.switch{width:44px;height:24px;border-radius:12px;background:var(--success);position:relative;cursor:pointer;transition:background .2s}
+.switch.off{background:#ccc}
+.switch .knob{position:absolute;top:2px;left:22px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.switch.off .knob{left:2px}
+
+.service-area{display:flex;flex-direction:column;gap:8px}
+.area-slider{display:flex;align-items:center;gap:8px}
+.area-slider .slider-track{flex:1;height:6px;background:#f0f0f0;border-radius:3px;position:relative}
+.area-slider .slider-fill{height:100%;width:60%;background:var(--primary);border-radius:3px}
+.area-slider .slider-thumb{position:absolute;top:50%;left:60%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.area-slider .area-val{font-size:14px;font-weight:600;color:var(--primary);width:50px}
+.area-hint{font-size:12px;color:var(--text-3);line-height:1.5}
+.area-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.area-tag{padding:3px 10px;border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text-2);cursor:pointer}
+.area-tag.active{background:#e6f4ff;border-color:var(--primary);color:var(--primary)}
+
+.history-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.history-item:last-child{border-bottom:none}
+.history-item .h-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.history-item .h-info{flex:1}
+.history-item .h-info .h-addr{font-size:13px;font-weight:500}
+.history-item .h-info .h-time{font-size:11px;color:var(--text-3)}
+.history-item .h-set{font-size:12px;color:var(--primary);cursor:pointer}
+
+.note-box{background:#fffbe6;border:1px solid #ffe58f;border-radius:8px;padding:10px;font-size:12px;color:#ad6800;line-height:1.6;margin-bottom:12px}
+
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:200}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 8px;color:var(--text-3);cursor:pointer}
+.nav-item.active{color:var(--primary)}
+.nav-item .icon{font-size:22px}
+.nav-item .label{font-size:10px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9999}.toast.show{opacity:1}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:800px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:800px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px}
+  .card{padding:18px;margin-bottom:14px}
+  .card-title{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  /* Settings specific: two-column for lists */
+  .menu-card,.profile-header,.stat-row,.switch-row,.loc-field,.history-item,.area-tag{padding:14px 0}
+  .menu-item{padding:14px 16px}
+  .menu-item .text{font-size:15px}
+  .switch-row .s-label{font-size:15px}
+  .switch-row .s-desc{font-size:13px}
+  .loc-field .l-label{width:80px;font-size:14px}
+  .loc-field .l-value{font-size:15px}
+  .area-slider .area-val{font-size:15px}
+  .area-tag{padding:4px 12px;font-size:13px}
+  .profile-avatar{width:64px;height:64px;font-size:32px}
+  .profile-info .name{font-size:20px}
+  .stat-item .num{font-size:22px}
+  .stat-item .label{font-size:12px}
+  .vip-card{padding:18px}
+  .quick-grid{gap:10px;padding:14px}
+  .quick-item .icon{width:44px;height:44px;font-size:22px}
+  .service-guarantee{padding:14px}
+  /* Upload / verify grids */
+  .upload-grid,.photo-grid,.id-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .upload-item,.photo-item,.id-item{margin-bottom:0}
+  .upload-box,.id-box{height:160px}
+  .audit-step{padding:14px}
+  .step-title{font-size:15px}
+}
+@media (min-width:1200px){
+  .phone{max-width:900px}
+  .bottom-nav,.top-bar{max-width:900px}
+  body{font-size:16px}
+  .content{padding:20px 32px}
+  .upload-grid,.photo-grid,.id-grid{grid-template-columns:repeat(3,1fr)}
+  .card{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" role="banner">
+<span class="back" onclick="history.back()">‹</span>
+<h1>位置设置</h1>
+<span class="save" onclick="showToast(\'位置已保存（原型演示）\')">保存</span>
+</div>
+<div class="content">
+
+<div class="card">
+<div class="card-title">🟢 工作状态</div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<div style="flex:1;text-align:center;padding:10px 4px;border:2px solid var(--success);border-radius:8px;cursor:pointer;background:#f6ffed">
+<div style="font-size:20px">🟢</div><div style="font-size:12px;font-weight:600;color:var(--success)">空闲</div><div style="font-size:10px;color:var(--text-3)">可接单</div>
+</div>
+<div style="flex:1;text-align:center;padding:10px 4px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:#fafafa">
+<div style="font-size:20px">🟡</div><div style="font-size:12px;font-weight:500">干活中</div><div style="font-size:10px;color:var(--text-3)">显示预计完成</div>
+</div>
+<div style="flex:1;text-align:center;padding:10px 4px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:#fafafa">
+<div style="font-size:20px">📦</div><div style="font-size:12px;font-weight:500">取货中</div><div style="font-size:10px;color:var(--text-3)">到达延后</div>
+</div>
+<div style="flex:1;text-align:center;padding:10px 4px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:#fafafa">
+<div style="font-size:20px">⚫</div><div style="font-size:12px;font-weight:500">已收工</div><div style="font-size:10px;color:var(--text-3)">不再接单</div>
+</div>
+</div>
+<div style="font-size:11px;color:var(--text-3);line-height:1.5">💡 状态切换后客户地图上会显示对应标签，影响接单和客户选择</div>
+</div>
+
+<div class="card">
+<div class="loc-status active">
+<span class="dot"></span>
+<span class="text">📍 GPS定位正常 · 正在共享位置</span>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">🏠 常驻地址 <span class="tag home">住所附近</span></div>
+<div class="map-mini">
+<div class="map-bg">
+<div class="map-grid"></div>
+<div class="road h"></div><div class="road v"></div>
+<div class="pin home">
+<div class="pulse"></div>
+<div class="core"></div>
+<div class="label">常驻地址</div>
+</div>
+</div>
+</div>
+<div class="loc-info">
+<div class="loc-field"><span class="l-label">详细地址</span><span class="l-value">西安市雁塔区科技路38号阳光小区</span><span class="l-edit">修改</span></div>
+<div class="loc-field"><span class="l-label">经纬度</span><span class="l-value" style="font-size:12px;color:var(--text-3)">34.2261°N, 108.8742°E</span></div>
+<div class="loc-field"><span class="l-label">定位精度</span><span class="l-value" style="color:var(--success)">±5m（高精度）</span></div>
+</div>
+<div class="loc-actions">
+<button class="loc-btn primary" onclick="showToast(\'正在重新定位（原型演示）\')">📍 重新定位</button>
+<button class="loc-btn outline">🗺️ 在地图选点</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">🔧 当天所在地 <span class="tag today">干活位置</span></div>
+<div class="loc-status active" style="margin-bottom:12px">
+<span class="dot"></span>
+<span class="text">📍 当天位置已更新 · 10分钟前刷新</span>
+</div>
+<div class="map-mini">
+<div class="map-bg">
+<div class="map-grid"></div>
+<div class="road h" style="top:35%"></div><div class="road v" style="left:55%"></div>
+<div class="pin today" style="top:45%;left:55%">
+<div class="pulse"></div>
+<div class="core"></div>
+<div class="label">今天干活位置</div>
+</div>
+</div>
+</div>
+<div class="loc-info">
+<div class="loc-field"><span class="l-label">当前位置</span><span class="l-value">碑林区友谊西路18号世纪花园</span><span class="l-edit">更新</span></div>
+<div class="loc-field"><span class="l-label">更新时间</span><span class="l-value">今天 15:20</span></div>
+<div class="loc-field"><span class="l-label">距常驻地</span><span class="l-value" style="color:var(--primary)">约 3.5km</span></div>
+</div>
+<div class="loc-actions">
+<button class="loc-btn primary" onclick="showToast(\'正在刷新当天位置（原型演示）\')">🔄 刷新当前定位</button>
+<button class="loc-btn outline">🗺️ 手动设置位置</button>
+</div>
+<div style="font-size:11px;color:var(--text-3);margin-top:8px;line-height:1.5">
+💡 当天位置每10分钟自动刷新，施工完成后自动更新到下一单地址
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">⚙️ 定位设置</div>
+<div class="switch-row">
+<div>
+<div class="s-label">实时位置共享</div>
+<div class="s-desc">客户可在地图上看到您的当天位置</div>
+</div>
+<div class="switch" onclick="this.classList.toggle('off')"><div class="knob"></div></div>
+</div>
+<div class="switch-row">
+<div>
+<div class="s-label">常驻地址公开</div>
+<div class="s-desc">客户可看到您的服务覆盖区域</div>
+</div>
+<div class="switch" onclick="this.classList.toggle('off')"><div class="knob"></div></div>
+</div>
+<div class="switch-row">
+<div>
+<div class="s-label">自动更新当天位置</div>
+<div class="s-desc">施工中自动刷新到干活地址</div>
+</div>
+<div class="switch" onclick="this.classList.toggle('off')"><div class="knob"></div></div>
+</div>
+<div class="switch-row">
+<div>
+<div class="s-label">仅精确到街道</div>
+<div class="s-desc">隐藏门牌号，只显示街道级别</div>
+</div>
+<div class="switch off" onclick="this.classList.toggle('off')"><div class="knob"></div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">📡 服务覆盖范围</div>
+<div class="service-area">
+<div class="area-slider">
+<div class="slider-track">
+<div class="slider-fill"></div>
+<div class="slider-thumb"></div>
+</div>
+<span class="area-val">3 km</span>
+</div>
+<div class="area-hint">设置常驻地址周边的服务覆盖半径，范围内的客户更容易看到您</div>
+<div class="area-tags">
+<span class="area-tag active">雁塔区</span>
+<span class="area-tag active">碑林区</span>
+<span class="area-tag">未央区</span>
+<span class="area-tag">莲湖区</span>
+<span class="area-tag">新城区</span>
+<span class="area-tag">+ 添加区域</span>
+</div>
+</div>
+</div>
+
+<div class="note-box">
+📌 <b>常驻地址</b>是您住所附近的位置，用于确定服务覆盖区域。<b>当天所在地</b>是您当天干活的位置，系统每10分钟自动刷新。客户可根据距离选择您并预估上门时间。
+</div>
+
+<div class="card">
+<div class="card-title">📅 最近位置记录</div>
+<div class="history-item">
+<div class="h-icon" style="background:#f6ffed">🔧</div>
+<div class="h-info"><div class="h-addr">碑林区友谊西路18号世纪花园</div><div class="h-time">今天 15:20 · 施工中位置</div></div>
+<span class="h-set">当前</span>
+</div>
+<div class="history-item">
+<div class="h-icon" style="background:#e6f4ff">📍</div>
+<div class="h-info"><div class="h-addr">雁塔区科技路38号阳光小区</div><div class="h-time">今天 14:00 · 上门签到</div></div>
+<span class="h-set">设为当天</span>
+</div>
+<div class="history-item">
+<div class="h-icon" style="background:#fff7e6">🏠</div>
+<div class="h-info"><div class="h-addr">雁塔区科技路38号（常驻地址）</div><div class="h-time">今天 09:00 · 出发位置</div></div>
+<span class="h-set">设为当天</span>
+</div>
+<div class="history-item">
+<div class="h-icon" style="background:#f5f5f5">📍</div>
+<div class="h-info"><div class="h-addr">未央区凤城二路8号海荣豪佳</div><div class="h-time">昨天 16:00 · 施工位置</div></div>
+<span class="h-set">设为当天</span>
+</div>
+</div>
+
+<div style="height:20px"></div>
+</div>
+<div class="bottom-nav" role="navigation">
+<div class="nav-item active" onclick="location.href='master-index.html'"><span class="icon">🏠</span><span class="label">工作台</span></div>
+<div class="nav-item" onclick="location.href='master-parts.html'"><span class="icon">📦</span><span class="label">配件</span></div>
+<div class="nav-item" onclick="location.href='master-income.html'"><span class="icon">💰</span><span class="label">收入</span></div>
+<div class="nav-item" onclick="location.href='master-credit.html'"><span class="icon">⭐</span><span class="label">信用</span></div>
+</div>
+</div>
+<script>
+document.querySelectorAll('.switch').forEach(function(s){
+s.addEventListener('click',function(){this.classList.toggle('off')});
+});
+</script>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){
+  var t=document.getElementById('toast');
+  if(!t){return;}
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3000);
+}
+</script>
+</body>
+</html>

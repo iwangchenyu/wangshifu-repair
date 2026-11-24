@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/admin/parts.html">
+<meta property="og:title" content="配件管理 - 王师傅维修管理后台">
+<meta property="og:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/admin/parts.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="配件管理 - 王师傅维修管理后台">
+<meta name="twitter:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>配件管理 - 王师傅维修管理后台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f0f2f5;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#e8e8e8;--sidebar:#001529;--sidebar-active:#1677ff}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--sidebar);color:rgba(255,255,255,.65);position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+.sidebar .logo{padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar .logo h1{color:#fff;font-size:18px;font-weight:700}
+.sidebar .logo p{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+.nav-group{padding:8px 0}
+.nav-group .group-title{padding:8px 20px;font-size:11px;color:rgba(255,255,255,.35);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;font-size:14px;transition:all .2s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--sidebar-active);color:#fff}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+.main{flex:1;margin-left:220px;padding:20px}
+.topbar{background:#fff;border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.topbar .breadcrumb{font-size:16px;font-weight:600}
+.topbar .actions{display:flex;align-items:center;gap:12px}
+.topbar .actions .btn{padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer;border:none}
+.topbar .actions .btn.primary{background:var(--primary);color:#fff}
+.topbar .actions .btn.outline{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.topbar .actions .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:8px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;gap:14px;align-items:center}
+.stat-card .s-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.stat-card .s-info .s-value{font-size:24px;font-weight:700}
+.stat-card .s-info .s-label{font-size:12px;color:var(--text-3);margin-top:2px}
+.cat-tree-card{background:#fff;border-radius:8px;padding:20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.cat-tree-title{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.cat-tree-title .btn{font-size:12px;padding:4px 12px;border-radius:6px;cursor:pointer;border:none;background:var(--primary);color:#fff}
+.cat-tree{display:flex;gap:24px}
+.cat-col{flex:1}
+.cat-group{margin-bottom:12px}
+.cat-group .cg-header{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:8px 12px;border-radius:6px;cursor:pointer}
+.cat-group .cg-header.home{background:#e6f4ff;color:var(--primary)}
+.cat-group .cg-header.app{background:#f9f0ff;color:#722ed1;opacity:.6}
+.cat-group .cg-header .emoji{font-size:16px}
+.cat-group .cg-header .count{font-size:11px;color:var(--text-3);font-weight:400;margin-left:auto}
+.cat-group .cg-header .badge{font-size:9px;background:var(--accent);color:#fff;padding:1px 6px;border-radius:3px}
+.cat-children{padding-left:24px;margin-top:4px}
+.cat-child{display:flex;align-items:center;gap:6px;padding:5px 12px;font-size:13px;color:var(--text-2);border-radius:4px;cursor:pointer}
+.cat-child:hover{background:#fafafa}
+.cat-child .emoji{font-size:14px}
+.cat-child .parts-count{margin-left:auto;font-size:11px;color:var(--text-3)}
+.cat-child.disabled{opacity:.4}
+.cat-child.disabled .parts-count{color:var(--accent)}
+.filter-bar{background:#fff;border-radius:8px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.filter-bar select,.filter-bar input{border:1px solid var(--border);border-radius:6px;padding:7px 12px;font-size:13px;outline:none;font-family:inherit}
+.filter-bar .search-btn{background:var(--primary);color:#fff;border:none;padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer}
+.tab-bar{display:flex;margin-bottom:16px;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
+.tab-bar .tab{padding:12px 24px;font-size:14px;color:var(--text-2);cursor:pointer;border-bottom:3px solid transparent}
+.tab-bar .tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+.tab-bar .tab .count{font-size:12px;color:var(--text-3);margin-left:4px}
+.table-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.table-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.table-toolbar .btn{padding:6px 16px;border-radius:6px;font-size:13px;cursor:pointer;border:none}
+.table-toolbar .btn.export{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:12px;font-size:12px;color:var(--text-3);font-weight:500;border-bottom:1px solid var(--border);background:#fafafa;white-space:nowrap}
+.data-table td{padding:12px;font-size:13px;border-bottom:1px solid var(--border)}
+.data-table tr:hover td{background:#fafafa}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.tag.blue{background:#e6f4ff;color:var(--primary)}
+.tag.green{background:#f6ffed;color:var(--success)}
+.tag.orange{background:#fff7e6;color:#d48806}
+.tag.red{background:#fff1f0;color:var(--danger)}
+.tag.gray{background:#f5f5f5;color:var(--text-3)}
+.tag.purple{background:#f9f0ff;color:#722ed1}
+.action-link{color:var(--primary);font-size:13px;cursor:pointer;margin-right:8px}
+.stock-bar{display:inline-flex;align-items:center;gap:4px}
+.stock-bar .bar{width:60px;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden}
+.stock-bar .fill{height:100%;border-radius:4px}
+.alert-card{background:#fffbe6;border:1px solid #ffe58f;border-radius:8px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.alert-card .icon{font-size:20px}
+.alert-card .text{flex:1;font-size:13px;color:#ad6800}
+.alert-card .btn{background:var(--accent);color:#fff;border:none;padding:6px 16px;border-radius:6px;font-size:12px;cursor:pointer}
+a{text-decoration:none;color:inherit}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo"><h1>🔧 王师傅维修</h1><p>管理后台</p></div>
+<div class="nav-group">
+<div class="group-title">核心管理</div>
+<div class="nav-item" onclick="location.href='dashboard.html'"><span class="icon">📊</span>数据看板</div>
+<div class="nav-item" onclick="location.href='orders.html'"><span class="icon">📋</span>订单管理</div>
+<div class="nav-item" onclick="location.href='masters.html'"><span class="icon">👷</span>师傅管理</div>
+<div class="nav-item" onclick="location.href='users.html'"><span class="icon">👤</span>用户管理</div>
+<div class="nav-item active" onclick="location.href='parts.html'"><span class="icon">📦</span>配件管理</div>
+<div class="nav-item" onclick="location.href='quote-monitor.html'"><span class="icon">💰</span>报价监控</div>
+<div class="nav-item" onclick="location.href='warranty.html'"><span class="icon">🛡️</span>保修管理</div>
+<div class="nav-item" onclick="location.href='complaints.html'"><span class="icon">🚨</span>投诉管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">运营</div>
+<div class="nav-item" onclick="location.href='finance.html'"><span class="icon">💰</span>财务管理</div>
+<div class="nav-item" onclick="location.href='marketing.html'"><span class="icon">🎁</span>营销管理</div>
+<div class="nav-item" onclick="location.href='content.html'"><span class="icon">📝</span>内容管理</div>
+<div class="nav-item" onclick="location.href='master-location.html'"><span class="icon">📍</span>位置管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">系统</div>
+<div class="nav-item" onclick="location.href='settings.html'"><span class="icon">⚙️</span>平台设置</div>
+<div class="nav-item" onclick="location.href='roles.html'"><span class="icon">🔐</span>权限管理</div>
+<div class="nav-item" onclick="location.href='logs.html'"><span class="icon">📋</span>操作日志</div>
+<div class="nav-item" onclick="location.href='export.html'"><span class="icon">📤</span>数据导出</div>
+</div>
+</div>
+<div class="main">
+<div class="topbar">
+<div class="breadcrumb">配件管理</div>
+<div class="actions">
+<button class="btn outline">📥 导出</button>
+<button class="btn primary">+ 添加配件</button>
+<span class="avatar">管</span>
+</div>
+</div>
+
+<div class="stat-row">
+<div class="stat-card"><div class="s-icon" style="background:#e6f4ff">📦</div><div class="s-info"><div class="s-value">186</div><div class="s-label">配件总种类</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#fff7e6">⚠️</div><div class="s-info"><div class="s-value">23</div><div class="s-label">库存偏低</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#fff1f0">❌</div><div class="s-info"><div class="s-value">8</div><div class="s-label">缺货配件</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#f6ffed">💰</div><div class="s-info"><div class="s-value">¥12,580</div><div class="s-label">本月配件采购额</div></div></div>
+</div>
+
+<div class="cat-tree-card">
+<div class="cat-tree-title">
+<span>🌳 品类分类架构</span>
+<button class="btn">+ 添加分类</button>
+</div>
+<div class="cat-tree">
+<div class="cat-col">
+<div class="cat-group">
+<div class="cg-header home"><span class="emoji">🏠</span>家庭维修 <span class="count">8个子类 · 142种配件</span></div>
+<div class="cat-children">
+<div class="cat-child"><span class="emoji">🚿</span>水管管件 <span class="parts-count">28种</span></div>
+<div class="cat-child"><span class="emoji">💡</span>电路材料 <span class="parts-count">22种</span></div>
+<div class="cat-child"><span class="emoji">🚪</span>门窗五金 <span class="parts-count">18种</span></div>
+<div class="cat-child"><span class="emoji">🏠</span>墙面材料 <span class="parts-count">25种</span></div>
+<div class="cat-child"><span class="emoji">🚽</span>卫浴配件 <span class="parts-count">20种</span></div>
+<div class="cat-child"><span class="emoji">🪑</span>家具配件 <span class="parts-count">15种</span></div>
+<div class="cat-child"><span class="emoji">⚡</span>灯具配件 <span class="parts-count">14种</span></div>
+<div class="cat-child"><span class="emoji">🔧</span>通用耗材 <span class="parts-count">10种</span></div>
+</div>
+</div>
+</div>
+<!-- 家电维修分类已隐藏
+<div class="cat-col">
+<div class="cat-group">
+<div class="cg-header app"><span class="emoji">🔌</span>家电维修 <span class="badge">即将上线</span> <span class="count">6个子类 · 44种配件（预留）</span></div>
+<div class="cat-children">
+<div class="cat-child disabled"><span class="emoji">❄️</span>空调配件 <span class="parts-count">12种</span></div>
+<div class="cat-child disabled"><span class="emoji">🌀</span>洗衣机配件 <span class="parts-count">8种</span></div>
+<div class="cat-child disabled"><span class="emoji">🧊</span>冰箱配件 <span class="parts-count">6种</span></div>
+<div class="cat-child disabled"><span class="emoji">🔥</span>热水器配件 <span class="parts-count">8种</span></div>
+<div class="cat-child disabled"><span class="emoji">🍳</span>厨房电器配件 <span class="parts-count">6种</span></div>
+<div class="cat-child disabled"><span class="emoji">📺</span>电视配件 <span class="parts-count">4种</span></div>
+</div>
+</div>
+</div>
+-->
+</div>
+</div>
+
+<div class="alert-card">
+<span class="icon">⚠️</span>
+<span class="text">8种配件缺货，23种库存偏低，影响12位师傅正常接单。建议尽快生成采购单。</span>
+<button class="btn">📋 生成采购单</button>
+</div>
+
+<div class="tab-bar">
+<div class="tab active">全部<span class="count">(186)</span></div>
+<div class="tab">水管管件<span class="count">(28)</span></div>
+<div class="tab">电路材料<span class="count">(22)</span></div>
+<div class="tab">门窗五金<span class="count">(18)</span></div>
+<div class="tab">墙面材料<span class="count">(25)</span></div>
+<div class="tab">卫浴配件<span class="count">(20)</span></div>
+<!-- <div class="tab" style="opacity:.5">家电配件<span class="count">(44)</span></div> -->
+</div>
+
+<div class="filter-bar">
+<select><option>全部仓库</option><option>中央仓</option><option>师傅车配</option></select>
+<select><option>全部状态</option><option>充足</option><option>偏低</option><option>缺货</option></select>
+<select><option>全部分类</option><option>家庭维修</option></select>
+<input type="text" placeholder="配件名称/SKU">
+<button class="search-btn">🔍 搜索</button>
+</div>
+
+<div class="table-card">
+<div class="table-toolbar">
+<div style="display:flex;gap:8px">
+<button class="btn export">📥 导出</button>
+<button class="btn export">🔄 刷新</button>
+</div>
+<div style="font-size:13px;color:var(--text-3)">共 186 条记录</div>
+</div>
+<table class="data-table">
+<thead><tr><th>配件名称</th><th>SKU</th><th>分类</th><th>规格</th><th>参考单价</th><th>总库存</th><th>库存状态</th><th>本月用量</th><th>采购建议</th><th>操作</th></tr></thead>
+<tbody>
+<tr><td>PVC弯头 50mm</td><td>PVC-W-50</td><td>水管管件</td><td>50mm</td><td>¥15</td><td>28</td><td><span class="tag green">充足</span></td><td>5</td><td><span class="tag gray">无需</span></td><td><span class="action-link">详情</span><span class="action-link">编辑</span></td></tr>
+<tr><td>PVC三通管件 50mm</td><td>PVC-T-50</td><td>水管管件</td><td>50mm</td><td>¥15</td><td>0</td><td><span class="tag red">缺货</span></td><td>8</td><td><span class="tag orange">建议采购50个</span></td><td><span class="action-link">详情</span><span class="action-link">编辑</span></td></tr>
+<tr><td>防水密封胶</td><td>SEAL-01</td><td>通用耗材</td><td>300ml</td><td>¥18</td><td>0</td><td><span class="tag red">缺货</span></td><td>12</td><td><span class="tag orange">建议采购30支</span></td><td><span class="action-link">详情</span><span class="action-link">编辑</span></td></tr>
+<tr><td>生料带</td><td>TAPE-01</td><td>通用耗材</td><td>标准</td><td>¥4</td><td>3</td><td><span class="tag orange">偏低</span></td><td>15</td><td><span class="tag orange">建议采购50卷</span></td><td><span class="action-link">详情</span><span class="action-link">编辑</span></td></tr>
+<tr><td>五孔插座面板</td><td>SOCK-5H</td><td>电路材料</td><td>86型</td><td>¥12</td><td>45</td><td><span class="tag green">充足</span></td><td>8</td><td><span class="tag gray">无需</span></td><td><span class="action-link">详情</span><span class="action-link">编辑</span></td></tr>
+<tr><td>空气开关 16A</td><td>BREAK-16</td><td>电路材料</td><td>16A</td><td>¥25</td><td>5</td><td><span class="tag orange">偏低</span></td><td>6</td><td><span class="tag orange">建议采购20个</span></td><td><span class="action-link">详情</span><span class="action-link">编辑</span></td></tr>
+<tr><td>LED灯泡 E27</td><td>LED-E27-9W</td><td>灯具配件</td><td>E27 9W</td><td>¥8</td><td>60</td><td><span class="tag green">充足</span></td><td>10</td><td><span class="tag gray">无需</span></td><td><span class="action-link">详情</span><span class="action-link">编辑</span></td></tr>
+<tr><td>角阀 4分</td><td>VALV-4F</td><td>水管管件</td><td>4分</td><td>¥8</td><td>32</td><td><span class="tag green">充足</span></td><td>4</td><td><span class="tag gray">无需</span></td><td><span class="action-link">详情</span><span class="action-link">编辑</span></td></tr>
+</tbody>
+</table>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:16px">
+<button style="padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)">‹</button>
+<button style="padding:6px 12px;border:1px solid var(--primary);border-radius:4px;font-size:13px;cursor:pointer;background:var(--primary);color:#fff">1</button>
+<button style="padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)">2</button>
+<button style="padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)">3</button>
+<button style="padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)">›</button>
+<span style="font-size:13px;color:var(--text-3);margin-left:12px">共 186 条，每页 8 条</span>
+</div>
+</div>
+</div>
+</body>
+</html>

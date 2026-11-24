@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="在线客服咨询，解答维修相关问题。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/c-user/chat.html">
+<meta property="og:title" content="在线客服 - 王师傅维修">
+<meta property="og:description" content="在线客服咨询，解答维修相关问题。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/c-user/chat.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在线客服 - 王师傅维修">
+<meta name="twitter:description" content="在线客服咨询，解答维修相关问题。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>在线客服 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column;height:100vh}
+.top-bar{height:44px;background:linear-gradient(135deg,var(--primary),#4096ff);display:flex;align-items:center;padding:0 12px;color:#fff;flex-shrink:0}
+.top-bar .back{font-size:20px;width:28px;cursor:pointer}
+.top-bar .info{flex:1;text-align:center}
+.top-bar .info h1{font-size:16px;font-weight:600}
+.top-bar .info p{font-size:11px;opacity:.8}
+.top-bar .more{width:28px;text-align:right;font-size:18px;cursor:pointer}
+.chat-area{flex:1;overflow-y:auto;padding:12px 16px;background:#f0f2f5}
+.time-divider{text-align:center;font-size:11px;color:var(--text-3);margin:12px 0}
+.msg-row{display:flex;margin-bottom:12px;align-items:flex-start}
+.msg-row.self{justify-content:flex-end}
+.msg-row .avatar{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;background:#fff}
+.msg-row .bubble{max-width:240px;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;word-wrap:break-word}
+.msg-row .bubble .time{font-size:10px;opacity:.6;margin-top:4px;text-align:right}
+.msg-row.other .avatar{margin-right:8px;background:var(--primary);color:#fff}
+.msg-row.other .bubble{background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.msg-row.self .avatar{margin-left:8px;background:var(--accent);color:#fff;order:2}
+.msg-row.self .bubble{background:linear-gradient(135deg,var(--primary),#4096ff);color:#fff;border-bottom-right-radius:4px;order:1}
+.quick-btns{display:flex;gap:8px;padding:8px 16px;overflow-x:auto;flex-wrap:nowrap;flex-shrink:0;background:#fff;border-top:1px solid var(--border)}
+.quick-btns::-webkit-scrollbar{display:none}
+.quick-btn{white-space:nowrap;padding:6px 14px;border:1px solid var(--primary);border-radius:16px;font-size:12px;color:var(--primary);background:#fff;cursor:pointer;flex-shrink:0}
+.input-area{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--border);align-items:center;flex-shrink:0}
+.input-area input{flex:1;border:1px solid var(--border);border-radius:20px;padding:8px 14px;font-size:14px;outline:none;font-family:inherit}
+.input-area input:focus{border-color:var(--primary)}
+.input-area .send-btn{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0;border:none}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(0,0,0,.75);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;opacity:0;transition:all .3s;z-index:1000;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:720px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:720px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:20px 28px}
+  .card{padding:20px;margin-bottom:14px}
+  .card-title{font-size:16px}
+  /* Form specific */
+  .form-group{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}
+  .form-label{width:100px;text-align:right;padding-top:10px;flex-shrink:0;margin-bottom:0}
+  .form-input,.textarea{flex:1;font-size:15px;padding:12px 14px}
+  .form-input::placeholder{font-size:14px}
+  .service-summary{padding-bottom:16px}
+  .service-summary .icon{width:56px;height:56px;font-size:28px}
+  .price-detail{padding:12px 0}
+  .price-line{font-size:15px}
+  .price-line.total{font-size:18px}
+  .photo-upload{gap:12px}
+  .photo-slot{width:84px;height:84px;font-size:13px}
+  .photo-slot .plus{font-size:28px}
+  .photo-slot.uploaded{font-size:32px}
+  .note-box{padding:12px;font-size:13px}
+  .btn,.btn-sm{font-size:15px;padding:13px 0}
+  .bottom-bar{max-width:720px;padding:14px 24px}
+  .bottom-bar .btn{padding:14px 40px;font-size:16px}
+  /* Progress steps */
+  .progress-steps{padding:14px 0}
+  .p-step .dot{width:28px;height:28px;font-size:13px}
+  .p-step .label{font-size:11px}
+  /* Specific form layouts */
+  .login-form,.register-form,.verify-form{padding:20px 0}
+  .login-form .form-group,.register-form .form-group{flex-direction:column;gap:6px}
+  .login-form .form-label,.register-form .form-label{width:auto;text-align:left;padding-top:0}
+}
+@media (min-width:1200px){
+  .phone{max-width:800px}
+  .bottom-nav,.top-bar{max-width:800px}
+  body{font-size:16px}
+  .content{padding:24px 36px}
+  .form-input,.textarea{font-size:16px;padding:14px 16px}
+  .btn{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" role="banner">
+<span class="back" onclick="history.back()">&#8249;</span>
+<div class="info">
+<h1>客服小助手</h1>
+<p>王师傅维修官方客服</p>
+</div>
+<span class="more">&#8942;</span>
+</div>
+
+<div class="chat-area" id="chatArea">
+<div class="time-divider">09:30</div>
+<div class="msg-row other">
+<div class="avatar">&#129302;</div>
+<div class="bubble">您好！欢迎来到王师傅维修，有什么可以帮您的？<div class="time">09:30</div></div>
+</div>
+<div class="msg-row self">
+<div class="bubble">师傅报价太高，我可以拒绝吗？<div class="time">09:31</div></div>
+<div class="avatar">&#128100;</div>
+</div>
+<div class="msg-row other">
+<div class="avatar">&#129302;</div>
+<div class="bubble">当然可以！您对报价不满意可以直接拒绝，师傅会离开，上门费30元作为师傅上门检测的成本费用。您也可以重新匹配其他师傅。<div class="time">09:31</div></div>
+</div>
+<div class="msg-row self">
+<div class="bubble">保修期是多久？<div class="time">09:32</div></div>
+<div class="avatar">&#128100;</div>
+</div>
+<div class="msg-row other">
+<div class="avatar">&#129302;</div>
+<div class="bubble">维修部位90天质保，更换配件1年厂家质保。保修期内同一问题免费上门维修，不收取上门费。<div class="time">09:32</div></div>
+</div>
+</div>
+
+<div class="quick-btns">
+<div class="quick-btn" onclick="sendQuick('师傅迟到了怎么办')">师傅迟到</div>
+<div class="quick-btn" onclick="sendQuick('怎么申请退款')">申请退款</div>
+<div class="quick-btn" onclick="sendQuick('保修期多久')">保修期</div>
+<div class="quick-btn" onclick="sendQuick('收费标准')">收费标准</div>
+<div class="quick-btn" onclick="sendQuick('怎么投诉')">投诉渠道</div>
+</div>
+
+<div class="input-area">
+<input type="text" id="msgInput" placeholder="请输入您的问题..." onkeypress="if(event.key==='Enter')sendMsg()">
+<div class="send-btn" onclick="sendMsg()">&#9654;</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg){
+var t=document.getElementById('toast');
+t.textContent=msg;
+t.classList.add('show');
+setTimeout(function(){t.classList.remove('show')},2500);
+}
+function sendQuick(text){
+var area=document.getElementById('chatArea');
+var now=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+area.innerHTML+='<div class="msg-row self"><div class="bubble">'+text+'<div class="time">'+now+'</div></div><div class="avatar">&#128100;</div></div>';
+area.scrollTop=area.scrollHeight;
+setTimeout(function(){
+var replies={
+'师傅迟到了怎么办':'师傅迟到15分钟以上，您可以申请取消订单，上门费全额退还。我们也会对师傅进行处罚。',
+'申请退款':'您可以在"我的订单"中找到对应订单，点击"申请退款"，选择退款原因并提交，我们会在3个工作日内处理。',
+'保修期多久':'维修部位90天质保，更换配件1年厂家质保。保修期内同一问题免费上门维修。',
+'收费标准':'上门费30元（定金），维修费根据实际诊断报价。报价确认后才施工，不满意不收费。',
+'投诉渠道':'您可以在订单详情页点击"投诉反馈"提交投诉，或拨打客服热线400-XXX-XXXX。'
+};
+var reply=replies[text]||'好的，已为您记录，客服专员会尽快处理。';
+area.innerHTML+='<div class="msg-row other"><div class="avatar">&#129302;</div><div class="bubble">'+reply+'<div class="time">'+now+'</div></div></div>';
+area.scrollTop=area.scrollHeight;
+},800);
+}
+function sendMsg(){
+var input=document.getElementById('msgInput');
+var text=input.value.trim();
+if(!text){showToast('请输入内容');return;}
+sendQuick(text);
+input.value='';
+}
+</script>
+</body>
+</html>

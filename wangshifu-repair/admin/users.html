@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/admin/users.html">
+<meta property="og:title" content="用户管理 - 王师傅维修管理后台">
+<meta property="og:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/admin/users.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用户管理 - 王师傅维修管理后台">
+<meta name="twitter:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>用户管理 - 王师傅维修管理后台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f0f2f5;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#e8e8e8;--sidebar:#001529;--sidebar-active:#1677ff}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--sidebar);color:rgba(255,255,255,.65);position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+.sidebar .logo{padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar .logo h1{color:#fff;font-size:18px;font-weight:700}
+.sidebar .logo p{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+.nav-group{padding:8px 0}
+.nav-group .group-title{padding:8px 20px;font-size:11px;color:rgba(255,255,255,.35);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;font-size:14px;transition:all .2s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--sidebar-active);color:#fff}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+.main{flex:1;margin-left:220px;padding:20px}
+.topbar{background:#fff;border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.topbar .breadcrumb{font-size:16px;font-weight:600}
+.topbar .breadcrumb span{color:var(--text-3);font-weight:400;font-size:13px;margin-left:8px}
+.topbar .actions{display:flex;align-items:center;gap:12px}
+.topbar .actions .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:8px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;gap:14px;align-items:center}
+.stat-card .s-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.stat-card .s-info .s-value{font-size:24px;font-weight:700}
+.stat-card .s-info .s-label{font-size:12px;color:var(--text-3);margin-top:2px}
+.filter-bar{background:#fff;border-radius:8px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.filter-bar select,.filter-bar input{border:1px solid var(--border);border-radius:6px;padding:7px 12px;font-size:13px;outline:none;font-family:inherit}
+.filter-bar select:focus,.filter-bar input:focus{border-color:var(--primary)}
+.filter-bar .search-btn{background:var(--primary);color:#fff;border:none;padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer}
+.filter-bar .reset-btn{background:#fff;border:1px solid var(--border);color:var(--text-2);padding:8px 16px;border-radius:6px;font-size:13px;cursor:pointer}
+.table-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.table-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.table-toolbar .btn{padding:6px 16px;border-radius:6px;font-size:13px;cursor:pointer;border:none}
+.table-toolbar .btn.export{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.table-toolbar .btn.primary{background:var(--primary);color:#fff}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:12px;font-size:12px;color:var(--text-3);font-weight:500;border-bottom:1px solid var(--border);background:#fafafa;white-space:nowrap}
+.data-table td{padding:12px;font-size:13px;border-bottom:1px solid var(--border)}
+.data-table tr:hover td{background:#fafafa}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.tag.blue{background:#e6f4ff;color:var(--primary)}
+.tag.green{background:#f6ffed;color:var(--success)}
+.tag.orange{background:#fff7e6;color:#d48806}
+.tag.red{background:#fff1f0;color:var(--danger)}
+.tag.gray{background:#f5f5f5;color:var(--text-3)}
+.tag.purple{background:#f9f0ff;color:#722ed1}
+.action-link{color:var(--primary);font-size:13px;cursor:pointer;margin-right:8px}
+.pagination{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:16px}
+.pagination .p-btn{padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)}
+.pagination .p-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.user-cell{display:flex;align-items:center;gap:8px}
+.user-cell .avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:12px;width:720px;max-width:90%;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:10}
+.modal-header h2{font-size:16px;font-weight:600}
+.modal-header .close{font-size:22px;cursor:pointer;color:var(--text-3)}
+.modal-body{padding:20px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.detail-item .label{font-size:12px;color:var(--text-3);margin-bottom:4px}
+.detail-item .value{font-size:14px;color:var(--text);font-weight:500}
+.detail-section{margin-bottom:20px}
+.detail-section h4{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--text);display:flex;align-items:center;gap:6px}
+.sub-table{width:100%;border-collapse:collapse;margin-top:8px}
+.sub-table th{text-align:left;padding:8px 10px;font-size:12px;color:var(--text-3);font-weight:500;border-bottom:1px solid var(--border);background:#fafafa}
+.sub-table td{padding:8px 10px;font-size:12px;border-bottom:1px solid var(--border)}
+.sub-table tr:hover td{background:#fafafa}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:0;background:#fff}
+.modal-footer .btn{padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer;border:none}
+.modal-footer .btn.secondary{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.toast{position:fixed;top:20px;right:20px;background:#fff;border-radius:8px;padding:14px 20px;box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;align-items:center;gap:10px;z-index:2000;font-size:14px;min-width:260px}
+.toast.show{display:flex;animation:toastIn .3s ease}
+.toast.success{border-left:4px solid var(--success)}
+.toast.error{border-left:4px solid var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+a{text-decoration:none;color:inherit}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo"><h1>🔧 王师傅维修</h1><p>管理后台</p></div>
+<div class="nav-group">
+<div class="group-title">核心管理</div>
+<div class="nav-item" onclick="location.href='dashboard.html'"><span class="icon">📊</span>数据看板</div>
+<div class="nav-item" onclick="location.href='orders.html'"><span class="icon">📋</span>订单管理</div>
+<div class="nav-item" onclick="location.href='masters.html'"><span class="icon">👷</span>师傅管理</div>
+<div class="nav-item active" onclick="location.href='users.html'"><span class="icon">👤</span>用户管理</div>
+<div class="nav-item" onclick="location.href='parts.html'"><span class="icon">📦</span>配件管理</div>
+<div class="nav-item" onclick="location.href='quote-monitor.html'"><span class="icon">💰</span>报价监控</div>
+<div class="nav-item" onclick="location.href='warranty.html'"><span class="icon">🛡️</span>保修管理</div>
+<div class="nav-item" onclick="location.href='complaints.html'"><span class="icon">🚨</span>投诉管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">运营</div>
+<div class="nav-item" onclick="location.href='finance.html'"><span class="icon">💰</span>财务管理</div>
+<div class="nav-item" onclick="location.href='marketing.html'"><span class="icon">🎁</span>营销管理</div>
+<div class="nav-item" onclick="location.href='content.html'"><span class="icon">📝</span>内容管理</div>
+<div class="nav-item" onclick="location.href='master-location.html'"><span class="icon">📍</span>位置管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">系统</div>
+<div class="nav-item" onclick="location.href='settings.html'"><span class="icon">⚙️</span>平台设置</div>
+<div class="nav-item" onclick="location.href='roles.html'"><span class="icon">🔐</span>权限管理</div>
+<div class="nav-item" onclick="location.href='logs.html'"><span class="icon">📋</span>操作日志</div>
+<div class="nav-item" onclick="location.href='export.html'"><span class="icon">📤</span>数据导出</div>
+</div>
+</div>
+<div class="main">
+<div class="topbar">
+<div class="breadcrumb">用户管理 <span>C端用户管理</span></div>
+<div class="actions"><span class="avatar">管</span></div>
+</div>
+<div class="stat-row">
+<div class="stat-card"><div class="s-icon" style="background:#e6f4ff">👥</div><div class="s-info"><div class="s-value">8,642</div><div class="s-label">注册用户总数</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#f6ffed">➕</div><div class="s-info"><div class="s-value">+126</div><div class="s-label">今日新增</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#fff7e6">🔥</div><div class="s-info"><div class="s-value">3,210</div><div class="s-label">活跃用户数</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#fff1f0">🚨</div><div class="s-info"><div class="s-value">8</div><div class="s-label">待处理投诉</div></div></div>
+</div>
+<div class="filter-bar">
+<select><option>全部类型</option><option>普通用户</option><option>VIP用户</option></select>
+<input type="date" value="2026-01-01">
+<span style="color:var(--text-3)">至</span>
+<input type="date" value="2026-09-06">
+<input type="text" placeholder="搜索用户昵称/手机号" style="flex:1;max-width:260px;">
+<button class="search-btn">🔍 搜索</button>
+<button class="reset-btn">重置</button>
+</div>
+<div class="table-card">
+<div class="table-toolbar">
+<div style="display:flex;gap:8px"><button class="btn export">📥 导出</button><button class="btn export">🔄 刷新</button></div>
+<div style="font-size:13px;color:var(--text-3)">共 8,642 条记录</div>
+</div>
+<table class="data-table">
+<thead><tr><th>用户ID</th><th>昵称/头像</th><th>手机号</th><th>注册时间</th><th>订单数</th><th>最近下单</th><th>状态</th><th>操作</th></tr></thead>
+<tbody>
+<tr><td>U10001</td><td><div class="user-cell"><div class="avatar" style="background:#1677ff">王</div><span>王大明</span></div></td><td>138****1234</td><td>2025-03-12</td><td>12</td><td>2026-09-05</td><td><span class="tag green">正常</span></td><td><span class="action-link" onclick="openUserDetail('U10001')">查看</span><span class="action-link">编辑</span><span class="action-link">禁用</span></td></tr>
+<tr><td>U10002</td><td><div class="user-cell"><div class="avatar" style="background:#00b578">李</div><span>李小红</span></div></td><td>139****5678</td><td>2025-05-20</td><td>8</td><td>2026-08-28</td><td><span class="tag green">正常</span></td><td><span class="action-link" onclick="openUserDetail('U10002')">查看</span><span class="action-link">编辑</span><span class="action-link">禁用</span></td></tr>
+<tr><td>U10003</td><td><div class="user-cell"><div class="avatar" style="background:#ff8c00">张</div><span>张三</span></div></td><td>137****9012</td><td>2025-07-08</td><td>5</td><td>2026-08-15</td><td><span class="tag orange">冻结</span></td><td><span class="action-link" onclick="openUserDetail('U10003')">查看</span><span class="action-link">编辑</span><span class="action-link">启用</span></td></tr>
+<tr><td>U10004</td><td><div class="user-cell"><div class="avatar" style="background:#722ed1">赵</div><span>赵小美</span></div></td><td>136****3456</td><td>2025-08-15</td><td>20</td><td>2026-09-04</td><td><span class="tag blue">VIP</span></td><td><span class="action-link" onclick="openUserDetail('U10004')">查看</span><span class="action-link">编辑</span><span class="action-link">禁用</span></td></tr>
+<tr><td>U10005</td><td><div class="user-cell"><div class="avatar" style="background:#ff4d4f">孙</div><span>孙强</span></div></td><td>135****7890</td><td>2025-09-01</td><td>3</td><td>2026-07-20</td><td><span class="tag gray">注销</span></td><td><span class="action-link" onclick="openUserDetail('U10005')">查看</span><span class="action-link">编辑</span></td></tr>
+<tr><td>U10006</td><td><div class="user-cell"><div class="avatar" style="background:#1677ff">周</div><span>周杰</span></div></td><td>134****1111</td><td>2025-10-10</td><td>15</td><td>2026-09-02</td><td><span class="tag green">正常</span></td><td><span class="action-link" onclick="openUserDetail('U10006')">查看</span><span class="action-link">编辑</span><span class="action-link">禁用</span></td></tr>
+<tr><td>U10007</td><td><div class="user-cell"><div class="avatar" style="background:#00b578">吴</div><span>吴丽</span></div></td><td>133****2222</td><td>2025-11-22</td><td>6</td><td>2026-08-30</td><td><span class="tag green">正常</span></td><td><span class="action-link" onclick="openUserDetail('U10007')">查看</span><span class="action-link">编辑</span><span class="action-link">禁用</span></td></tr>
+<tr><td>U10008</td><td><div class="user-cell"><div class="avatar" style="background:#ff8c00">郑</div><span>郑华</span></div></td><td>132****3333</td><td>2025-12-05</td><td>9</td><td>2026-09-01</td><td><span class="tag blue">VIP</span></td><td><span class="action-link" onclick="openUserDetail('U10008')">查看</span><span class="action-link">编辑</span><span class="action-link">禁用</span></td></tr>
+<tr><td>U10009</td><td><div class="user-cell"><div class="avatar" style="background:#722ed1">冯</div><span>冯雪</span></div></td><td>131****4444</td><td>2026-01-18</td><td>2</td><td>2026-08-10</td><td><span class="tag green">正常</span></td><td><span class="action-link" onclick="openUserDetail('U10009')">查看</span><span class="action-link">编辑</span><span class="action-link">禁用</span></td></tr>
+<tr><td>U10010</td><td><div class="user-cell"><div class="avatar" style="background:#1677ff">陈</div><span>陈伟</span></div></td><td>130****5555</td><td>2026-02-28</td><td>1</td><td>2026-08-05</td><td><span class="tag orange">冻结</span></td><td><span class="action-link" onclick="openUserDetail('U10010')">查看</span><span class="action-link">编辑</span><span class="action-link">启用</span></td></tr>
+</tbody>
+</table>
+<div class="pagination">
+<button class="p-btn">‹</button><button class="p-btn active">1</button><button class="p-btn">2</button><button class="p-btn">3</button><button class="p-btn">›</button>
+<span style="font-size:13px;color:var(--text-3);margin-left:12px">每页 10 条，共 865 页</span>
+</div>
+</div>
+</div>
+
+<div class="modal-overlay" id="userModal">
+<div class="modal">
+<div class="modal-header"><h2>👤 用户详情</h2><span class="close" onclick="closeUserModal()">&times;</span></div>
+<div class="modal-body">
+<div class="detail-grid">
+<div class="detail-item"><div class="label">用户ID</div><div class="value" id="m-id">U10001</div></div>
+<div class="detail-item"><div class="label">昵称</div><div class="value" id="m-name">王大明</div></div>
+<div class="detail-item"><div class="label">手机号</div><div class="value" id="m-phone">138****1234</div></div>
+<div class="detail-item"><div class="label">注册时间</div><div class="value" id="m-reg">2025-03-12</div></div>
+<div class="detail-item"><div class="label">用户类型</div><div class="value"><span class="tag green">普通用户</span></div></div>
+<div class="detail-item"><div class="label">累计消费</div><div class="value">¥1,248.00</div></div>
+</div>
+<div class="detail-section"><h4>📋 订单历史</h4>
+<table class="sub-table"><thead><tr><th>订单号</th><th>服务</th><th>金额</th><th>状态</th><th>时间</th></tr></thead>
+<tbody><tr><td>WSF20260905143001</td><td>水管漏水维修</td><td>¥129.00</td><td><span class="tag blue">进行中</span></td><td>09/05</td></tr>
+<tr><td>WSF20260828140001</td><td>水龙头更换</td><td>¥59</td><td><span class="tag green">已完成</span></td><td>08/28</td></tr>
+<tr><td>WSF20260715100001</td><td>电路跳闸检测</td><td>¥79</td><td><span class="tag green">已完成</span></td><td>07/15</td></tr>
+</tbody></table>
+</div>
+<div class="detail-section"><h4>⭐ 评价记录</h4>
+<table class="sub-table"><thead><tr><th>订单</th><th>师傅</th><th>评分</th><th>评价内容</th><th>时间</th></tr></thead>
+<tbody><tr><td>WSF20260905</td><td>王建国</td><td>⭐5.0</td><td>服务很好，上门很快</td><td>09/05</td></tr>
+<tr><td>WSF20260828</td><td>李志强</td><td>⭐4.5</td><td>价格公道，技术不错</td><td>08/28</td></tr>
+</tbody></table>
+</div>
+<div class="detail-section"><h4>🚨 投诉记录</h4>
+<table class="sub-table"><thead><tr><th>投诉类型</th><th>内容</th><th>状态</th><th>时间</th></tr></thead>
+<tbody><tr><td>服务态度</td><td>师傅迟到30分钟</td><td><span class="tag green">已处理</span></td><td>08/01</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="modal-footer"><button class="btn secondary" onclick="closeUserModal()">关闭</button></div>
+</div>
+</div>
+
+<script>
+function showToast(msg,type){
+  var t=document.createElement('div');t.className='toast '+type;t.innerHTML='<span class="icon">'+(type==='success'?'✅':'❌')+'</span><span>'+msg+'</span>';document.body.appendChild(t);t.classList.add('show');setTimeout(function(){t.remove();},2500);
+}
+function openUserDetail(id){
+  document.getElementById('userModal').classList.add('show');
+}
+function closeUserModal(){
+  document.getElementById('userModal').classList.remove('show');
+}
+document.getElementById('userModal').addEventListener('click',function(e){
+  if(e.target===this) closeUserModal();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="师傅入驻认证流程，实名认证+技能认证+资料审核。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/master/audit-status.html">
+<meta property="og:title" content="王师傅维修 - 入驻进度">
+<meta property="og:description" content="师傅入驻认证流程，实名认证+技能认证+资料审核。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/master/audit-status.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="王师傅维修 - 入驻进度">
+<meta name="twitter:description" content="师傅入驻认证流程，实名认证+技能认证+资料审核。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+  <title>王师傅维修 - 入驻进度</title>
+  <style>
+    :root { --primary:#1677ff; --accent:#ff8c00; --success:#00b578; --danger:#ff4d4f; --warning:#ff9500; --bg:#f5f6fa; --card:#fff; --text:#1a1a1a; --text-2:#666; --text-3:#999; --border:#eee; --radius:12px; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); width:375px; max-width:100%; margin:0 auto; min-height:100vh; }
+    .header { display:flex; align-items:center; padding:12px 16px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    .header .back { font-size:20px; color:var(--text); text-decoration:none; margin-right:12px; }
+    .header h2 { font-size:17px; color:var(--text); font-weight:600; flex:1; text-align:center; margin-right:28px; }
+    .tab-bar { display:flex; background:var(--card); margin-bottom:12px; }
+    .tab-bar button { flex:1; padding:12px; border:none; background:none; font-size:14px; color:var(--text-2); cursor:pointer; position:relative; }
+    .tab-bar button.active { color:var(--primary); font-weight:600; }
+    .tab-bar button.active::after { content:""; position:absolute; bottom:0; left:20%; width:60%; height:3px; background:var(--primary); border-radius:2px; }
+    .status-box { background:var(--card); padding:48px 24px 32px; text-align:center; margin-bottom:12px; }
+    .status-icon { font-size:72px; margin-bottom:16px; }
+    .status-title { font-size:20px; font-weight:600; color:var(--text); margin-bottom:8px; }
+    .status-desc { font-size:14px; color:var(--text-2); line-height:1.6; }
+    .spinner { width:60px; height:60px; border:4px solid var(--border); border-top-color:var(--primary); border-radius:50%; animation:spin 1s linear infinite; margin:0 auto 16px; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .progress-bar { width:200px; height:6px; background:var(--border); border-radius:3px; margin:16px auto 0; overflow:hidden; }
+    .progress-bar .fill { height:100%; background:var(--primary); border-radius:3px; animation:progress 2s ease-in-out infinite; }
+    @keyframes progress { 0%{width:30%;} 50%{width:70%;} 100%{width:30%;} }
+    .reject-list { text-align:left; max-width:280px; margin:16px auto 0; }
+    .reject-list li { font-size:13px; color:var(--danger); margin-bottom:8px; display:flex; align-items:center; }
+    .reject-list li::before { content:"&#10007;"; margin-right:8px; font-size:14px; }
+    .btn-primary { width:calc(100% - 32px); margin:0 16px; padding:14px; border:none; background:var(--primary); color:#fff; font-size:16px; border-radius:var(--radius); cursor:pointer; font-weight:500; display:block; text-align:center; text-decoration:none; }
+    .btn-success { background:var(--success)!important; }
+    .btn-danger { background:var(--danger)!important; }
+    .link-area { text-align:center; margin-top:16px; font-size:14px; color:var(--text-2); }
+    .link-area a { color:var(--primary); text-decoration:none; }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+    .toast { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.75); color:#fff; padding:12px 24px; border-radius:8px; font-size:14px; z-index:1000; opacity:0; transition:opacity 0.3s; pointer-events:none; }
+    .toast.show { opacity:1; }
+  
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:800px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:800px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px}
+  .card{padding:18px;margin-bottom:14px}
+  .card-title{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  /* Settings specific: two-column for lists */
+  .menu-card,.profile-header,.stat-row,.switch-row,.loc-field,.history-item,.area-tag{padding:14px 0}
+  .menu-item{padding:14px 16px}
+  .menu-item .text{font-size:15px}
+  .switch-row .s-label{font-size:15px}
+  .switch-row .s-desc{font-size:13px}
+  .loc-field .l-label{width:80px;font-size:14px}
+  .loc-field .l-value{font-size:15px}
+  .area-slider .area-val{font-size:15px}
+  .area-tag{padding:4px 12px;font-size:13px}
+  .profile-avatar{width:64px;height:64px;font-size:32px}
+  .profile-info .name{font-size:20px}
+  .stat-item .num{font-size:22px}
+  .stat-item .label{font-size:12px}
+  .vip-card{padding:18px}
+  .quick-grid{gap:10px;padding:14px}
+  .quick-item .icon{width:44px;height:44px;font-size:22px}
+  .service-guarantee{padding:14px}
+  /* Upload / verify grids */
+  .upload-grid,.photo-grid,.id-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .upload-item,.photo-item,.id-item{margin-bottom:0}
+  .upload-box,.id-box{height:160px}
+  .audit-step{padding:14px}
+  .step-title{font-size:15px}
+}
+@media (min-width:1200px){
+  .phone{max-width:900px}
+  .bottom-nav,.top-bar{max-width:900px}
+  body{font-size:16px}
+  .content{padding:20px 32px}
+  .upload-grid,.photo-grid,.id-grid{grid-template-columns:repeat(3,1fr)}
+  .card{padding:20px}
+}
+</style>
+</head>
+<body>
+  <div class="header">
+    <a href="upload-docs.html" class="back">&#8249;</a>
+    <h2>入驻进度</h2>
+  </div>
+  <div class="tab-bar">
+    <button class="active" onclick="switchTab('pending',this)">审核中</button>
+    <button onclick="switchTab('pass',this)">已通过</button>
+    <button onclick="switchTab('reject',this)">已驳回</button>
+  </div>
+  <div id="tab-pending" class="tab-content active">
+    <div class="status-box">
+      <div class="spinner"></div>
+      <div class="status-title">资料审核中</div>
+      <div class="status-desc">预计1-3个工作日完成审核<br>请耐心等待</div>
+      <div class="progress-bar"><div class="fill"></div></div>
+    </div>
+    <div class="link-area">
+      如有疑问，<a href="javascript:showToast('客服电话：400-888-9999')">联系客服</a>
+    </div>
+  </div>
+  <div id="tab-pass" class="tab-content">
+    <div class="status-box">
+      <div class="status-icon" style="color:var(--success);">&#10003;</div>
+      <div class="status-title">恭喜您，审核通过！</div>
+      <div class="status-desc">您已成功入驻王师傅维修平台<br>现在可以开始接单服务了</div>
+    </div>
+    <a href="master-index.html" class="btn-primary btn-success">立即开始接单</a>
+    <div class="link-area">
+      <a href="register.html">完善个人资料</a>
+    </div>
+  </div>
+  <div id="tab-reject" class="tab-content">
+    <div class="status-box">
+      <div class="status-icon" style="color:var(--danger);">&#10007;</div>
+      <div class="status-title">审核未通过</div>
+      <div class="status-desc">您的入驻申请未通过审核<br>请根据以下原因修改后重新提交</div>
+      <ul class="reject-list">
+        <li>资料填写不完整，缺少紧急联系人信息</li>
+        <li>身份证照片模糊，无法清晰识别证件信息</li>
+        <li>所选技能与实际工作经验不符</li>
+      </ul>
+    </div>
+    <button class="btn-primary btn-danger" onclick="location.href='register.html'">重新提交</button>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); }
+    function switchTab(type,btn){ document.querySelectorAll('.tab-bar button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active')); document.getElementById('tab-'+type).classList.add('active'); }
+    // URL参数切换状态
+    window.onload=function(){ const params=new URLSearchParams(location.search); const s=params.get('status'); if(s==='pass'){ switchTab('pass',document.querySelectorAll('.tab-bar button')[1]); } else if(s==='reject'){ switchTab('reject',document.querySelectorAll('.tab-bar button')[2]); } };
+  </script>
+</body>
+</html>

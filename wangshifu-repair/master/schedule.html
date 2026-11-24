@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="工作时间 - 王师傅维修 - 王师傅维修是西安专业的上门维修平台，提供水电维修、管道疏通、卫浴维修等服务，持证师傅、价格透明、90天质保。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/master/schedule.html">
+<meta property="og:title" content="工作时间 - 王师傅维修">
+<meta property="og:description" content="工作时间 - 王师傅维修 - 王师傅维修是西安专业的上门维修平台，提供水电维修、管道疏通、卫浴维修等服务，持证师傅、价格透明、90天质保。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/master/schedule.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="工作时间 - 王师傅维修">
+<meta name="twitter:description" content="工作时间 - 王师傅维修 - 王师傅维修是西安专业的上门维修平台，提供水电维修、管道疏通、卫浴维修等服务，持证师傅、价格透明、90天质保。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>工作时间 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;padding-bottom:80px}
+.header{height:48px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header .back{font-size:18px;cursor:pointer}
+.header h1{font-size:17px;font-weight:600;flex:1}
+.section{background:#fff;margin:12px 16px;border-radius:var(--radius);padding:16px}
+.section-title{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between}
+.toggle-row .left{display:flex;flex-direction:column;gap:3px}
+.toggle-row .left .label{font-size:15px;font-weight:500}
+.toggle-row .left .sub{font-size:12px;color:var(--text-3)}
+.toggle-row .right{position:relative;width:52px;height:30px}
+.toggle-row .right input{opacity:0;width:0;height:0}
+.toggle-row .right .slider{position:absolute;cursor:pointer;inset:0;background:var(--border);border-radius:15px;transition:.2s}
+.toggle-row .right .slider::before{position:absolute;content:"";height:26px;width:26px;left:2px;bottom:2px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle-row .right input:checked+.slider{background:var(--success)}
+.toggle-row .right input:checked+.slider::before{transform:translateX(22px)}
+.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:4px}
+.day-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.day-item .circle{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:.2s}
+.day-item.active .circle{border-color:var(--success);background:#f6ffed;color:var(--success)}
+.day-item .label{font-size:11px;color:var(--text-3)}
+.time-range{display:flex;align-items:center;gap:12px;justify-content:center;padding:10px 0}
+.time-range input[type="time"]{font-size:16px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);font-family:inherit}
+.time-range .dash{color:var(--text-3);font-size:16px}
+.leave-item{background:#fafafa;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;border:1px solid var(--border)}
+.leave-item .top{display:flex;gap:8px}
+.leave-item input[type="date"]{flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;color:var(--text)}
+.leave-item input[type="text"]{flex:2;padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;color:var(--text)}
+.add-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1px dashed var(--border);border-radius:8px;color:var(--primary);font-size:13px;cursor:pointer;margin-top:4px}
+.fab{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;background:#fff;border-top:1px solid var(--border);padding:12px 16px;z-index:200}
+.fab button{width:100%;padding:14px 0;background:var(--primary);color:#fff;border:none;border-radius:24px;font-size:15px;font-weight:600;cursor:pointer}
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:999}
+.toast.show{opacity:1}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:900px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:900px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px}
+  .tab-bar .tab{padding:12px 0;font-size:15px}
+  /* List items as card grid */
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card,.history-item,.master-row,.parts-card,.credit-item,.timeline-item{padding:16px;margin-bottom:12px}
+  .order-body .icon{width:52px;height:52px;font-size:26px}
+  .order-body .info h4{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  .card{padding:18px;margin-bottom:14px}
+  .section{margin:0 20px 14px}
+  .section-header h3{font-size:17px}
+  .filter-bar{padding:12px 16px}
+  .filter-bar input,.filter-bar select{padding:8px 12px;font-size:14px}
+  /* Specific grids */
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .message-item,.coupon-card,.address-card,.appeal-item,.warranty-card,.leave-item{margin-bottom:0}
+}
+@media (min-width:1200px){
+  .phone{max-width:1100px}
+  .bottom-nav,.top-bar{max-width:1100px}
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{grid-template-columns:repeat(3,1fr)}
+  body{font-size:16px}
+  .content{padding:20px 32px}
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="header">
+<span class="back" onclick="history.back()">&#x2039;</span>
+<h1>工作时间</h1>
+</div>
+<div class="section">
+<div class="section-title">&#x1F6E1; 接单开关</div>
+<div class="toggle-row">
+<div class="left">
+<div class="label">接受新订单</div>
+<div class="sub">关闭后将不再收到新订单推送</div>
+</div>
+<div class="right">
+<label><input type="checkbox" id="orderToggle" checked><span class="slider"></span></label>
+</div>
+</div>
+</div>
+<div class="section">
+<div class="section-title">&#x1F4C5; 每周排班</div>
+<div class="days-grid">
+<div class="day-item active" data-day="1"><div class="circle">一</div><span class="label">工作</span></div>
+<div class="day-item active" data-day="2"><div class="circle">二</div><span class="label">工作</span></div>
+<div class="day-item active" data-day="3"><div class="circle">三</div><span class="label">工作</span></div>
+<div class="day-item active" data-day="4"><div class="circle">四</div><span class="label">工作</span></div>
+<div class="day-item active" data-day="5"><div class="circle">五</div><span class="label">工作</span></div>
+<div class="day-item active" data-day="6"><div class="circle">六</div><span class="label">工作</span></div>
+<div class="day-item" data-day="0"><div class="circle">日</div><span class="label">休息</span></div>
+</div>
+</div>
+<div class="section">
+<div class="section-title">&#x23F0; 每日时段</div>
+<div class="time-range">
+<input type="time" id="startTime" value="08:00">
+<span class="dash">—</span>
+<input type="time" id="endTime" value="20:00">
+</div>
+</div>
+<div class="section">
+<div class="section-title">&#x1F6AA; 临时请假</div>
+<div id="leaveList"></div>
+<div class="add-btn" onclick="addLeave()">&#x2795; 添加请假</div>
+</div>
+<div class="fab"><button onclick="save()">保存设置</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const leaveList=document.getElementById('leaveList');
+let leaves=[{date:'2026-09-10',reason:'家中有事'}];
+function renderLeaves(){
+leaveList.innerHTML=leaves.map((l,i)=>`<div class="leave-item"><div class="top"><input type="date" value="${l.date}"><input type="text" value="${l.reason}" placeholder="请假原因"></div></div>`).join('');
+}
+renderLeaves();
+function addLeave(){leaves.push({date:'',reason:''});renderLeaves();}
+function save(){document.getElementById('toast').textContent='保存成功';document.getElementById('toast').classList.add('show');setTimeout(()=>document.getElementById('toast').classList.remove('show'),2000);}
+document.querySelectorAll('.day-item').forEach(d=>d.addEventListener('click',()=>{d.classList.toggle('active');d.querySelector('.label').textContent=d.classList.contains('active')?'工作':'休息';}));
+</script>
+<div class="bottom-nav" role="navigation">
+<div class="nav-item" onclick="location.href='master-index.html'"><span class="icon">🏠</span><span class="label">工作台</span></div>
+<div class="nav-item active" onclick="location.href='schedule.html'"><span class="icon">📅</span><span class="label">排班</span></div>
+<div class="nav-item" onclick="location.href='master-parts.html'"><span class="icon">📦</span><span class="label">配件</span></div>
+<div class="nav-item" onclick="location.href='master-income.html'"><span class="icon">💰</span><span class="label">收入</span></div>
+<div class="nav-item" onclick="location.href='master-credit.html'"><span class="icon">⭐</span><span class="label">信用</span></div>
+</div>
+</body>
+</html>

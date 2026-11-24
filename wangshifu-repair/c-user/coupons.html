@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="查看和使用优惠券，新用户首单立减30元。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/c-user/coupons.html">
+<meta property="og:title" content="优惠券 - 王师傅维修">
+<meta property="og:description" content="查看和使用优惠券，新用户首单立减30元。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/c-user/coupons.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="优惠券 - 王师傅维修">
+<meta name="twitter:description" content="查看和使用优惠券，新用户首单立减30元。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>优惠券 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;padding-bottom:60px}
+.top-bar{height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.top-bar .back{font-size:20px;width:28px;cursor:pointer}
+.top-bar h1{font-size:16px;font-weight:600;flex:1;text-align:center}
+.tab-bar{display:flex;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:44px;z-index:99}
+.tab-bar .tab{flex:1;text-align:center;padding:10px 0;font-size:14px;color:var(--text-2);cursor:pointer;position:relative}
+.tab-bar .tab.active{color:var(--primary);font-weight:600}
+.tab-bar .tab.active::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--primary)}
+.content{padding:12px 16px}
+.coupon-card{background:var(--card);border-radius:var(--radius);margin-bottom:12px;display:flex;overflow:hidden;position:relative}
+.coupon-card .left{width:100px;background:linear-gradient(135deg,var(--accent),#ff6b35);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0;flex-shrink:0;position:relative}
+.coupon-card .left::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--bg)}
+.coupon-card .left .amount{font-size:28px;font-weight:800}
+.coupon-card .left .unit{font-size:14px}
+.coupon-card .left .type{font-size:11px;opacity:.9;margin-top:4px}
+.coupon-card.blue .left{background:linear-gradient(135deg,var(--primary),#4096ff)}
+.coupon-card .right{flex:1;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.coupon-card .right::before{content:"";position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--bg)}
+.coupon-card .right h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.coupon-card .right .condition{font-size:12px;color:var(--text-3);margin-bottom:4px}
+.coupon-card .right .validity{font-size:11px;color:var(--text-3)}
+.coupon-card .right .use-btn{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;border:none;padding:6px 16px;border-radius:16px;font-size:12px;font-weight:500;cursor:pointer}
+.coupon-card.blue .right .use-btn{background:var(--primary)}
+.coupon-card.expired{opacity:.5}
+.coupon-card.expired .left{background:#ccc;filter:grayscale(1)}
+.coupon-card.expired .right .use-btn{display:none}
+.empty{text-align:center;padding:60px 20px;color:var(--text-3)}
+.empty .icon{font-size:48px;margin-bottom:12px}
+.empty p{font-size:14px}
+.empty .btn{margin-top:16px;display:inline-block;background:var(--primary);color:#fff;padding:8px 24px;border-radius:20px;font-size:13px;text-decoration:none}
+.promo-banner{background:linear-gradient(135deg,#fff7e6,#ffe0b2);border-radius:var(--radius);padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.promo-banner .icon{font-size:28px}
+.promo-banner .text{flex:1}
+.promo-banner .text h4{font-size:14px;font-weight:600;color:#8a4f00}
+.promo-banner .text p{font-size:12px;color:#ad6800}
+.promo-banner .btn{background:#ff8c00;color:#fff;border:none;padding:6px 14px;border-radius:14px;font-size:12px;cursor:pointer}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:200}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 8px;color:var(--text-3);cursor:pointer}
+.nav-item.active{color:var(--primary)}
+.nav-item .icon{font-size:22px}
+.nav-item .label{font-size:10px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9999}.toast.show{opacity:1}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:900px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:900px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px}
+  .tab-bar .tab{padding:12px 0;font-size:15px}
+  /* List items as card grid */
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card,.history-item,.master-row,.parts-card,.credit-item,.timeline-item{padding:16px;margin-bottom:12px}
+  .order-body .icon{width:52px;height:52px;font-size:26px}
+  .order-body .info h4{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  .card{padding:18px;margin-bottom:14px}
+  .section{margin:0 20px 14px}
+  .section-header h3{font-size:17px}
+  .filter-bar{padding:12px 16px}
+  .filter-bar input,.filter-bar select{padding:8px 12px;font-size:14px}
+  /* Specific grids */
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .message-item,.coupon-card,.address-card,.appeal-item,.warranty-card,.leave-item{margin-bottom:0}
+}
+@media (min-width:1200px){
+  .phone{max-width:1100px}
+  .bottom-nav,.top-bar{max-width:1100px}
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{grid-template-columns:repeat(3,1fr)}
+  body{font-size:16px}
+  .content{padding:20px 32px}
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" role="banner">
+<span class="back" onclick="history.back()">‹</span>
+<h1>我的优惠券</h1>
+<span style="width:28px"></span>
+</div>
+<div class="tab-bar">
+<div class="tab active">可用 (3)</div>
+<div class="tab">已使用 (5)</div>
+<div class="tab">已过期 (2)</div>
+</div>
+<div class="content">
+<div class="promo-banner">
+<span class="icon">🎁</span>
+<div class="text"><h4>邀请好友得50元现金</h4><p>好友首单成功，你得50元无门槛券</p></div>
+<button class="btn" onclick="showToast('邀请链接已复制，快去分享给好友吧！')">立即邀请</button>
+</div>
+<div class="coupon-card">
+<div class="left"><div class="amount">30</div><div class="unit">元</div><div class="type">首单券</div></div>
+<div class="right">
+<h4>新客首单立减券</h4>
+<div class="condition">满30元可用 · 全场通用</div>
+<div class="validity">有效期：2026/09/05 - 2026/09/30</div>
+<button class="use-btn" onclick="location.href='categories.html'">立即使用</button>
+</div>
+</div>
+<div class="coupon-card blue">
+<div class="left"><div class="amount">15</div><div class="unit">元</div><div class="type">满减券</div></div>
+<div class="right">
+<h4>水电维修专享券</h4>
+<div class="condition">满100元可用 · 水电维修类</div>
+<div class="validity">有效期：2026/09/05 - 2026/09/15</div>
+<button class="use-btn" onclick="location.href='categories.html'">立即使用</button>
+</div>
+</div>
+<div class="coupon-card">
+<div class="left"><div class="amount">20</div><div class="unit">元</div><div class="type">满减券</div></div>
+<div class="right">
+<h4>通用满减券</h4>
+<div class="condition">满150元可用 · 全场通用</div>
+<div class="validity">有效期：2026/09/05 - 2026/10/05</div>
+<button class="use-btn" onclick="location.href='categories.html'">立即使用</button>
+</div>
+</div>
+<div style="font-size:12px;color:var(--text-3);text-align:center;padding:16px">— 已显示全部可用优惠券 —</div>
+<div style="height:20px"></div>
+</div>
+<div class="bottom-nav" role="navigation">
+<div class="nav-item" onclick="location.href='index.html'"><span class="icon">🏠</span><span class="label">首页</span></div>
+<div class="nav-item" onclick="location.href='orders.html'"><span class="icon">📋</span><span class="label">订单</span></div>
+<div class="nav-item active"><span class="icon">🎫</span><span class="label">优惠</span></div>
+<div class="nav-item" onclick="location.href='profile.html'"><span class="icon">👤</span><span class="label">我的</span></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){
+  var t=document.getElementById('toast');
+  if(!t){return;}
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3000);
+}
+</script>
+</body>
+</html>

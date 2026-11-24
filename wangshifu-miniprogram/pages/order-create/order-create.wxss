@@ -1,0 +1,94 @@
+/* pages/order-create/order-create.wxss */
+.form-section {
+  padding: 0 24rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.form-row {
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.form-row:last-child {
+  border-bottom: none;
+}
+
+.address-selector,
+.master-placeholder {
+  padding: 32rpx 0;
+}
+
+.address-placeholder,
+.master-placeholder {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selected-address {
+  display: flex;
+  flex-direction: column;
+}
+
+.picker {
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.problem-input {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.master-preview {
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.master-preview-info {
+  display: flex;
+  flex-direction: column;
+  margin-left: 16rpx;
+}
+
+.fee-row {
+  padding: 16rpx 0;
+}
+
+.fee-total {
+  padding-top: 24rpx;
+  border-top: 4rpx dashed var(--border);
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 48rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.06);
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.bottom-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.btn-submit {
+  padding: 24rpx 64rpx;
+}

@@ -1,0 +1,106 @@
+<!--pages/master-dashboard/master-dashboard.wxml-->
+<view class="container">
+  <!-- 师傅信息卡片 -->
+  <view class="master-header">
+    <view class="master-info flex">
+      <image class="master-avatar-lg" src="{{master.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="master-meta">
+        <view class="flex">
+          <text class="master-name text-bold text-lg">{{master.name}}</text>
+          <view class="tag tag-accent">{{master.level_name}}</text>
+        </view>
+        <view class="master-rating mt-8">
+          <text class="text-sm">{{master.rating}}分</text>
+          <text class="text-sm text-secondary ml-16">{{master.total_orders}}单</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 工作状态切换 -->
+    <view class="work-status-bar flex-between mt-24">
+      <view class="status-info">
+        <text class="text-sm text-secondary">当前状态</text>
+        <text class="status-text {{master.is_working ? 'working' : 'rest'}}">{{master.is_working ? '接单中' : '休息中'}}</text>
+      </view>
+      <switch checked="{{master.is_working}}" bindchange="toggleWorkStatus" color="#1677ff" />
+    </view>
+  </view>
+
+  <!-- 今日统计 -->
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-num text-primary text-bold text-xl">{{todayStats.orders_count}}</text>
+      <text class="stat-label text-sm text-secondary">今日订单</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num text-success text-bold text-xl">{{todayStats.completed}}</text>
+      <text class="stat-label text-sm text-secondary">已完成</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num text-warning text-bold text-xl">{{todayStats.processing}}</text>
+      <text class="stat-label text-sm text-secondary">进行中</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num text-danger text-bold text-xl">¥{{todayStats.income}}</text>
+      <text class="stat-label text-sm text-secondary">今日收入</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="card action-card">
+    <view class="action-grid">
+      <view class="action-item" bindtap="navigateToOrders">
+        <view class="action-icon" style="background: #e6f2ff;">
+          <image src="/images/icon-orders.png" mode="aspectFit" class="action-img" />
+        </view>
+        <text class="action-text">我的订单</text>
+      </view>
+      <view class="action-item" bindtap="navigateToIncome">
+        <view class="action-icon" style="background: #e6fff5;">
+          <image src="/images/icon-income.png" mode="aspectFit" class="action-img" />
+        </view>
+        <text class="action-text">收入统计</text>
+      </view>
+      <view class="action-item" bindtap="updateLocation">
+        <view class="action-icon" style="background: #fff3e6;">
+          <image src="/images/icon-location.png" mode="aspectFit" class="action-img" />
+        </view>
+        <text class="action-text">更新位置</text>
+      </view>
+      <view class="action-item" bindtap="updateWorkStatus">
+        <view class="action-icon" style="background: #f0e6ff;">
+          <image src="/images/icon-status.png" mode="aspectFit" class="action-img" />
+        </view>
+        <text class="action-text">工作动态</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待接单 -->
+  <view class="card" wx:if="{{nearbyOrders.length > 0}}">
+    <view class="section-title flex-between">
+      <text class="text-bold text-lg">附近可接订单</text>
+      <text class="text-primary text-sm" bindtap="navigateToPendingOrders">更多 ></text>
+    </view>
+    <view class="pending-order-item" wx:for="{{nearbyOrders}}" wx:key="id" bindtap="viewOrderDetail" data-id="{{item.id}}">
+      <view class="flex-between">
+        <text class="text-bold">{{item.service_name}}</text>
+        <text class="text-danger text-bold">¥{{item.deposit_amount}}</text>
+      </view>
+      <view class="mt-8">
+        <text class="text-sm text-secondary">{{item.address}}</text>
+      </view>
+      <view class="mt-8 flex-between">
+        <text class="text-sm text-primary">{{item.distance}}km</text>
+        <text class="text-sm text-secondary">{{item.appointment_date}} {{item.appointment_time}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 切换用户端 -->
+  <view class="card switch-role" bindtap="switchToUser">
+    <view class="flex-center">
+      <text class="text-primary text-sm">返回用户端 ></text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,46 @@
+<!--pages/coupons/coupons.wxml-->
+<view class="container">
+  <view class="tab-bar flex">
+    <view class="tab-item {{activeTab === 1 ? 'tab-active' : ''}}" data-tab="1" bindtap="switchTab">可使用</view>
+    <view class="tab-item {{activeTab === 0 ? 'tab-active' : ''}}" data-tab="0" bindtap="switchTab">未领取</view>
+    <view class="tab-item {{activeTab === 2 ? 'tab-active' : ''}}" data-tab="2" bindtap="switchTab">已使用</view>
+    <view class="tab-item {{activeTab === 3 ? 'tab-active' : ''}}" data-tab="3" bindtap="switchTab">已过期</view>
+  </view>
+
+  <!-- 未领取 -->
+  <view wx:if="{{activeTab === 0}}">
+    <view wx:if="{{availableCoupons.length === 0}}" class="empty-state">
+      <text class="text-muted">暂无可领取的优惠券</text>
+    </view>
+    <view wx:for="{{availableCoupons}}" wx:key="id" class="coupon-card card flex">
+      <view class="coupon-amount">
+        <text class="text-danger text-bold text-xl">¥{{item.discount_amount}}</text>
+        <text class="text-xs text-secondary">满{{item.min_amount}}可用</text>
+      </view>
+      <view class="coupon-info flex-1">
+        <text class="text-bold">{{item.name}}</text>
+        <text class="text-xs text-secondary">{{formatDate(item.start_date)}} - {{formatDate(item.end_date)}}</text>
+      </view>
+      <button class="btn btn-primary btn-sm" bindtap="claimCoupon" data-id="{{item.id}}">领取</button>
+    </view>
+  </view>
+
+  <!-- 用户优惠券 -->
+  <view wx:if="{{activeTab !== 0}}">
+    <view wx:if="{{userCoupons.length === 0}}" class="empty-state">
+      <text class="text-muted">{{activeTab === 1 ? '暂无可用优惠券' : activeTab === 2 ? '暂无已使用' : '暂无已过期'}}</text>
+    </view>
+    <view wx:for="{{userCoupons}}" wx:key="id" class="coupon-card card flex">
+      <view class="coupon-amount">
+        <text class="text-danger text-bold text-xl">¥{{item.discount_amount}}</text>
+        <text class="text-xs text-secondary">满{{item.min_amount}}可用</text>
+      </view>
+      <view class="coupon-info flex-1">
+        <text class="text-bold">{{item.name}}</text>
+        <text class="text-xs text-secondary">有效期至 {{formatDate(item.expire_at)}}</text>
+        <text wx:if="{{activeTab === 2}}" class="text-xs text-muted">已使用</text>
+        <text wx:if="{{activeTab === 3}}" class="text-xs text-danger">已过期</text>
+      </view>
+    </view>
+  </view>
+</view>

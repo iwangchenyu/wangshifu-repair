@@ -1,0 +1,91 @@
+<!--pages/service-detail/service-detail.wxml-->
+<view class="container service-detail-page">
+  <!-- 服务图片 -->
+  <view class="service-hero">
+    <image
+      class="service-image"
+      src="{{service.image_url || '/images/service-default.png'}}"
+      mode="aspectFill"
+    />
+    <view class="service-image-overlay">
+      <text class="service-name">{{service.name}}</text>
+      <view class="service-meta">
+        <text class="tag tag-primary">{{service.category_name}}</text>
+        <text class="service-price">¥{{service.reference_price}} 起</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务描述 -->
+  <view class="card">
+    <view class="section-title">服务介绍</view>
+    <text class="service-desc">{{service.description || '暂无介绍'}}</text>
+  </view>
+
+  <!-- 服务流程 -->
+  <view class="card" wx:if="{{service.process && service.process.length > 0}}">
+    <view class="section-title">服务流程</view>
+    <view class="process-list">
+      <view
+        class="process-item"
+        wx:for="{{service.process}}"
+        wx:key="index"
+      >
+        <view class="process-step">
+          <view class="process-num">{{index + 1}}</view>
+          <view class="process-line" wx:if="{{index < service.process.length - 1}}"></view>
+        </view>
+        <view class="process-content">
+          <text class="process-title">{{item.title}}</text>
+          <text class="process-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保修说明 -->
+  <view class="card" wx:if="{{service.warranty}}">
+    <view class="section-title">保修说明</view>
+    <view class="warranty-row">
+      <image class="warranty-icon" src="/images/icon-warranty.png" />
+      <view class="warranty-info">
+        <text class="warranty-title">{{service.warranty.title}}</text>
+        <text class="warranty-desc">{{service.warranty.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- FAQ -->
+  <view class="card" wx:if="{{service.faq && service.faq.length > 0}}">
+    <view class="section-title">常见问题</view>
+    <view class="faq-list">
+      <view
+        class="faq-item"
+        wx:for="{{service.faq}}"
+        wx:key="index"
+        bindtap="toggleFaq"
+        data-index="{{index}}"
+      >
+        <view class="faq-question flex-between">
+          <text class="faq-q">Q：{{item.question}}</text>
+          <text class="faq-arrow {{item.open ? 'faq-open' : ''}}">▼</text>
+        </view>
+        <view class="faq-answer" wx:if="{{item.open}}">
+          <text>A：{{item.answer}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位，防止被固定按钮遮挡 -->
+  <view class="bottom-safe"></view>
+</view>
+
+<!-- 底部预约按钮 -->
+<view class="bottom-bar">
+  <view class="price-preview">
+    <text class="price-label">参考价</text>
+    <text class="price-value">¥{{service.reference_price || 0}} 起</text>
+  </view>
+  <button class="btn btn-primary btn-block" bindtap="onBook">立即预约</button>
+</view>

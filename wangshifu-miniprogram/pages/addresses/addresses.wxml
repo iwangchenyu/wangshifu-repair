@@ -1,0 +1,50 @@
+<!--pages/addresses/addresses.wxml-->
+<view class="container">
+  <view class="page-header">
+    <text class="text-bold text-lg">我的地址</text>
+    <text class="text-primary text-sm" bindtap="toggleForm">{{showForm ? '取消' : '+ 添加地址'}}</text>
+  </view>
+
+  <!-- 表单 -->
+  <view wx:if="{{showForm}}" class="card">
+    <view class="form-section">
+      <input class="form-input" placeholder="联系人姓名" value="{{formData.contact_name}}" data-field="contact_name" bindinput="onFormInput" />
+      <input class="form-input mt-16" placeholder="手机号" type="number" value="{{formData.contact_phone}}" data-field="contact_phone" bindinput="onFormInput" maxlength="11" />
+      <textarea class="form-textarea mt-16" placeholder="详细地址" value="{{formData.address}}" data-field="address" bindinput="onFormInput" />
+      <view class="tag-selector mt-16">
+        <text class="text-sm text-secondary">标签：</text>
+        <view class="tag-list flex">
+          <view wx:for="{{tagOptions}}" wx:key="*this" class="tag-item {{formData.tag === item ? 'tag-active' : ''}}" data-tag="{{item}}" bindtap="onTagSelect">{{item}}</view>
+        </view>
+      </view>
+      <view class="flex mt-16">
+        <switch checked="{{formData.is_default}}" bindchange="onDefaultChange" />
+        <text class="text-sm ml-8">设为默认地址</text>
+      </view>
+      <button class="btn btn-primary mt-24" bindtap="saveAddress">保存</button>
+    </view>
+  </view>
+
+  <!-- 地址列表 -->
+  <view wx:if="{{!loading && addresses.length === 0 && !showForm}}" class="empty-state">
+    <text class="text-muted">暂无地址，点击添加</text>
+  </view>
+
+  <view wx:for="{{addresses}}" wx:key="id" class="card address-card">
+    <view class="address-header flex-between">
+      <view class="flex">
+        <text class="tag-badge">{{item.tag || '其他'}}</text>
+        <text wx:if="{{item.is_default === 1}}" class="tag-badge default-badge">默认</text>
+      </view>
+      <view class="flex">
+        <text class="text-primary text-sm mr-16" bindtap="editAddress" data-id="{{item.id}}">编辑</text>
+        <text class="text-danger text-sm" bindtap="deleteAddress" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+    <view class="mt-8">
+      <text class="text-bold">{{item.contact_name}} {{item.contact_phone}}</text>
+    </view>
+    <text class="text-sm text-secondary mt-4">{{item.address}}</text>
+    <text wx:if="{{item.is_default !== 1}}" class="text-xs text-muted mt-8" bindtap="setDefault" data-id="{{item.id}}">设为默认</text>
+  </view>
+</view>

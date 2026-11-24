@@ -1,0 +1,241 @@
+/* pages/service-detail/service-detail.wxss */
+.service-detail-page {
+  padding-bottom: 160rpx;
+}
+
+.service-hero {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+}
+
+.service-image-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 32rpx;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+.service-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.service-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.service-price {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.service-desc {
+  font-size: 28rpx;
+  color: var(--text-2);
+  line-height: 1.8;
+}
+
+/* 流程 */
+.process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.process-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 56rpx;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.process-num {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.process-line {
+  width: 2rpx;
+  flex: 1;
+  background: var(--border);
+  min-height: 60rpx;
+}
+
+.process-content {
+  flex: 1;
+  padding-bottom: 32rpx;
+}
+
+.process-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.process-desc {
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* 保修 */
+.warranty-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.warranty-icon {
+  width: 80rpx;
+  height: 80rpx;
+  flex-shrink: 0;
+}
+
+.warranty-info {
+  flex: 1;
+}
+
+.warranty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--success);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.warranty-desc {
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  width: 100%;
+}
+
+.faq-q {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+.faq-arrow {
+  font-size: 24rpx;
+  color: var(--text-3);
+  transition: transform 0.2s;
+  margin-left: 16rpx;
+}
+
+.faq-open {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: var(--bg);
+  border-radius: var(--radius);
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* 底部 */
+.bottom-safe {
+  height: 140rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 2rpx solid var(--border);
+  z-index: 100;
+}
+
+.price-preview {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-label {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.price-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.bottom-bar .btn {
+  width: 280rpx;
+  flex-shrink: 0;
+}

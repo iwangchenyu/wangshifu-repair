@@ -1,0 +1,59 @@
+/* pages/review/review.wxss */
+.star-row {
+  gap: 8px;
+}
+.star {
+  font-size: 36px;
+  color: #ddd;
+}
+.star-active {
+  color: #ff8c00;
+}
+.review-textarea {
+  width: 100%;
+  min-height: 120px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+.image-grid {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.image-item {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.image-item image {
+  width: 100%;
+  height: 100%;
+}
+.image-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 77, 79, 0.9);
+  color: #fff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom-left-radius: 8px;
+}
+.image-add {
+  width: 80px;
+  height: 80px;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+}

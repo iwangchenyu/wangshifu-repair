@@ -1,0 +1,130 @@
+<!--pages/order-detail/order-detail.wxml-->
+<view class="container order-detail-page">
+  <!-- 状态卡片 -->
+  <view class="status-card status-{{order.status}}">
+    <view class="status-header">
+      <text class="status-icon">{{statusMap[order.status]?.icon}}</text>
+      <view class="status-info">
+        <text class="status-title">{{statusMap[order.status]?.title || order.status_text}}</text>
+        <text class="status-desc">{{statusMap[order.status]?.desc || ''}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务信息 -->
+  <view class="card">
+    <view class="section-title">服务信息</view>
+    <view class="info-row">
+      <text class="info-label">服务名称</text>
+      <text class="info-value">{{order.service_name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">服务地址</text>
+      <text class="info-value">{{order.address}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">预约时间</text>
+      <text class="info-value">{{order.appointment_time}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.remark}}">
+      <text class="info-label">备注</text>
+      <text class="info-value">{{order.remark}}</text>
+    </view>
+  </view>
+
+  <!-- 师傅信息 -->
+  <view class="card" wx:if="{{order.master}}">
+    <view class="section-title">服务师傅</view>
+    <view class="master-row">
+      <image class="master-avatar-sm" src="{{order.master.avatar || '/images/avatar-default.png'}}" mode="aspectFill" />
+      <view class="master-detail">
+        <text class="master-name">{{order.master.name}}</text>
+        <text class="master-level">{{order.master.level}}</text>
+      </view>
+      <view class="master-contact">
+        <text class="text-primary text-sm" bindtap="onCallMaster">拨打电话</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 报价信息 -->
+  <view class="card" wx:if="{{order.quote}}">
+    <view class="section-title">报价明细</view>
+    <view class="quote-list">
+      <view class="quote-item" wx:for="{{order.quote.items}}" wx:key="index">
+        <text class="quote-name">{{item.name}}</text>
+        <text class="quote-price">¥{{item.price}}</text>
+      </view>
+    </view>
+    <view class="quote-divider"></view>
+    <view class="quote-total flex-between">
+      <text>合计</text>
+      <text class="quote-total-price">¥{{order.quote.total}}</text>
+    </view>
+  </view>
+
+  <!-- 支付信息 -->
+  <view class="card" wx:if="{{order.payment}}">
+    <view class="section-title">支付信息</view>
+    <view class="info-row">
+      <text class="info-label">支付金额</text>
+      <text class="info-value text-danger">¥{{order.payment.amount}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">支付方式</text>
+      <text class="info-value">{{order.payment.method}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">支付时间</text>
+      <text class="info-value">{{order.payment.paid_at}}</text>
+    </view>
+  </view>
+
+  <!-- 保修卡 -->
+  <view class="card warranty-card" wx:if="{{order.warranty}}">
+    <view class="warranty-header">
+      <image class="warranty-badge" src="/images/icon-warranty.png" />
+      <view>
+        <text class="warranty-title">质保服务</text>
+        <text class="warranty-period">{{order.warranty.period}}</text>
+      </view>
+    </view>
+    <text class="warranty-desc">{{order.warranty.desc}}</text>
+  </view>
+
+  <!-- 时间线 -->
+  <view class="card">
+    <view class="section-title">订单日志</view>
+    <view class="timeline">
+      <view
+        class="timeline-item"
+        wx:for="{{order.logs}}"
+        wx:key="index"
+      >
+        <view class="timeline-dot {{index === 0 ? 'timeline-active' : ''}}"></view>
+        <view class="timeline-line" wx:if="{{index < order.logs.length - 1}}"></view>
+        <view class="timeline-content">
+          <text class="timeline-action">{{item.action}}</text>
+          <text class="timeline-time">{{item.created_at}}</text>
+          <text class="timeline-remark" wx:if="{{item.remark}}">{{item.remark}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-safe"></view>
+</view>
+
+<!-- 底部操作区 -->
+<view class="bottom-bar" wx:if="{{order.actions && order.actions.length > 0}}">
+  <view class="action-group">
+    <button
+      class="btn {{item.type === 'primary' ? 'btn-primary' : 'btn-outline'}}"
+      wx:for="{{order.actions}}"
+      wx:key="index"
+      bindtap="onAction"
+      data-action="{{item.action}}"
+    >{{item.label}}</button>
+  </view>
+</view>

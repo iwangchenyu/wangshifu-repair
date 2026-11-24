@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="在线支付维修费用，支持微信支付、支付宝等多种方式。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/c-user/payment.html">
+<meta property="og:title" content="在线支付 - 王师傅维修">
+<meta property="og:description" content="在线支付维修费用，支持微信支付、支付宝等多种方式。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/c-user/payment.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在线支付 - 王师傅维修">
+<meta name="twitter:description" content="在线支付维修费用，支持微信支付、支付宝等多种方式。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>在线支付 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;padding-bottom:70px}
+.top-bar{height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.top-bar .back{font-size:20px;width:28px;cursor:pointer}
+.top-bar h1{font-size:16px;font-weight:600;flex:1;text-align:center}
+.content{padding:12px 16px}
+.pay-amount-card{background:linear-gradient(135deg,var(--primary),#4096ff);border-radius:var(--radius);padding:24px 16px;color:#fff;text-align:center;margin-bottom:12px}
+.pay-amount-card .label{font-size:13px;opacity:.9;margin-bottom:6px}
+.pay-amount-card .amount{font-size:36px;font-weight:800}
+.pay-amount-card .amount small{font-size:18px}
+.pay-amount-card .sub{font-size:12px;opacity:.8;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px}
+.info-row .label{color:var(--text-3)}
+.info-row .value{color:var(--text)}
+.pay-method{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.pay-method:last-child{border-bottom:none}
+.pay-method .icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.pay-method .name{flex:1;font-size:14px;font-weight:500}
+.pay-method .name .desc{font-size:11px;color:var(--text-3);font-weight:400;margin-top:2px}
+.pay-method .radio{width:20px;height:20px;border:2px solid var(--border);border-radius:50%;flex-shrink:0}
+.pay-method.active .radio{border-color:var(--primary);background:var(--primary);box-shadow:inset 0 0 0 3px #fff}
+.coupon-row{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:12px}
+.coupon-row .c-label{font-size:14px;color:var(--text-2)}
+.coupon-row .c-value{font-size:13px;color:var(--accent)}
+.price-detail{display:flex;flex-direction:column;gap:8px}
+.price-line{display:flex;justify-content:space-between;font-size:14px}
+.price-line .label{color:var(--text-2)}
+.price-line.discount .val{color:var(--success)}
+.price-line.total{padding-top:8px;border-top:1px solid var(--border);font-weight:700;font-size:16px}
+.price-line.total .val{color:var(--accent)}
+.bottom-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;background:#fff;border-top:1px solid var(--border);padding:12px 16px;z-index:200}
+.bottom-bar .btn{width:100%;background:linear-gradient(135deg,var(--primary),#4096ff);color:#fff;border:none;padding:14px 0;border-radius:25px;font-size:16px;font-weight:600;cursor:pointer}
+.security-note{text-align:center;font-size:11px;color:var(--text-3);margin:12px 0}
+.security-note .lock{font-size:12px}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:900px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:900px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px;display:flex;flex-direction:column;gap:14px}
+  .card{padding:18px;margin-bottom:0}
+  .card-title{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  /* Detail specific: wider cards */
+  .status-banner,.warranty-hero,.pay-amount-card{padding:32px 24px}
+  .amount{font-size:40px}
+  .price-detail{font-size:15px}
+  .price-line.total{font-size:18px}
+  .photo-compare,.photo-box{gap:14px}
+  .photo-box .ph{font-size:48px}
+  .timeline{padding-left:20px}
+  .timeline-item{padding-bottom:18px}
+  .check-item{padding:12px 0}
+  .master-info-row{gap:16px}
+  .master-avatar{width:60px;height:60px;font-size:28px}
+  .bottom-bar{max-width:900px;padding:14px 24px}
+  .bottom-bar .btn{padding:14px 32px;font-size:15px}
+  .action-btns{flex-direction:row;gap:12px}
+  .action-btns .btn{flex:1}
+}
+@media (min-width:1200px){
+  .phone{max-width:1000px}
+  .bottom-nav,.top-bar{max-width:1000px}
+  body{font-size:16px}
+  .content{padding:20px 32px;gap:16px}
+  .card{padding:20px}
+  .status-banner,.warranty-hero,.pay-amount-card{padding:36px 28px}
+  .amount{font-size:44px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" role="banner">
+<span class="back" onclick="history.back()">‹</span>
+<h1>在线支付</h1>
+<span style="width:28px"></span>
+</div>
+<div class="content">
+<div class="pay-amount-card">
+<div class="label">待支付尾款</div>
+<div class="amount">¥<small>69</small>.00</div>
+<div class="sub">上门费定金¥30已付 · 验收合格后支付尾款</div>
+</div>
+<div class="card">
+<div class="card-title">📦 订单信息</div>
+<div class="info-row"><span class="label">服务项目</span><span class="value">水管漏水维修</span></div>
+<div class="info-row"><span class="label">服务师傅</span><span class="value">王建国 · 金牌师傅</span></div>
+<div class="info-row"><span class="label">订单编号</span><span class="value" style="font-size:12px">WSF20260905143001</span></div>
+<div class="info-row"><span class="label">服务时间</span><span class="value">09/05 14:00-16:00</span></div>
+<div class="info-row"><span class="label">验收状态</span><span class="value" style="color:var(--success)">✅ 已验收合格</span></div>
+</div>
+<div class="card">
+<div class="card-title">💰 费用明细</div>
+<div class="price-detail">
+<div class="price-line"><span class="label">维修报价</span><span class="val">¥129.00</span></div>
+<div class="price-line"><span class="label" style="color:var(--text-3)">├ 人工费</span><span class="val" style="color:var(--text-3)">¥80.00</span></div>
+<div class="price-line"><span class="label" style="color:var(--text-3)">└ 配件费</span><span class="val" style="color:var(--text-3)">¥49.00</span></div>
+<div class="price-line discount"><span class="label">新客首单券</span><span class="val">-¥30.00</span></div>
+<div class="price-line discount"><span class="label">上门费定金抵扣</span><span class="val">-¥30.00</span></div>
+<div class="price-line total"><span>待付尾款</span><span class="val">¥69.00</span></div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">💳 支付方式</div>
+<div class="pay-method active">
+<div class="icon" style="background:#07c160">💚</div>
+<div class="name">微信支付<span class="desc">推荐使用</span></div>
+<div class="radio"></div>
+</div>
+<div class="pay-method">
+<div class="icon" style="background:#1677ff">💰</div>
+<div class="name">零钱支付<span class="desc">余额：¥156.30</span></div>
+<div class="radio"></div>
+</div>
+<div class="pay-method">
+<div class="icon" style="background:#ff7733">🅿️</div>
+<div class="name">支付宝<span class="desc">花呗可分期</span></div>
+<div class="radio"></div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">🎫 优惠券</div>
+<div class="coupon-row" onclick="location.href='coupons.html'">
+<span class="c-label">已使用</span>
+<span class="c-value">新客首单券 -30元 ›</span>
+</div>
+</div>
+<div class="security-note">
+<span class="lock">🔒</span> 支付尾款后自动生成电子保修凭证 · 维修部位90天质保
+</div>
+<div style="height:20px"></div>
+</div>
+<div class="bottom-bar">
+<button class="btn" onclick="location.href='payment-result.html?state=success'">确认支付尾款 ¥69.00</button>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="管理您的服务地址，方便快速预约上门维修。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/c-user/addresses.html">
+<meta property="og:title" content="地址管理 - 王师傅维修">
+<meta property="og:description" content="管理您的服务地址，方便快速预约上门维修。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/c-user/addresses.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="地址管理 - 王师傅维修">
+<meta name="twitter:description" content="管理您的服务地址，方便快速预约上门维修。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>地址管理 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--primary-dark:#0958d9;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px;line-height:1.5}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden}
+.top-bar{height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.top-bar .back{font-size:18px;color:var(--text-2);cursor:pointer;padding:4px}
+.top-bar h1{font-size:16px;font-weight:600;flex:1;text-align:center}
+.top-bar .action{font-size:13px;color:var(--primary);cursor:pointer;padding:4px;white-space:nowrap;font-weight:600}
+.address-list{padding:12px}
+.address-card{background:var(--card);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.address-card .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.address-card .name-row{display:flex;align-items:center;gap:8px}
+.address-card .name{font-size:15px;font-weight:600}
+.address-card .phone{font-size:14px;color:var(--text-2)}
+.address-card .default-tag{font-size:11px;color:var(--accent);background:#fff7e6;padding:2px 6px;border-radius:4px;font-weight:600}
+.address-card .address-text{font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:10px}
+.address-card .actions{display:flex;justify-content:flex-end;gap:10px}
+.address-card .actions span{font-size:13px;color:var(--text-2);cursor:pointer;display:flex;align-items:center;gap:3px;padding:4px 8px;border-radius:6px}
+.address-card .actions span:hover{background:var(--bg)}
+.form-view{display:none;padding-bottom:40px}
+.form-view .form-card{background:var(--card);border-radius:var(--radius);margin:12px;padding:4px 16px}
+.form-row{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.form-row:last-child{border-bottom:none}
+.form-row .label{width:80px;font-size:14px;color:var(--text);flex-shrink:0}
+.form-row input, .form-row select{flex:1;border:none;font-size:14px;color:var(--text);outline:none;background:transparent;font-family:inherit}
+.form-row input::placeholder{color:var(--text-3)}
+.form-row .error{font-size:11px;color:var(--danger);margin-top:4px;display:none}
+.form-row.invalid .error{display:block}
+.form-row.invalid input, .form-row.invalid select{color:var(--danger)}
+.toggle-row{justify-content:space-between}
+.toggle-row .toggle-desc{font-size:13px;color:var(--text-2);margin-top:2px}
+.toggle-switch{position:relative;width:44px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle-switch.active{background:var(--primary)}
+.toggle-switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.toggle-switch.active::after{left:22px}
+.save-btn{margin:24px 12px 0}
+.save-btn button{width:100%;padding:12px 0;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.save-btn button:active{opacity:.9}
+.empty{text-align:center;padding:60px 20px;color:var(--text-3);display:none}
+.empty .icon{font-size:48px;margin-bottom:12px;display:block}
+.empty p{font-size:14px}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:1000}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:var(--radius);width:280px;padding:20px;text-align:center}
+.modal-box h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.modal-box p{font-size:13px;color:var(--text-2);margin-bottom:20px}
+.modal-box .btns{display:flex;gap:10px}
+.modal-box .btns button{flex:1;padding:10px 0;border-radius:8px;font-size:14px;cursor:pointer;border:none;font-family:inherit}
+.modal-box .btns .cancel{background:var(--bg);color:var(--text)}
+.modal-box .btns .confirm{background:var(--danger);color:#fff}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:900px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:900px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px}
+  .tab-bar .tab{padding:12px 0;font-size:15px}
+  /* List items as card grid */
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card,.history-item,.master-row,.parts-card,.credit-item,.timeline-item{padding:16px;margin-bottom:12px}
+  .order-body .icon{width:52px;height:52px;font-size:26px}
+  .order-body .info h4{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  .card{padding:18px;margin-bottom:14px}
+  .section{margin:0 20px 14px}
+  .section-header h3{font-size:17px}
+  .filter-bar{padding:12px 16px}
+  .filter-bar input,.filter-bar select{padding:8px 12px;font-size:14px}
+  /* Specific grids */
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .message-item,.coupon-card,.address-card,.appeal-item,.warranty-card,.leave-item{margin-bottom:0}
+}
+@media (min-width:1200px){
+  .phone{max-width:1100px}
+  .bottom-nav,.top-bar{max-width:1100px}
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{grid-template-columns:repeat(3,1fr)}
+  body{font-size:16px}
+  .content{padding:20px 32px}
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" id="listTopBar">
+<span class="back" onclick="history.back()">&#9664;</span>
+<h1>地址管理</h1>
+<span class="action" onclick="showForm()">+ 新建地址</span>
+</div>
+<div class="top-bar" id="formTopBar" style="display:none">
+<span class="back" onclick="showList()">&#9664;</span>
+<h1 id="formTitle">新建地址</h1>
+<span class="action" style="visibility:hidden">占位</span>
+</div>
+<div class="address-list" id="addressList"></div>
+<div class="empty" id="emptyState">
+<span class="icon">&#128205;</span>
+<p>暂无地址</p>
+</div>
+<div class="form-view" id="formView">
+<div class="form-card">
+<div class="form-row" id="rowName">
+<span class="label">收货人</span>
+<input type="text" id="inputName" placeholder="请输入姓名" maxlength="20">
+</div>
+<div class="form-row" id="rowPhone">
+<span class="label">手机号</span>
+<input type="tel" id="inputPhone" placeholder="请输入11位手机号" maxlength="11">
+<span class="error">请输入正确的11位手机号</span>
+</div>
+<div class="form-row" id="rowRegion">
+<span class="label">所在地区</span>
+<select id="selectRegion">
+<option value="">请选择省市区</option>
+<option value="陕西省,西安市,雁塔区">陕西省 西安市 雁塔区</option>
+<option value="陕西省,西安市,碑林区">陕西省 西安市 碑林区</option>
+<option value="陕西省,西安市,未央区">陕西省 西安市 未央区</option>
+<option value="陕西省,西安市,新城区">陕西省 西安市 新城区</option>
+<option value="陕西省,西安市,莲湖区">陕西省 西安市 莲湖区</option>
+<option value="陕西省,西安市,灞桥区">陕西省 西安市 灞桥区</option>
+<option value="陕西省,西安市,长安区">陕西省 西安市 长安区</option>
+<option value="陕西省,咸阳市,秦都区">陕西省 咸阳市 秦都区</option>
+<option value="陕西省,宝鸡市,渭滨区">陕西省 宝鸡市 渭滨区</option>
+</select>
+</div>
+<div class="form-row" id="rowDetail">
+<span class="label">详细地址</span>
+<input type="text" id="inputDetail" placeholder="街道、小区、门牌号" maxlength="80">
+<span class="error">详细地址最少5个字</span>
+</div>
+<div class="form-row toggle-row">
+<div><div style="font-size:14px">设为默认地址</div><div class="toggle-desc">下单时将优先使用该地址</div></div>
+<div class="toggle-switch" id="toggleDefault" onclick="toggleDefault()"></div>
+</div>
+</div>
+<div class="save-btn"><button onclick="saveAddress()">保存地址</button></div>
+</div>
+</div>
+<div class="modal-overlay" id="deleteModal">
+<div class="modal-box">
+<h3>确认删除</h3>
+<p>确定要删除该地址吗？删除后不可恢复。</p>
+<div class="btns">
+<button class="cancel" onclick="closeModal()">取消</button>
+<button class="confirm" id="confirmDeleteBtn">删除</button>
+</div>
+</div>
+</div>
+<script>
+let addresses = [
+{ id:1, name:'王建国', phone:'138****5678', rawPhone:'13812345678', region:'陕西省 西安市 雁塔区', detail:'科技路高新大厦B座1205室', isDefault:true },
+{ id:2, name:'李志强', phone:'139****9012', rawPhone:'13987654321', region:'陕西省 西安市 碑林区', detail:'南大街开元商城3单元1602室', isDefault:false },
+{ id:3, name:'张小明', phone:'150****3456', rawPhone:'15011112222', region:'陕西省 西安市 未央区', detail:'凤城五路海荣豪佳花园7号楼2单元803', isDefault:false },
+{ id:4, name:'赵丽华', phone:'136****7890', rawPhone:'13633334444', region:'陕西省 咸阳市 秦都区', detail:'人民中路万达广场C座1508室', isDefault:false }
+];
+let editingId = null;
+let deleteTargetId = null;
+
+function maskPhone(phone) { return phone.replace(/(\d{3})(\d{4})(\d{4})/, '$1****$3'); }
+
+function renderList() {
+const list = document.getElementById('addressList');
+const empty = document.getElementById('emptyState');
+if (addresses.length === 0) { list.style.display = 'none'; empty.style.display = 'block'; return; }
+list.style.display = 'block'; empty.style.display = 'none';
+list.innerHTML = addresses.map(addr => `
+<div class="address-card">
+<div class="header">
+<div class="name-row">
+<span class="name">${addr.name}</span>
+<span class="phone">${addr.phone || maskPhone(addr.rawPhone)}</span>
+${addr.isDefault ? '<span class="default-tag">默认</span>' : ''}
+</div>
+</div>
+<div class="address-text">${addr.region} ${addr.detail}</div>
+<div class="actions">
+<span onclick="editAddress(${addr.id})">&#9998; 编辑</span>
+<span onclick="confirmDelete(${addr.id})">&#128465; 删除</span>
+</div>
+</div>
+`).join('');
+}
+
+function showForm(id) {
+document.getElementById('listTopBar').style.display = 'none';
+document.getElementById('formTopBar').style.display = 'flex';
+document.getElementById('addressList').style.display = 'none';
+document.getElementById('emptyState').style.display = 'none';
+document.getElementById('formView').style.display = 'block';
+if (id) {
+const addr = addresses.find(a => a.id === id);
+if (!addr) return;
+editingId = id;
+document.getElementById('formTitle').textContent = '编辑地址';
+document.getElementById('inputName').value = addr.name;
+document.getElementById('inputPhone').value = addr.rawPhone;
+document.getElementById('selectRegion').value = addr.region.replace(/ /g,',');
+document.getElementById('inputDetail').value = addr.detail;
+document.getElementById('toggleDefault').classList.toggle('active', addr.isDefault);
+} else {
+editingId = null;
+document.getElementById('formTitle').textContent = '新建地址';
+document.getElementById('inputName').value = '';
+document.getElementById('inputPhone').value = '';
+document.getElementById('selectRegion').value = '';
+document.getElementById('inputDetail').value = '';
+document.getElementById('toggleDefault').classList.remove('active');
+}
+clearErrors();
+}
+
+function showList() {
+document.getElementById('listTopBar').style.display = 'flex';
+document.getElementById('formTopBar').style.display = 'none';
+document.getElementById('formView').style.display = 'none';
+renderList();
+}
+
+function toggleDefault() {
+document.getElementById('toggleDefault').classList.toggle('active');
+}
+
+function clearErrors() {
+document.querySelectorAll('.form-row').forEach(r => r.classList.remove('invalid'));
+}
+
+function validate() {
+let valid = true;
+clearErrors();
+const name = document.getElementById('inputName').value.trim();
+const phone = document.getElementById('inputPhone').value.trim();
+const detail = document.getElementById('inputDetail').value.trim();
+if (!name) { document.getElementById('rowName').classList.add('invalid'); valid = false; }
+if (!/^1[3-9]\d{9}$/.test(phone)) { document.getElementById('rowPhone').classList.add('invalid'); valid = false; }
+if (detail.length < 5) { document.getElementById('rowDetail').classList.add('invalid'); valid = false; }
+return valid;
+}
+
+function saveAddress() {
+if (!validate()) return;
+const name = document.getElementById('inputName').value.trim();
+const phone = document.getElementById('inputPhone').value.trim();
+const regionVal = document.getElementById('selectRegion').value;
+const detail = document.getElementById('inputDetail').value.trim();
+const isDefault = document.getElementById('toggleDefault').classList.contains('active');
+const region = regionVal ? regionVal.replace(/,/g,' ') : '陕西省 西安市 雁塔区';
+if (editingId) {
+const idx = addresses.findIndex(a => a.id === editingId);
+if (idx >= 0) {
+if (isDefault) addresses.forEach(a => a.isDefault = false);
+addresses[idx] = { ...addresses[idx], name, phone: maskPhone(phone), rawPhone: phone, region, detail, isDefault };
+}
+} else {
+if (isDefault) addresses.forEach(a => a.isDefault = false);
+addresses.push({ id: Date.now(), name, phone: maskPhone(phone), rawPhone: phone, region, detail, isDefault });
+}
+showList();
+}
+
+function editAddress(id) { showForm(id); }
+
+function confirmDelete(id) {
+deleteTargetId = id;
+document.getElementById('deleteModal').classList.add('show');
+document.getElementById('confirmDeleteBtn').onclick = () => {
+addresses = addresses.filter(a => a.id !== deleteTargetId);
+closeModal();
+renderList();
+};
+}
+
+function closeModal() {
+document.getElementById('deleteModal').classList.remove('show');
+deleteTargetId = null;
+}
+
+document.getElementById('inputPhone').addEventListener('input', function() {
+this.value = this.value.replace(/\D/g, '').slice(0,11);
+});
+
+renderList();
+</script>
+</body>
+</html>

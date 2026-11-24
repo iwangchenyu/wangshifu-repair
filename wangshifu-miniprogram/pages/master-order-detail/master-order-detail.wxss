@@ -1,0 +1,97 @@
+/* pages/master-order-detail/master-order-detail.wxss */
+.order-info-card {
+  margin-bottom: 24rpx;
+}
+
+.status-bar {
+  text-align: center;
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid var(--border);
+  margin-bottom: 24rpx;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.status-text.success { color: var(--success); }
+.status-text.primary { color: var(--primary); }
+.status-text.warning { color: var(--warning); }
+.status-text.danger { color: var(--danger); }
+
+.info-section {
+  padding: 0 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.info-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  margin-bottom: 16rpx;
+}
+
+.info-row {
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.action-panel {
+  padding: 0 24rpx;
+}
+
+.action-group {
+  margin-bottom: 24rpx;
+}
+
+.quote-form {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: var(--text);
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  height: 88rpx;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 0 24rpx;
+  font-size: 28rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.warranty-info {
+  background: #e6fff5;
+  border-radius: var(--radius);
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+}

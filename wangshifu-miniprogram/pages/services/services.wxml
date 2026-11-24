@@ -1,0 +1,47 @@
+<!--pages/services/services.wxml-->
+<view class="container">
+  <view class="search-bar card">
+    <view class="search-input flex">
+      <image class="search-icon" src="/images/search.png" mode="aspectFit" />
+      <input placeholder="搜索服务" class="search-text" bindinput="onSearchInput" />
+    </view>
+  </view>
+
+  <view class="services-content">
+    <!-- 左侧分类 -->
+    <scroll-view class="category-sidebar" scroll-y>
+      <view 
+        class="category-item {{selectedCategory === item.id ? 'active' : ''}}" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        bindtap="selectCategory"
+        data-id="{{item.id}}"
+      >
+        <text class="category-icon">{{item.icon}}</text>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧服务列表 -->
+    <scroll-view class="service-list" scroll-y>
+      <view class="service-section-title">
+        <text class="text-bold">{{currentCategoryName}}</text>
+      </view>
+      
+      <view class="service-item card" wx:for="{{services}}" wx:key="id" bindtap="navigateToDetail" data-id="{{item.id}}">
+        <view class="service-info">
+          <text class="service-name text-bold">{{item.name}}</text>
+          <text class="service-desc text-secondary text-sm">{{item.desc}}</text>
+          <view class="service-bottom flex-between">
+            <text class="service-price text-primary text-bold">¥{{item.base_price}}<text class="price-unit">/{{item.price_unit}}</text></text>
+            <view class="btn btn-sm btn-outline" catchtap="quickOrder" data-id="{{item.id}}">立即预约</view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{services.length === 0}}" class="empty-state">
+        <text class="text-muted">暂无服务</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+/* pages/payment/payment.wxss */
+.order-header {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.fee-row {
+  padding: 8px 0;
+}
+.fee-total {
+  border-top: 1px dashed #e0e0e0;
+  padding-top: 16px;
+}
+.pay-method {
+  align-items: center;
+  padding: 12px 0;
+}
+.pay-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+}
+.pay-check {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+}
+.pay-check.checked {
+  border-color: #1677ff;
+  background: #1677ff;
+}

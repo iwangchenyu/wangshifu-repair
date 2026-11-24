@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="提交投诉与建议，平台将在24小时内响应处理。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/c-user/complaint.html">
+<meta property="og:title" content="投诉与建议 - 王师傅维修">
+<meta property="og:description" content="提交投诉与建议，平台将在24小时内响应处理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/c-user/complaint.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="投诉与建议 - 王师傅维修">
+<meta name="twitter:description" content="提交投诉与建议，平台将在24小时内响应处理。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>投诉与建议 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;padding-bottom:80px}
+.top-bar{height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.top-bar .back{font-size:20px;width:28px;cursor:pointer}
+.top-bar h1{font-size:16px;font-weight:600;flex:1;text-align:center}
+.content{padding:12px 16px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.order-ref{background:#f6ffed;border:1px solid #b7eb8f;border-radius:8px;padding:12px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.order-ref .icon{font-size:24px}
+.order-ref .info{flex:1}
+.order-ref .info .no{font-size:13px;font-weight:600;color:var(--text)}
+.order-ref .info .desc{font-size:12px;color:var(--text-3);margin-top:2px}
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.type-item{border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer;font-size:13px;color:var(--text-2);transition:all .2s}
+.type-item.active{border-color:var(--primary);background:#e6f4ff;color:var(--primary);font-weight:600}
+.type-item .emoji{font-size:22px;display:block;margin-bottom:4px}
+.form-group{margin-bottom:14px}
+.form-label{font-size:13px;color:var(--text-2);margin-bottom:8px;display:block;font-weight:500}
+.textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:14px;font-family:inherit;resize:none;min-height:120px;outline:none}
+.textarea:focus{border-color:var(--primary)}
+.textarea::placeholder{color:var(--text-3)}
+.char-count{text-align:right;font-size:11px;color:var(--text-3);margin-top:4px}
+.photo-upload{display:flex;gap:10px;flex-wrap:wrap}
+.photo-slot{width:80px;height:80px;border:1.5px dashed var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--text-3);font-size:12px}
+.photo-slot .plus{font-size:24px;margin-bottom:2px}
+.photo-upload .preview{width:80px;height:80px;border-radius:8px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative}
+.photo-upload .preview .del{position:absolute;top:-6px;right:-6px;width:20px;height:20px;background:var(--danger);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer}
+.contact-row{display:flex;gap:10px;align-items:center}
+.contact-row input{flex:1;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit}
+.contact-row input:focus{border-color:var(--primary)}
+.tip-box{background:#fff7e6;border:1px solid #ffd8bf;border-radius:8px;padding:12px;font-size:12px;color:var(--text-2);line-height:1.6}
+.tip-box b{color:var(--accent)}
+.bottom-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;background:#fff;border-top:1px solid var(--border);padding:12px 16px;z-index:200}
+.bottom-bar .btn{width:100%;padding:13px 0;border-radius:22px;font-size:15px;font-weight:600;cursor:pointer;border:none;text-align:center;background:linear-gradient(135deg,var(--primary),#4096ff);color:#fff}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(0,0,0,.75);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;opacity:0;transition:all .3s;z-index:1000;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{background:rgba(0,181,120,.9)}
+.toast.error{background:rgba(255,77,79,.9)}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:720px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:720px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:20px 28px}
+  .card{padding:20px;margin-bottom:14px}
+  .card-title{font-size:16px}
+  /* Form specific */
+  .form-group{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}
+  .form-label{width:100px;text-align:right;padding-top:10px;flex-shrink:0;margin-bottom:0}
+  .form-input,.textarea{flex:1;font-size:15px;padding:12px 14px}
+  .form-input::placeholder{font-size:14px}
+  .service-summary{padding-bottom:16px}
+  .service-summary .icon{width:56px;height:56px;font-size:28px}
+  .price-detail{padding:12px 0}
+  .price-line{font-size:15px}
+  .price-line.total{font-size:18px}
+  .photo-upload{gap:12px}
+  .photo-slot{width:84px;height:84px;font-size:13px}
+  .photo-slot .plus{font-size:28px}
+  .photo-slot.uploaded{font-size:32px}
+  .note-box{padding:12px;font-size:13px}
+  .btn,.btn-sm{font-size:15px;padding:13px 0}
+  .bottom-bar{max-width:720px;padding:14px 24px}
+  .bottom-bar .btn{padding:14px 40px;font-size:16px}
+  /* Progress steps */
+  .progress-steps{padding:14px 0}
+  .p-step .dot{width:28px;height:28px;font-size:13px}
+  .p-step .label{font-size:11px}
+  /* Specific form layouts */
+  .login-form,.register-form,.verify-form{padding:20px 0}
+  .login-form .form-group,.register-form .form-group{flex-direction:column;gap:6px}
+  .login-form .form-label,.register-form .form-label{width:auto;text-align:left;padding-top:0}
+}
+@media (min-width:1200px){
+  .phone{max-width:800px}
+  .bottom-nav,.top-bar{max-width:800px}
+  body{font-size:16px}
+  .content{padding:24px 36px}
+  .form-input,.textarea{font-size:16px;padding:14px 16px}
+  .btn{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" role="banner">
+<span class="back" onclick="history.back()">&#8249;</span>
+<h1>投诉与建议</h1>
+<span style="width:28px"></span>
+</div>
+<div class="content">
+<div class="order-ref">
+<span class="icon">&#128203;</span>
+<div class="info">
+<div class="no">订单号：WSF20260828140001</div>
+<div class="desc">水龙头更换维修 · 王建国师傅 · 08/28</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">请选择投诉类型</div>
+<div class="type-grid">
+<div class="type-item active" onclick="selectType(this)"><span class="emoji">&#128176;</span>乱收费</div>
+<div class="type-item" onclick="selectType(this)"><span class="emoji">&#128295;</span>维修质量问题</div>
+<div class="type-item" onclick="selectType(this)"><span class="emoji">&#128483;</span>师傅态度差</div>
+<div class="type-item" onclick="selectType(this)"><span class="emoji">&#9200;</span>未按时上门</div>
+<div class="type-item" onclick="selectType(this)"><span class="emoji">&#128736;</span>配件问题</div>
+<div class="type-item" onclick="selectType(this)"><span class="emoji">&#128172;</span>其他问题</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">投诉描述</div>
+<div class="form-group">
+<textarea class="textarea" id="complaintText" placeholder="请详细描述您遇到的问题，包括具体经过、涉及金额、师傅行为等，我们会认真核实处理。" maxlength="500" oninput="updateCount()"></textarea>
+<div class="char-count"><span id="charCount">0</span>/500</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">上传凭证（选填）</div>
+<div class="photo-upload">
+<div class="preview">&#128247;<span class="del">&#215;</span></div>
+<div class="photo-slot" onclick="showToast('请选择图片', 'info')"><span class="plus">+</span>添加</div>
+</div>
+<div style="font-size:11px;color:var(--text-3);margin-top:8px">可上传维修前后对比照片、收费单据、聊天记录截图等</div>
+</div>
+
+<div class="card">
+<div class="card-title">联系方式</div>
+<div class="contact-row">
+<input type="tel" value="138****8888" placeholder="请输入手机号">
+</div>
+<div style="font-size:11px;color:var(--text-3);margin-top:8px">便于客服专员与您联系核实情况</div>
+</div>
+
+<div class="tip-box">
+<b>处理承诺：</b>我们将在24小时内响应您的投诉，72小时内给出处理结果。如情况属实，将全额退款并对师傅进行严肃处理。
+</div>
+
+<div style="height:20px"></div>
+</div>
+
+<div class="bottom-bar">
+<button class="btn" onclick="submitComplaint()">提交投诉</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function selectType(el){
+document.querySelectorAll('.type-item').forEach(function(item){item.classList.remove('active')});
+el.classList.add('active');
+}
+function updateCount(){
+var len=document.getElementById('complaintText').value.length;
+document.getElementById('charCount').textContent=len;
+}
+function showToast(msg,type){
+var t=document.getElementById('toast');
+t.textContent=msg;
+t.className='toast '+(type||'');
+setTimeout(function(){t.classList.add('show')},10);
+setTimeout(function(){t.classList.remove('show')},3000);
+}
+function submitComplaint(){
+var text=document.getElementById('complaintText').value;
+if(!text||text.length<10){showToast('请至少输入10个字的描述','error');return;}
+showToast('投诉已提交，客服将在24小时内联系您','success');
+setTimeout(function(){location.href='orders.html'},2500);
+}
+</script>
+</body>
+</html>

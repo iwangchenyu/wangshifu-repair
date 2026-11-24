@@ -1,0 +1,101 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- Banner -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular interval="3000">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-image" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="navigateToSearch">
+    <view class="search-input flex">
+      <image class="search-icon" src="/images/search.png" mode="aspectFit" />
+      <text class="search-placeholder">搜索服务项目</text>
+    </view>
+  </view>
+
+  <!-- 服务品类 -->
+  <view class="card">
+    <view class="section-title flex-between">
+      <text class="text-bold text-lg">服务品类</text>
+      <text class="text-primary text-sm" bindtap="navigateToServices">全部 ></text>
+    </view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="navigateToServiceDetail" data-id="{{item.id}}">
+        <view class="category-icon" style="background: {{item.color}}20;">
+          <text class="category-emoji">{{item.icon}}</text>
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 附近师傅 -->
+  <view class="card" wx:if="{{nearbyMasters.length > 0}}">
+    <view class="section-title flex-between">
+      <text class="text-bold text-lg">附近师傅</text>
+      <text class="text-primary text-sm" bindtap="navigateToMasters">更多 ></text>
+    </view>
+    <scroll-view scroll-x class="master-scroll">
+      <view class="master-list">
+        <view class="master-card" wx:for="{{nearbyMasters}}" wx:key="id" bindtap="navigateToMasterDetail" data-id="{{item.id}}">
+          <image class="master-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="master-info">
+            <text class="master-name text-bold">{{item.name}}</text>
+            <view class="master-meta">
+              <text class="tag tag-accent">{{item.level_name}}</text>
+              <text class="text-sm text-secondary ml-8">{{item.rating}}分</text>
+            </view>
+            <view class="master-distance">
+              <text class="text-sm text-primary">{{item.distance}}km</text>
+              <text class="text-sm text-muted ml-8">约{{item.eta}}分钟</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 优惠券提示 -->
+  <view class="card coupon-card" wx:if="{{couponsAvailable > 0}}" bindtap="navigateToCoupons">
+    <view class="flex-between">
+      <view class="flex">
+        <image class="coupon-icon" src="/images/coupon.png" mode="aspectFit" />
+        <view>
+          <text class="text-bold">你有{{couponsAvailable}}张优惠券可用</text>
+          <text class="text-sm text-secondary">下单立减，省钱省心</text>
+        </view>
+      </view>
+      <text class="text-primary text-sm">去使用 ></text>
+    </view>
+  </view>
+
+  <!-- 服务保障 -->
+  <view class="card guarantee-card">
+    <view class="section-title">
+      <text class="text-bold text-lg">服务保障</text>
+    </view>
+    <view class="guarantee-grid">
+      <view class="guarantee-item">
+        <image src="/images/guarantee1.png" mode="aspectFit" class="guarantee-icon" />
+        <text class="guarantee-text">实名认证</text>
+      </view>
+      <view class="guarantee-item">
+        <image src="/images/guarantee2.png" mode="aspectFit" class="guarantee-icon" />
+        <text class="guarantee-text">90天保修</text>
+      </view>
+      <view class="guarantee-item">
+        <image src="/images/guarantee3.png" mode="aspectFit" class="guarantee-icon" />
+        <text class="guarantee-text">先行赔付</text>
+      </view>
+      <view class="guarantee-item">
+        <image src="/images/guarantee4.png" mode="aspectFit" class="guarantee-icon" />
+        <text class="guarantee-text">极速上门</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view style="height: 40rpx;"></view>
+</view>

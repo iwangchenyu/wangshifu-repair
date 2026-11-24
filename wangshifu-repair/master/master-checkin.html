@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="师傅上门签到，GPS定位确认到达服务地址。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/master/master-checkin.html">
+<meta property="og:title" content="上门签到 - 王师傅维修">
+<meta property="og:description" content="师傅上门签到，GPS定位确认到达服务地址。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/master/master-checkin.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="上门签到 - 王师傅维修">
+<meta name="twitter:description" content="师傅上门签到，GPS定位确认到达服务地址。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>上门签到 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;padding-bottom:70px}
+.top-bar{height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.top-bar .back{font-size:20px;width:28px;cursor:pointer}
+.top-bar h1{font-size:16px;font-weight:600;flex:1;text-align:center}
+.content{padding:12px 16px}
+.map-area{height:240px;background:linear-gradient(180deg,#e6f4ff,#f0f5ff);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:12px;position:relative}
+.map-area .pin{font-size:48px}
+.map-area .map-label{font-size:13px;color:var(--text-3);margin-top:4px}
+.map-area .gps-dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 6px rgba(22,119,255,.2)}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.info-row{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;font-size:13px}
+.info-row .label{color:var(--text-3);width:75px;flex-shrink:0}
+.info-row .value{flex:1;text-align:right}
+.gps-status{display:flex;align-items:center;gap:8px;padding:12px;background:#f6ffed;border:1px solid #b7eb8f;border-radius:8px;margin-bottom:12px}
+.gps-status .dot{width:10px;height:10px;border-radius:50%;background:var(--success)}
+.gps-status .text{flex:1;font-size:13px;color:var(--success)}
+.gps-status .accuracy{font-size:12px;color:var(--text-3)}
+.checkin-step{display:flex;flex-direction:column;gap:14px}
+.step-row{display:flex;gap:12px;align-items:flex-start}
+.step-row .num{width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.step-row.done .num{background:var(--success)}
+.step-row .s-info{flex:1}
+.step-row .s-info h5{font-size:14px;font-weight:600;margin-bottom:2px}
+.step-row .s-info p{font-size:12px;color:var(--text-3)}
+.step-row .s-status{font-size:12px;padding:2px 8px;border-radius:4px}
+.step-row .s-status.done{background:#f6ffed;color:var(--success)}
+.step-row .s-status.waiting{background:#fff7e6;color:#d48806}
+.photo-upload-area{display:flex;gap:8px;margin-top:10px}
+.photo-slot{width:72px;height:72px;border:1px dashed var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-3);font-size:11px;cursor:pointer;background:#fafafa}
+.photo-slot .plus{font-size:24px}
+.photo-slot.uploaded{border-style:solid;background:#e6f4ff;font-size:28px}
+.arrive-note{background:#fffbe6;border:1px solid #ffe58f;border-radius:8px;padding:10px;font-size:12px;color:#ad6800;line-height:1.6;margin-bottom:12px}
+.bottom-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;background:#fff;border-top:1px solid var(--border);padding:12px 16px;z-index:200}
+.bottom-bar .btn{width:100%;background:linear-gradient(135deg,var(--primary),#4096ff);color:#fff;border:none;padding:14px 0;border-radius:25px;font-size:16px;font-weight:600;cursor:pointer}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:900px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:900px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px;display:flex;flex-direction:column;gap:14px}
+  .card{padding:18px;margin-bottom:0}
+  .card-title{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  /* Detail specific: wider cards */
+  .status-banner,.warranty-hero,.pay-amount-card{padding:32px 24px}
+  .amount{font-size:40px}
+  .price-detail{font-size:15px}
+  .price-line.total{font-size:18px}
+  .photo-compare,.photo-box{gap:14px}
+  .photo-box .ph{font-size:48px}
+  .timeline{padding-left:20px}
+  .timeline-item{padding-bottom:18px}
+  .check-item{padding:12px 0}
+  .master-info-row{gap:16px}
+  .master-avatar{width:60px;height:60px;font-size:28px}
+  .bottom-bar{max-width:900px;padding:14px 24px}
+  .bottom-bar .btn{padding:14px 32px;font-size:15px}
+  .action-btns{flex-direction:row;gap:12px}
+  .action-btns .btn{flex:1}
+}
+@media (min-width:1200px){
+  .phone{max-width:1000px}
+  .bottom-nav,.top-bar{max-width:1000px}
+  body{font-size:16px}
+  .content{padding:20px 32px;gap:16px}
+  .card{padding:20px}
+  .status-banner,.warranty-hero,.pay-amount-card{padding:36px 28px}
+  .amount{font-size:44px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" role="banner">
+<span class="back" onclick="history.back()">‹</span>
+<h1>上门签到</h1>
+<span style="width:28px"></span>
+</div>
+<div class="content">
+<div class="map-area">
+<span class="gps-dot" style="top:40%;left:45%"></span>
+<span class="pin">📍</span>
+<span class="map-label">已到达服务地址附近</span>
+</div>
+<div class="gps-status">
+<span class="dot"></span>
+<span class="text">GPS定位成功</span>
+<span class="accuracy">精度±5m</span>
+</div>
+<div class="card">
+<div class="card-title">📍 地址信息</div>
+<div class="info-row"><span class="label">服务地址</span><span class="value">雁塔区科技路38号<br>阳光小区3栋2单元501</span></div>
+<div class="info-row"><span class="label">客户</span><span class="value">王先生 138****8888</span></div>
+<div class="info-row"><span class="label">当前距离</span><span class="value" style="color:var(--success)">已到达</span></div>
+<div class="info-row"><span class="label">订单号</span><span class="value" style="font-size:12px">WSF20260905143001</span></div>
+</div>
+<div class="card">
+<div class="card-title">📝 签到流程</div>
+<div class="checkin-step">
+<div class="step-row done">
+<div class="num">✓</div>
+<div class="s-info"><h5>GPS定位到达</h5><p>系统检测到您已到达服务地址附近</p></div>
+<span class="s-status done">已完成</span>
+</div>
+<div class="step-row">
+<div class="num">2</div>
+<div class="s-info"><h5>拍摄到达照片</h5><p>拍摄一张到达现场的照片作为凭证</p></div>
+<span class="s-status waiting">待完成</span>
+</div>
+<div class="step-row">
+<div class="num">3</div>
+<div class="s-info"><h5>确认签到</h5><p>点击下方按钮完成上门签到</p></div>
+<span class="s-status waiting">待完成</span>
+</div>
+</div>
+<div class="photo-upload-area">
+<div class="photo-slot"><span class="plus">+</span><span>拍摄照片</span></div>
+</div>
+</div>
+<div class="arrive-note">
+📌 签到后开始计时服务，请先与客户沟通确认维修内容再开始施工。施工前务必先报价，客户确认后方可施工。
+</div>
+<div style="height:20px"></div>
+</div>
+<div class="bottom-bar">
+<button class="btn" onclick="location.href='master-diagnose.html'">确认到达签到</button>
+</div>
+</div>
+</body>
+</html>

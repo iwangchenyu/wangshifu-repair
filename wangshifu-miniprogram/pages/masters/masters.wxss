@@ -1,0 +1,163 @@
+/* pages/masters/masters.wxss */
+.masters-page {
+  padding-top: 16rpx;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  margin-bottom: 16rpx;
+}
+
+.sort-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.sort-tab {
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  background: #fff;
+  border: 2rpx solid var(--border);
+}
+
+.sort-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.category-scroll {
+  white-space: nowrap;
+}
+
+.category-pill {
+  display: inline-flex;
+  padding: 10rpx 24rpx;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  color: var(--text-2);
+  background: #fff;
+  border: 2rpx solid var(--border);
+  margin-right: 16rpx;
+}
+
+.category-active {
+  background: #e6f2ff;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* 师傅卡片 */
+.master-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.master-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx;
+}
+
+.master-main {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.master-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--bg);
+}
+
+.master-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.master-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.master-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.master-tags {
+  display: flex;
+  gap: 8rpx;
+}
+
+.master-stats {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 40rpx;
+  background: var(--border);
+}
+
+.master-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.category-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+  background: var(--bg);
+}
+
+.master-action {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 2rpx solid var(--border);
+  padding-top: 20rpx;
+}
+
+.master-action .btn {
+  width: 180rpx;
+}
+
+.loading-footer {
+  text-align: center;
+  padding: 48rpx;
+}

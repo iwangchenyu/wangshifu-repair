@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "师傅订单",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50
+}

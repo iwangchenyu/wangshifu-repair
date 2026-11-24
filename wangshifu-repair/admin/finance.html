@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/admin/finance.html">
+<meta property="og:title" content="财务管理 - 王师傅维修管理后台">
+<meta property="og:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/admin/finance.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="财务管理 - 王师傅维修管理后台">
+<meta name="twitter:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>财务管理 - 王师傅维修管理后台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f0f2f5;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#e8e8e8;--sidebar:#001529;--sidebar-active:#1677ff}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--sidebar);color:rgba(255,255,255,.65);position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+.sidebar .logo{padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar .logo h1{color:#fff;font-size:18px;font-weight:700}
+.sidebar .logo p{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+.nav-group{padding:8px 0}
+.nav-group .group-title{padding:8px 20px;font-size:11px;color:rgba(255,255,255,.35);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;font-size:14px;transition:all .2s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--sidebar-active);color:#fff}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+.main{flex:1;margin-left:220px;padding:20px}
+.topbar{background:#fff;border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.topbar .breadcrumb{font-size:16px;font-weight:600}
+.topbar .actions{display:flex;align-items:center;gap:12px}
+.topbar .actions .btn-primary{background:var(--primary);color:#fff;border:none;padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer}
+.topbar .actions .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.stat-card .s-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.stat-card .s-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.stat-card .s-trend{font-size:12px;padding:2px 8px;border-radius:4px}
+.stat-card .s-trend.up{background:#f6ffed;color:var(--success)}
+.stat-card .s-trend.down{background:#fff1f0;color:var(--danger)}
+.stat-card .s-value{font-size:26px;font-weight:700;margin-bottom:4px}
+.stat-card .s-label{font-size:13px;color:var(--text-3)}
+.chart-row{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px}
+.chart-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.chart-card .c-title{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.chart-card .c-title .tabs{display:flex;gap:4px}
+.chart-card .c-title .tab{font-size:12px;padding:4px 12px;border-radius:4px;cursor:pointer;color:var(--text-3)}
+.chart-card .c-title .tab.active{background:var(--primary);color:#fff}
+.bar-chart{height:220px;display:flex;align-items:flex-end;gap:10px;padding:10px 0}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bar-col .bar{width:50%;border-radius:4px 4px 0 0;min-height:8px}
+.bar-col .bar.income{background:linear-gradient(180deg,#4096ff,#1677ff)}
+.bar-col .bar.cost{background:linear-gradient(180deg,#ff8c00,#ff6b35)}
+.bar-col .val{font-size:11px;color:var(--text-2);margin-bottom:2px}
+.bar-col .label{font-size:11px;color:var(--text-3);margin-top:4px}
+.settlement-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.settlement-card .s-title{font-size:15px;font-weight:600;margin-bottom:16px}
+.settle-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.settle-item:last-child{border-bottom:none}
+.settle-item .s-name{font-size:14px;display:flex;align-items:center;gap:8px}
+.settle-item .s-name .avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.settle-item .s-amount{font-size:14px;font-weight:600;color:var(--accent)}
+.settle-item .s-status{font-size:12px;padding:2px 8px;border-radius:4px}
+.settle-item .s-status.pending{background:#fff7e6;color:#d48806}
+.settle-item .s-status.done{background:#f6ffed;color:var(--success)}
+.table-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.table-card .t-title{font-size:15px;font-weight:600;margin-bottom:16px}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:12px;font-size:12px;color:var(--text-3);font-weight:500;border-bottom:1px solid var(--border);background:#fafafa;white-space:nowrap}
+.data-table td{padding:12px;font-size:13px;border-bottom:1px solid var(--border)}
+.data-table tr:hover td{background:#fafafa}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.tag.green{background:#f6ffed;color:var(--success)}
+.tag.orange{background:#fff7e6;color:#d48806}
+.tag.red{background:#fff1f0;color:var(--danger)}
+.action-link{color:var(--primary);font-size:13px;cursor:pointer;margin-right:8px}
+.pagination{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:16px}
+.pagination .p-btn{padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)}
+.pagination .p-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+a{text-decoration:none;color:inherit}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9999}.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo"><h1>🔧 王师傅维修</h1><p>管理后台</p></div>
+<div class="nav-group">
+<div class="group-title">核心管理</div>
+<div class="nav-item" onclick="location.href='dashboard.html'"><span class="icon">📊</span>数据看板</div>
+<div class="nav-item" onclick="location.href='orders.html'"><span class="icon">📋</span>订单管理</div>
+<div class="nav-item" onclick="location.href='masters.html'"><span class="icon">👷</span>师傅管理</div>
+<div class="nav-item" onclick="location.href='users.html'"><span class="icon">👤</span>用户管理</div>
+<div class="nav-item" onclick="location.href='parts.html'"><span class="icon">📦</span>配件管理</div>
+<div class="nav-item" onclick="location.href='quote-monitor.html'"><span class="icon">💰</span>报价监控</div>
+<div class="nav-item" onclick="location.href='warranty.html'"><span class="icon">🛡️</span>保修管理</div>
+<div class="nav-item" onclick="location.href='complaints.html'"><span class="icon">🚨</span>投诉管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">运营</div>
+<div class="nav-item active" onclick="location.href='finance.html'"><span class="icon">💰</span>财务管理</div>
+<div class="nav-item" onclick="location.href='marketing.html'"><span class="icon">🎁</span>营销管理</div>
+<div class="nav-item" onclick="location.href='content.html'"><span class="icon">📝</span>内容管理</div>
+<div class="nav-item" onclick="location.href='master-location.html'"><span class="icon">📍</span>位置管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">系统</div>
+<div class="nav-item" onclick="location.href='settings.html'"><span class="icon">⚙️</span>平台设置</div>
+<div class="nav-item" onclick="location.href='roles.html'"><span class="icon">🔐</span>权限管理</div>
+<div class="nav-item" onclick="location.href='logs.html'"><span class="icon">📋</span>操作日志</div>
+<div class="nav-item" onclick="location.href='export.html'"><span class="icon">📤</span>数据导出</div>
+</div>
+</div>
+<div class="main">
+<div class="topbar">
+<div class="breadcrumb">财务管理</div>
+<div class="actions"><button class="btn-primary">📥 导出财务报表</button><span class="avatar">管</span></div>
+</div>
+<div class="stat-row">
+<div class="stat-card">
+<div class="s-top"><div class="s-icon" style="background:#e6f4ff">💵</div><span class="s-trend up">↑12.5%</span></div>
+<div class="s-value">¥186,420</div>
+<div class="s-label">本月交易总额</div>
+</div>
+<div class="stat-card">
+<div class="s-top"><div class="s-icon" style="background:#f6ffed">💰</div><span class="s-trend up">↑8.3%</span></div>
+<div class="s-value">¥18,642</div>
+<div class="s-label">本月平台收入(10%)</div>
+</div>
+<div class="stat-card">
+<div class="s-top"><div class="s-icon" style="background:#fff7e6">💸</div><span class="s-trend up">↑15.2%</span></div>
+<div class="s-value">¥167,778</div>
+<div class="s-label">师傅应结金额</div>
+</div>
+<div class="stat-card">
+<div class="s-top"><div class="s-icon" style="background:#fff1f0">⏳</div><span class="s-trend down">↓3.1%</span></div>
+<div class="s-value">¥12,360</div>
+<div class="s-label">待结算金额</div>
+</div>
+</div>
+<div class="chart-row">
+<div class="chart-card">
+<div class="c-title"><span>📊 收支趋势</span><div class="tabs"><span class="tab active">本月</span><span class="tab">本季</span><span class="tab">本年</span></div></div>
+<div class="bar-chart">
+<div class="bar-col"><span class="val" style="color:#1677ff">¥32k</span><div class="bar income" style="height:35%"></div><div class="bar cost" style="height:31%;margin-top:2px"></div><span class="label">08/01</span></div>
+<div class="bar-col"><span class="val" style="color:#1677ff">¥38k</span><div class="bar income" style="height:42%"></div><div class="bar cost" style="height:38%;margin-top:2px"></div><span class="label">08/05</span></div>
+<div class="bar-col"><span class="val" style="color:#1677ff">¥45k</span><div class="bar income" style="height:50%"></div><div class="bar cost" style="height:45%;margin-top:2px"></div><span class="label">08/10</span></div>
+<div class="bar-col"><span class="val" style="color:#1677ff">¥52k</span><div class="bar income" style="height:58%"></div><div class="bar cost" style="height:52%;margin-top:2px"></div><span class="label">08/15</span></div>
+<div class="bar-col"><span class="val" style="color:#1677ff">¥48k</span><div class="bar income" style="height:53%"></div><div class="bar cost" style="height:48%;margin-top:2px"></div><span class="label">08/20</span></div>
+<div class="bar-col"><span class="val" style="color:#1677ff">¥56k</span><div class="bar income" style="height:62%"></div><div class="bar cost" style="height:56%;margin-top:2px"></div><span class="label">08/25</span></div>
+<div class="bar-col"><span class="val" style="color:#1677ff">¥63k</span><div class="bar income" style="height:70%"></div><div class="bar cost" style="height:63%;margin-top:2px"></div><span class="label">08/30</span></div>
+<div class="bar-col"><span class="val" style="color:#1677ff">¥42k</span><div class="bar income" style="height:47%"></div><div class="bar cost" style="height:42%;margin-top:2px"></div><span class="label">09/05</span></div>
+</div>
+<div style="display:flex;gap:16px;font-size:12px;margin-top:4px"><span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:10px;background:#1677ff;border-radius:2px"></span>交易额</span><span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:10px;background:#ff8c00;border-radius:2px"></span>平台收入</span></div>
+</div>
+<div class="settlement-card">
+<div class="s-title">💸 待结算师傅</div>
+<div class="settle-item"><div class="s-name"><div class="avatar" style="background:#1677ff">王</div>王建国</div><span class="s-amount">¥4,280.00</span><span class="s-status pending">待提现</span></div>
+<div class="settle-item"><div class="s-name"><div class="avatar" style="background:#00b578">李</div>李志强</div><span class="s-amount">¥3,150.00</span><span class="s-status pending">待提现</span></div>
+<div class="settle-item"><div class="s-name"><div class="avatar" style="background:#ff8c00">张</div>张明</div><span class="s-amount">¥2,100.00</span><span class="s-status pending">待提现</span></div>
+<div class="settle-item"><div class="s-name"><div class="avatar" style="background:#722ed1">陈</div>陈伟</div><span class="s-amount">¥1,420.00</span><span class="s-status done">已结算</span></div>
+<div class="settle-item"><div class="s-name"><div class="avatar" style="background:#1677ff">刘</div>刘军</div><span class="s-amount">¥3,800.00</span><span class="s-status pending">待提现</span></div>
+</div>
+</div>
+<div class="table-card">
+<div class="t-title">📋 交易流水明细</div>
+<table class="data-table">
+<thead><tr><th>流水号</th><th>订单号</th><th>类型</th><th>金额</th><th>师傅</th><th>平台收入</th><th>状态</th><th>时间</th><th>操作</th></tr></thead>
+<tbody>
+<tr><td>TRX2026090514300</td><td>WSF20260905143001</td><td>服务收入</td><td>¥129.00</td><td>王建国</td><td>¥12.90</td><td><span class="tag orange">待结算</span></td><td>09/05 16:45</td><td><span class="action-link" onclick="showToast(\'功能演示：详情\')">详情</span></td></tr>
+<tr><td>TRX2026090410200</td><td>WSF20260904102001</td><td>服务收入</td><td>¥69.00</td><td>李志强</td><td>¥6.90</td><td><span class="tag green">已到账</span></td><td>09/04 10:25</td><td><span class="action-link" onclick="showToast(\'功能演示：详情\')">详情</span></td></tr>
+<tr><td>TRX2026090316000</td><td>WSF20260903160001</td><td>服务收入</td><td>¥79.00</td><td>张明</td><td>¥7.90</td><td><span class="tag green">已到账</span></td><td>09/03 16:05</td><td><span class="action-link" onclick="showToast(\'功能演示：详情\')">详情</span></td></tr>
+<tr><td>TRX2026090210000</td><td>WSF20260820100001</td><td>师傅结算</td><td>¥129.00</td><td>李志强</td><td>¥12.90</td><td><span class="tag green">已结算</span></td><td>09/02 10:00</td><td><span class="action-link" onclick="showToast(\'功能演示：详情\')">详情</span></td></tr>
+<tr><td>TRX2026090115000</td><td>WSF20260818150001</td><td>服务收入</td><td>¥99.00</td><td>王建国</td><td>¥9.90</td><td><span class="tag green">已到账</span></td><td>09/01 15:00</td><td><span class="action-link" onclick="showToast(\'功能演示：详情\')">详情</span></td></tr>
+<tr><td>TRX2026083114000</td><td>WSF20260810100001</td><td>退款</td><td style="color:var(--danger)">-¥119.00</td><td>李志强</td><td>-¥11.90</td><td><span class="tag red">已退款</span></td><td>08/31 14:00</td><td><span class="action-link" onclick="showToast(\'功能演示：详情\')">详情</span></td></tr>
+<tr><td>TRX2026083016000</td><td>WSF20260816140001</td><td>服务收入</td><td>¥69.00</td><td>张明</td><td>¥6.90</td><td><span class="tag green">已到账</span></td><td>08/30 16:00</td><td><span class="action-link" onclick="showToast(\'功能演示：详情\')">详情</span></td></tr>
+<tr><td>TRX2026082910000</td><td>WSF20260815100001</td><td>服务收入</td><td>¥79.00</td><td>王建国</td><td>¥7.90</td><td><span class="tag orange">待结算</span></td><td>08/29 10:00</td><td><span class="action-link" onclick="showToast(\'功能演示：详情\')">详情</span></td></tr>
+</tbody>
+</table>
+<div class="pagination">
+<button class="p-btn">‹</button>
+<button class="p-btn active">1</button>
+<button class="p-btn">2</button>
+<button class="p-btn">3</button>
+<button class="p-btn">›</button>
+<span style="font-size:13px;color:var(--text-3);margin-left:12px">共 286 条记录</span>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){
+  var t=document.getElementById('toast');
+  if(!t){return;}
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3000);
+}
+</script>
+</body>
+</html>

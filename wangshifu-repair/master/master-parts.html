@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="配件管理系统，查看车上库存清单和缺货采购提醒。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/master/master-parts.html">
+<meta property="og:title" content="配件管理 - 王师傅维修">
+<meta property="og:description" content="配件管理系统，查看车上库存清单和缺货采购提醒。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/master/master-parts.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="配件管理 - 王师傅维修">
+<meta name="twitter:description" content="配件管理系统，查看车上库存清单和缺货采购提醒。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>配件管理 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;padding-bottom:60px}
+.top-bar{height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.top-bar .back{font-size:20px;width:28px;cursor:pointer}
+.top-bar h1{font-size:16px;font-weight:600;flex:1;text-align:center}
+.top-bar .add{font-size:13px;color:var(--primary);cursor:pointer;width:28px;text-align:right}
+.stat-row{display:flex;background:#fff;margin:0;border-bottom:1px solid var(--border)}
+.stat-item{flex:1;text-align:center;padding:14px 4px}
+.stat-item .num{font-size:22px;font-weight:700}
+.stat-item .label{font-size:11px;color:var(--text-3);margin-top:2px}
+.stat-item.total .num{color:var(--primary)}
+.stat-item.warn .num{color:var(--warning)}
+.stat-item.low .num{color:var(--danger)}
+.stat-item:not(:last-child){border-right:1px solid var(--border)}
+.tab-bar{display:flex;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:44px;z-index:90}
+.tab-item{flex:1;text-align:center;padding:10px 0;font-size:13px;color:var(--text-3);cursor:pointer;position:relative}
+.tab-item.active{color:var(--primary);font-weight:600}
+.tab-item.active::after{content:"";position:absolute;bottom:0;left:25%;right:25%;height:3px;background:var(--primary);border-radius:2px}
+.content{padding:12px 16px}
+.card{background:var(--card);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.cat-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 2px}
+.cat-header .cat-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.cat-header .cat-count{font-size:12px;color:var(--text-3)}
+.part-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.part-item:last-child{border-bottom:none}
+.part-item .p-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.part-item .p-info{flex:1}
+.part-item .p-info .p-name{font-size:14px;font-weight:500}
+.part-item .p-info .p-meta{font-size:11px;color:var(--text-3);margin-top:2px}
+.part-item .p-stock{text-align:right;flex-shrink:0}
+.part-item .p-stock .qty{font-size:16px;font-weight:700}
+.part-item .p-stock .unit{font-size:11px;color:var(--text-3)}
+.part-item .p-stock .status{font-size:10px;margin-top:2px}
+.part-item .p-stock .status.ok{color:var(--success)}
+.part-item .p-stock .status.low{color:var(--warning)}
+.part-item .p-stock .status.out{color:var(--danger)}
+.warn-badge{display:inline-block;background:#fffbe6;color:#d48806;font-size:10px;padding:1px 6px;border-radius:4px;margin-left:4px}
+.out-badge{display:inline-block;background:#fff1f0;color:var(--danger);font-size:10px;padding:1px 6px;border-radius:4px;margin-left:4px}
+.action-row{display:flex;gap:8px;margin-top:10px}
+.action-btn{flex:1;text-align:center;padding:8px 0;border-radius:8px;font-size:13px;cursor:pointer;border:none}
+.action-btn.primary{background:var(--primary);color:#fff}
+.action-btn.outline{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.purchase-card{background:#fff7e6;border:1px solid #ffe58f;border-radius:8px;padding:12px;margin-bottom:10px}
+.purchase-card .p-title{font-size:13px;font-weight:600;color:#d48806;display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.purchase-card .p-list{font-size:12px;color:var(--text-2);line-height:1.8}
+.purchase-card .p-list .item{display:flex;justify-content:space-between}
+.usage-item{padding:10px 0;border-bottom:1px solid var(--border)}
+.usage-item:last-child{border-bottom:none}
+.usage-item .u-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.usage-item .u-order{font-size:13px;font-weight:500}
+.usage-item .u-date{font-size:11px;color:var(--text-3)}
+.usage-item .u-parts{font-size:12px;color:var(--text-2);line-height:1.5}
+.usage-item .u-parts .part{display:inline-block;background:#f0f5ff;color:var(--primary);font-size:11px;padding:2px 6px;border-radius:4px;margin:2px 4px 2px 0}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:200}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 8px;color:var(--text-3);cursor:pointer}
+.nav-item.active{color:var(--primary)}
+.nav-item .icon{font-size:22px}
+.nav-item .label{font-size:10px}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:900px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:900px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px}
+  .tab-bar .tab{padding:12px 0;font-size:15px}
+  /* List items as card grid */
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card,.history-item,.master-row,.parts-card,.credit-item,.timeline-item{padding:16px;margin-bottom:12px}
+  .order-body .icon{width:52px;height:52px;font-size:26px}
+  .order-body .info h4{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  .card{padding:18px;margin-bottom:14px}
+  .section{margin:0 20px 14px}
+  .section-header h3{font-size:17px}
+  .filter-bar{padding:12px 16px}
+  .filter-bar input,.filter-bar select{padding:8px 12px;font-size:14px}
+  /* Specific grids */
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .message-item,.coupon-card,.address-card,.appeal-item,.warranty-card,.leave-item{margin-bottom:0}
+}
+@media (min-width:1200px){
+  .phone{max-width:1100px}
+  .bottom-nav,.top-bar{max-width:1100px}
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{grid-template-columns:repeat(3,1fr)}
+  body{font-size:16px}
+  .content{padding:20px 32px}
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" role="banner">
+<span class="back" onclick="history.back()">‹</span>
+<h1>配件管理</h1>
+<span class="add">+添加</span>
+</div>
+<div class="stat-row">
+<div class="stat-item total"><div class="num">48</div><div class="label">配件种类</div></div>
+<div class="stat-item warn"><div class="num">5</div><div class="label">库存偏低</div></div>
+<div class="stat-item low"><div class="num">2</div><div class="label">缺货</div></div>
+<div class="stat-item"><div class="num">¥320</div><div class="label">本月配件费</div></div>
+</div>
+<div class="tab-bar">
+<div class="tab-item active">🏠 水电配件</div>
+<div class="tab-item">🚪 门窗五金</div>
+<div class="tab-item">🏠 墙面材料</div>
+<!-- <div class="tab-item">🔌 家电配件</div> -->
+</div>
+<div class="content">
+
+<div class="purchase-card">
+<div class="p-title">⚠️ 采购提醒</div>
+<div class="p-list">
+<div class="item"><span>PVC三通管件 50mm</span><span style="color:var(--danger)">缺货 · 需采购</span></div>
+<div class="item"><span>防水密封胶</span><span style="color:var(--danger)">缺货 · 需采购</span></div>
+<div class="item"><span>PVC弯头 50mm</span><span style="color:var(--warning)">仅剩2个</span></div>
+<div class="item"><span>生料带</span><span style="color:var(--warning)">仅剩1卷</span></div>
+</div>
+<div class="action-row">
+<button class="action-btn primary">📋 一键生成采购单</button>
+<button class="action-btn outline">🏪 附近建材市场</button>
+</div>
+</div>
+
+<div class="cat-header">
+<span class="cat-name">🚿 水管管件</span>
+<span class="cat-count">12种 · 库存充足8/偏低3/缺货1</span>
+</div>
+<div class="card">
+<div class="part-item">
+<div class="p-icon" style="background:#e3f2fd">🔧</div>
+<div class="p-info"><div class="p-name">PVC弯头 50mm <span class="warn-badge">偏低</span></div><div class="p-meta">参考价 ¥15/个 · 常用</div></div>
+<div class="p-stock"><div class="qty">2<span class="unit"> 个</span></div><div class="status low">库存偏低</div></div>
+</div>
+<div class="part-item">
+<div class="p-icon" style="background:#e3f2fd">🔧</div>
+<div class="p-info"><div class="p-name">PVC三通管件 50mm <span class="out-badge">缺货</span></div><div class="p-meta">参考价 ¥15/个 · 常用</div></div>
+<div class="p-stock"><div class="qty">0<span class="unit"> 个</span></div><div class="status out">需采购</div></div>
+</div>
+<div class="part-item">
+<div class="p-icon" style="background:#e3f2fd">🔧</div>
+<div class="p-info"><div class="p-name">PVC短管 50mm</div><div class="p-meta">参考价 ¥12/段</div></div>
+<div class="p-stock"><div class="qty">5<span class="unit"> 段</span></div><div class="status ok">充足</div></div>
+</div>
+<div class="part-item">
+<div class="p-icon" style="background:#fff3e0">🧴</div>
+<div class="p-info"><div class="p-name">防水密封胶 <span class="out-badge">缺货</span></div><div class="p-meta">参考价 ¥18/支 · 常用</div></div>
+<div class="p-stock"><div class="qty">0<span class="unit"> 支</span></div><div class="status out">需采购</div></div>
+</div>
+<div class="part-item">
+<div class="p-icon" style="background:#fff3e0">🧵</div>
+<div class="p-info"><div class="p-name">生料带 <span class="warn-badge">偏低</span></div><div class="p-meta">参考价 ¥4/卷</div></div>
+<div class="p-stock"><div class="qty">1<span class="unit"> 卷</span></div><div class="status low">库存偏低</div></div>
+</div>
+<div class="part-item">
+<div class="p-icon" style="background:#e3f2fd">🔧</div>
+<div class="p-info"><div class="p-name">角阀 4分</div><div class="p-meta">参考价 ¥8/个</div></div>
+<div class="p-stock"><div class="qty">6<span class="unit"> 个</span></div><div class="status ok">充足</div></div>
+</div>
+</div>
+
+<div class="cat-header">
+<span class="cat-name">💡 电路材料</span>
+<span class="cat-count">8种 · 库存充足6/偏低2</span>
+</div>
+<div class="card">
+<div class="part-item">
+<div class="p-icon" style="background:#e8f5e9">🔌</div>
+<div class="p-info"><div class="p-name">五孔插座面板</div><div class="p-meta">参考价 ¥12/个 · 公牛品牌</div></div>
+<div class="p-stock"><div class="qty">8<span class="unit"> 个</span></div><div class="status ok">充足</div></div>
+</div>
+<div class="part-item">
+<div class="p-icon" style="background:#e8f5e9">💡</div>
+<div class="p-info"><div class="p-name">LED灯泡 E27</div><div class="p-meta">参考价 ¥8/个 · 9W</div></div>
+<div class="p-stock"><div class="qty">10<span class="unit"> 个</span></div><div class="status ok">充足</div></div>
+</div>
+<div class="part-item">
+<div class="p-icon" style="background:#e8f5e9">⚡</div>
+<div class="p-info"><div class="p-name">空气开关 16A <span class="warn-badge">偏低</span></div><div class="p-meta">参考价 ¥25/个 · 正泰</div></div>
+<div class="p-stock"><div class="qty">2<span class="unit"> 个</span></div><div class="status low">库存偏低</div></div>
+</div>
+</div>
+
+<!-- 家电配件预留已隐藏
+<div class="cat-header">
+<span class="cat-name">🔌 家电配件（预留）</span>
+<span class="cat-count">0种 · 家电维修上线后启用</span>
+</div>
+<div class="card" style="opacity:.5">
+<div style="text-align:center;padding:20px;color:var(--text-3);font-size:13px">
+🔌 家电维修配件库即将上线<br>
+<span style="font-size:11px">空调电容/压缩机配件/洗衣机轴承/冰箱启动器等</span>
+</div>
+</div>
+-->
+
+<div class="cat-header">
+<span class="cat-name">📋 近期配件使用记录</span>
+</div>
+<div class="card">
+<div class="usage-item">
+<div class="u-top"><span class="u-order">WSF20260905143001 · 水管漏水维修</span><span class="u-date">09/05</span></div>
+<div class="u-parts">
+<span class="part">PVC弯头 50mm ×1</span>
+<span class="part">进水软管 40cm ×1</span>
+<span class="part">密封胶 ×1</span>
+</div>
+</div>
+<div class="usage-item">
+<div class="u-top"><span class="u-order">WSF20260904102005 · 电路维修</span><span class="u-date">09/04</span></div>
+<div class="u-parts">
+<span class="part">五孔插座面板 ×3</span>
+<span class="part">空气开关 16A ×1</span>
+</div>
+</div>
+<div class="usage-item">
+<div class="u-top"><span class="u-order">WSF20260903095001 · 门窗维修</span><span class="u-date">09/03</span></div>
+<div class="u-parts">
+<span class="part">门锁面板 ×1</span>
+<span class="part">合页 ×2</span>
+</div>
+</div>
+</div>
+
+<div style="height:20px"></div>
+</div>
+<div class="bottom-nav" role="navigation">
+<div class="nav-item" onclick="location.href='master-index.html'"><span class="icon">🏠</span><span class="label">工作台</span></div>
+<div class="nav-item active"><span class="icon">📦</span><span class="label">配件</span></div>
+<div class="nav-item" onclick="location.href='master-income.html'"><span class="icon">💰</span><span class="label">收入</span></div>
+<div class="nav-item" onclick="location.href='master-credit.html'"><span class="icon">⭐</span><span class="label">信用</span></div>
+</div>
+</div>
+</body>
+</html>

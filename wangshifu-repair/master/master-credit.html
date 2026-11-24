@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="查看师傅等级和信用评分，金牌/银牌/铜牌认证体系。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/master/master-credit.html">
+<meta property="og:title" content="等级与信用 - 王师傅维修">
+<meta property="og:description" content="查看师傅等级和信用评分，金牌/银牌/铜牌认证体系。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/master/master-credit.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="等级与信用 - 王师傅维修">
+<meta name="twitter:description" content="查看师傅等级和信用评分，金牌/银牌/铜牌认证体系。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>等级与信用 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;padding-bottom:60px}
+.top-bar{height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.top-bar .back{font-size:20px;width:28px;cursor:pointer}
+.top-bar h1{font-size:16px;font-weight:600;flex:1;text-align:center}
+.content{padding:12px 16px}
+.level-card{background:linear-gradient(135deg,#2c2c2c,#1a1a1a);border-radius:var(--radius);padding:20px 16px;color:#ffd700;margin-bottom:12px;text-align:center}
+.level-card .crown{font-size:40px;margin-bottom:8px}
+.level-card .level-name{font-size:20px;font-weight:700;margin-bottom:4px}
+.level-card .level-desc{font-size:13px;color:rgba(255,215,0,.7)}
+.level-bar{margin-top:16px}
+.level-bar .bar-track{height:8px;background:rgba(255,215,0,.15);border-radius:4px;overflow:hidden}
+.level-bar .bar-fill{height:100%;background:linear-gradient(90deg,#ffd700,#ff8c00);border-radius:4px;width:75%}
+.level-bar .bar-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,215,0,.6);margin-top:6px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score-item{background:#fafafa;border-radius:8px;padding:14px;text-align:center}
+.score-item .star{font-size:24px;margin-bottom:4px}
+.score-item .num{font-size:18px;font-weight:700;color:var(--accent)}
+.score-item .label{font-size:12px;color:var(--text-3);margin-top:2px}
+.score-overall{text-align:center;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:14px}
+.score-overall .big-score{font-size:42px;font-weight:800;color:#ff9500}
+.score-overall .big-score small{font-size:20px}
+.score-overall .label{font-size:13px;color:var(--text-3)}
+.score-overall .rank{font-size:13px;color:var(--primary);margin-top:4px}
+.rating-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.rating-item:last-child{border-bottom:none}
+.rating-item .r-label{font-size:13px;color:var(--text-2);width:70px;flex-shrink:0}
+.rating-item .stars{flex:1;display:flex;gap:2px}
+.rating-item .stars .star{font-size:16px;color:#ff9500}
+.rating-item .stars .star.empty{color:var(--border)}
+.rating-item .r-num{font-size:14px;font-weight:600;color:#ff9500;width:36px;text-align:right}
+.badge-grid{display:flex;flex-wrap:wrap;gap:8px}
+.badge-item{display:flex;flex-direction:column;align-items:center;gap:4px;width:calc(33.33% - 6px)}
+.badge-item .b-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#e6f4ff}
+.badge-item .b-name{font-size:10px;color:var(--text-2);text-align:center}
+.badge-item.locked .b-icon{background:#f5f5f5;filter:grayscale(1);opacity:.4}
+.badge-item.locked .b-name{color:var(--text-3)}
+.review-item{padding:12px 0;border-top:1px solid var(--border)}
+.review-item:first-child{border-top:none}
+.review-item .r-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.review-item .r-name{font-size:13px;font-weight:500}
+.review-item .r-stars{font-size:12px;color:#ff9500}
+.review-item .r-text{font-size:13px;color:var(--text-2);line-height:1.6}
+.review-item .r-tags{display:flex;gap:4px;margin-top:4px}
+.review-item .r-tag{background:#f0f5ff;color:var(--primary);font-size:10px;padding:2px 6px;border-radius:3px}
+.review-item .r-date{font-size:11px;color:var(--text-3);margin-top:4px}
+.privilege-list{display:flex;flex-direction:column;gap:10px}
+.privilege-item{display:flex;align-items:center;gap:10px}
+.privilege-item .p-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.privilege-item .p-info{flex:1}
+.privilege-item .p-info .p-name{font-size:14px;font-weight:500}
+.privilege-item .p-info .p-desc{font-size:12px;color:var(--text-3)}
+.privilege-item .p-status{font-size:12px;padding:2px 8px;border-radius:4px}
+.privilege-item .p-status.active{background:#f6ffed;color:var(--success)}
+.privilege-item .p-status.locked{background:#f5f5f5;color:var(--text-3)}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:200}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 8px;color:var(--text-3);cursor:pointer}
+.nav-item.active{color:var(--primary)}
+.nav-item .icon{font-size:22px}
+.nav-item .label{font-size:10px}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:900px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:900px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px}
+  .tab-bar .tab{padding:12px 0;font-size:15px}
+  /* List items as card grid */
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card,.history-item,.master-row,.parts-card,.credit-item,.timeline-item{padding:16px;margin-bottom:12px}
+  .order-body .icon{width:52px;height:52px;font-size:26px}
+  .order-body .info h4{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  .card{padding:18px;margin-bottom:14px}
+  .section{margin:0 20px 14px}
+  .section-header h3{font-size:17px}
+  .filter-bar{padding:12px 16px}
+  .filter-bar input,.filter-bar select{padding:8px 12px;font-size:14px}
+  /* Specific grids */
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .message-item,.coupon-card,.address-card,.appeal-item,.warranty-card,.leave-item{margin-bottom:0}
+}
+@media (min-width:1200px){
+  .phone{max-width:1100px}
+  .bottom-nav,.top-bar{max-width:1100px}
+  .message-list,.coupon-list,.address-list,.appeal-list,.warranty-list,.leave-list{grid-template-columns:repeat(3,1fr)}
+  body{font-size:16px}
+  .content{padding:20px 32px}
+  .order-card,.warranty-card,.appeal-item,.leave-item,.message-item,.coupon-card,.address-card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="phone" role="main">
+<div class="top-bar" role="banner">
+<span class="back" onclick="history.back()">‹</span>
+<h1>等级与信用</h1>
+<span style="width:28px"></span>
+</div>
+<div class="content">
+<div class="level-card">
+<div class="crown">👑</div>
+<div class="level-name">金牌师傅</div>
+<div class="level-desc">距钻石师傅还差 28 单</div>
+<div class="level-bar">
+<div class="bar-track"><div class="bar-fill"></div></div>
+<div class="bar-label"><span>银牌</span><span>320单 / 金牌</span><span>钻石</span></div>
+</div>
+</div>
+<div class="card">
+<div class="score-overall">
+<div class="big-score">4.9<small>/5.0</small></div>
+<div class="label">综合评分</div>
+<div class="rank">🏆 平台排名前5%</div>
+</div>
+<div class="rating-item">
+<span class="r-label">服务态度</span>
+<div class="stars"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+<span class="r-num">5.0</span>
+</div>
+<div class="rating-item">
+<span class="r-label">专业技术</span>
+<div class="stars"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+<span class="r-num">5.0</span>
+</div>
+<div class="rating-item">
+<span class="r-label">准时到达</span>
+<div class="stars"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+<span class="r-num">4.8</span>
+</div>
+<div class="rating-item">
+<span class="r-label">响应速度</span>
+<div class="stars"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+<span class="r-num">4.9</span>
+</div>
+<div class="rating-item">
+<span class="r-label">性价比</span>
+<div class="stars"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star empty"></span></div>
+<span class="r-num">4.7</span>
+</div>
+</div>
+<div class="card">
+<div class="card-title">🏅 我的荣誉</div>
+<div class="badge-grid">
+<div class="badge-item"><div class="b-icon" style="background:#fff7e6">🏆</div><span class="b-name">金牌师傅</span></div>
+<div class="badge-item"><div class="b-icon" style="background:#e6f4ff">⏱️</div><span class="b-name">准时达人</span></div>
+<div class="badge-item"><div class="b-icon" style="background:#f6ffed">✅</div><span class="b-name">质量标兵</span></div>
+<div class="badge-item"><div class="b-icon" style="background:#fff1f0">🔥</div><span class="b-name">接单达人</span></div>
+<div class="badge-item"><div class="b-icon" style="background:#f9f0ff">💎</div><span class="b-name">好评之星</span></div>
+<div class="badge-item locked"><div class="b-icon">🔒</div><span class="b-name">钻石师傅</span></div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">🎁 等级特权</div>
+<div class="privilege-list">
+<div class="privilege-item">
+<div class="p-icon" style="background:#e6f4ff">📋</div>
+<div class="p-info"><div class="p-name">优先派单</div><div class="p-desc">系统优先派发优质订单</div></div>
+<span class="p-status active">已享受</span>
+</div>
+<div class="privilege-item">
+<div class="p-icon" style="background:#fff7e6">💰</div>
+<div class="p-info"><div class="p-name">平台抽成优惠</div><div class="p-desc">金牌师傅享受8%优惠抽成</div></div>
+<span class="p-status active">已享受</span>
+</div>
+<div class="privilege-item">
+<div class="p-icon" style="background:#f6ffed">⭐</div>
+<div class="p-info"><div class="p-name">搜索排名加权</div><div class="p-desc">用户搜索时优先展示</div></div>
+<span class="p-status active">已享受</span>
+</div>
+<div class="privilege-item">
+<div class="p-icon" style="background:#fff1f0">🏷️</div>
+<div class="p-info"><div class="p-name">专属标签</div><div class="p-desc">金牌师傅认证标识</div></div>
+<span class="p-status active">已享受</span>
+</div>
+<div class="privilege-item">
+<div class="p-icon" style="background:#f9f0ff">💎</div>
+<div class="p-info"><div class="p-name">钻石特权</div><div class="p-desc">5%超低抽成 + 专属客服</div></div>
+<span class="p-status locked">未解锁</span>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">💬 用户评价（320条）</div>
+<div class="review-item">
+<div class="r-head"><span class="r-name">张女士</span><span class="r-stars">⭐⭐⭐⭐⭐</span></div>
+<div class="r-text">王师傅很专业，检测漏水点很快，半小时就修好了，价格也透明，推荐！</div>
+<div class="r-tags"><span class="r-tag">技术专业</span><span class="r-tag">价格透明</span><span class="r-tag">态度好</span></div>
+<div class="r-date">2026-09-05</div>
+</div>
+<div class="review-item">
+<div class="r-head"><span class="r-name">李先生</span><span class="r-stars">⭐⭐⭐⭐⭐</span></div>
+<div class="r-text">响应速度快，下单后20分钟师傅就联系我了，上门很准时，修完还帮忙清理了现场</div>
+<div class="r-tags"><span class="r-tag">响应快</span><span class="r-tag">准时到达</span></div>
+<div class="r-date">2026-09-04</div>
+</div>
+<div class="review-item">
+<div class="r-head"><span class="r-name">赵女士</span><span class="r-stars">⭐⭐⭐⭐⭐</span></div>
+<div class="r-text">第二次用了，上次修的水管一年没出问题，这次换个角阀，老客户了</div>
+<div class="r-tags"><span class="r-tag">老客户回购</span><span class="r-tag">质保靠谱</span></div>
+<div class="r-date">2026-09-03</div>
+</div>
+</div>
+<div style="height:20px"></div>
+</div>
+<div class="bottom-nav" role="navigation">
+<div class="nav-item" onclick="location.href='master-index.html'"><span class="icon">🏠</span><span class="label">工作台</span></div>
+<div class="nav-item" onclick="location.href='master-parts.html'"><span class="icon">📦</span><span class="label">配件</span></div>
+<div class="nav-item" onclick="location.href='master-income.html'"><span class="icon">💰</span><span class="label">收入</span></div>
+<div class="nav-item active"><span class="icon">⭐</span><span class="label">信用</span></div>
+</div>
+</div>
+</body>
+</html>

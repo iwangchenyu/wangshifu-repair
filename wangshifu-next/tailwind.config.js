@@ -1,0 +1,65 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#F05A28',
+        'primary-dark': '#D94D1F',
+        'primary-light': '#FFF2ED',
+        accent: '#1677FF',
+        'accent-light': '#E6F4FF',
+        success: '#00B578',
+        'success-light': '#E6FFF3',
+        warning: '#FF8C00',
+        'warning-light': '#FFF7E6',
+        danger: '#FF4D4F',
+        'danger-light': '#FFE6E6',
+        bg: '#F7F8FA',
+        card: '#FFFFFF',
+        surface: '#FFFFFF',
+        'text-primary': '#1A1A1A',
+        'text-secondary': '#333333',
+        'text-muted': '#666666',
+        'text-tertiary': '#999999',
+        'text-placeholder': '#CCCCCC',
+        border: '#E8E8E8',
+        'border-light': '#F0F0F0',
+        'trust-dark': '#1A1A1A',
+      },
+      screens: {
+        'xs': '375px',
+        'sm': '640px',
+        'md': '768px',
+        'lg': '1024px',
+        'xl': '1280px',
+        '2xl': '1536px',
+      },
+      fontFamily: {
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', '"Helvetica Neue"', 'sans-serif'],
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      boxShadow: {
+        'card': '0 2px 8px rgba(0,0,0,0.04)',
+        'float': '0 4px 16px rgba(0,0,0,0.08)',
+        'modal': '0 8px 32px rgba(0,0,0,0.12)',
+        'hover': '0 6px 20px rgba(0,0,0,0.08)',
+      },
+      transitionTimingFunction: {
+        'ease-out': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        'ease-in-out': 'cubic-bezier(0.65, 0, 0.35, 1)',
+        'spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+  plugins: [],
+};

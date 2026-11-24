@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/admin/complaints.html">
+<meta property="og:title" content="投诉管理 - 王师傅维修管理后台">
+<meta property="og:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/admin/complaints.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="投诉管理 - 王师傅维修管理后台">
+<meta name="twitter:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>投诉管理 - 王师傅维修管理后台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f0f2f5;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#e8e8e8;--sidebar:#001529;--sidebar-active:#1677ff}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--sidebar);color:rgba(255,255,255,.65);position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+.sidebar .logo{padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar .logo h1{color:#fff;font-size:18px;font-weight:700}
+.sidebar .logo p{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+.nav-group{padding:8px 0}
+.nav-group .group-title{padding:8px 20px;font-size:11px;color:rgba(255,255,255,.35);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;font-size:14px;transition:all .2s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--sidebar-active);color:#fff}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+.main{flex:1;margin-left:220px;padding:20px}
+.topbar{background:#fff;border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.topbar .breadcrumb{font-size:16px;font-weight:600}
+.topbar .breadcrumb span{color:var(--text-3);font-weight:400;font-size:13px;margin-left:8px}
+.topbar .actions{display:flex;align-items:center;gap:12px}
+.topbar .actions .btn{padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer;border:none}
+.topbar .actions .btn.outline{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.topbar .actions .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:8px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;gap:14px;align-items:center}
+.stat-card .s-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.stat-card .s-info .s-value{font-size:24px;font-weight:700}
+.stat-card .s-info .s-label{font-size:12px;color:var(--text-3);margin-top:2px}
+.filter-bar{background:#fff;border-radius:8px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.filter-bar select,.filter-bar input{border:1px solid var(--border);border-radius:6px;padding:7px 12px;font-size:13px;outline:none;font-family:inherit}
+.filter-bar .search-btn{background:var(--primary);color:#fff;border:none;padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer}
+.table-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.table-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.table-toolbar .btn{padding:6px 16px;border-radius:6px;font-size:13px;cursor:pointer;border:none}
+.table-toolbar .btn.export{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:12px;font-size:12px;color:var(--text-3);font-weight:500;border-bottom:1px solid var(--border);background:#fafafa;white-space:nowrap}
+.data-table td{padding:12px;font-size:13px;border-bottom:1px solid var(--border)}
+.data-table tr:hover td{background:#fafafa}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.tag.blue{background:#e6f4ff;color:var(--primary)}
+.tag.green{background:#f6ffed;color:var(--success)}
+.tag.orange{background:#fff7e6;color:#d48806}
+.tag.red{background:#fff1f0;color:var(--danger)}
+.tag.gray{background:#f5f5f5;color:var(--text-3)}
+.tag.purple{background:#f9f0ff;color:#722ed1}
+.action-link{color:var(--primary);font-size:13px;cursor:pointer;margin-right:8px}
+.action-link.danger{color:var(--danger)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:12px;width:720px;max-width:90%;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:10}
+.modal-header h2{font-size:16px;font-weight:600}
+.modal-header .close{font-size:22px;cursor:pointer;color:var(--text-3)}
+.modal-body{padding:20px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.detail-item .label{font-size:12px;color:var(--text-3);margin-bottom:4px}
+.detail-item .value{font-size:14px;color:var(--text);font-weight:500}
+.detail-section{margin-bottom:20px}
+.detail-section h4{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--text)}
+.detail-section p{font-size:13px;color:var(--text-2);line-height:1.7;background:#fafafa;padding:12px;border-radius:8px}
+.image-grid{display:flex;gap:8px;flex-wrap:wrap}
+.image-grid .thumb{width:120px;height:120px;border-radius:8px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:12px;border:1px solid var(--border);overflow:hidden}
+.image-grid .thumb img{width:100%;height:100%;object-fit:cover}
+.timeline{padding-left:20px;border-left:2px solid var(--border)}
+.timeline-item{position:relative;padding-bottom:16px}
+.timeline-item::before{content:"";position:absolute;left:-25px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 0 0 2px var(--primary)}
+.timeline-item .time{font-size:11px;color:var(--text-3);margin-bottom:4px}
+.timeline-item .content{font-size:13px;color:var(--text)}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:0;background:#fff}
+.modal-footer .btn{padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer;border:none}
+.modal-footer .btn.primary{background:var(--primary);color:#fff}
+.modal-footer .btn.secondary{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.modal-footer .btn.danger{background:var(--danger);color:#fff}
+a{text-decoration:none;color:inherit}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9999}.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo"><h1>🔧 王师傅维修</h1><p>管理后台</p></div>
+<div class="nav-group">
+<div class="group-title">核心管理</div>
+<div class="nav-item" onclick="location.href='dashboard.html'"><span class="icon">📊</span>数据看板</div>
+<div class="nav-item" onclick="location.href='orders.html'"><span class="icon">📋</span>订单管理</div>
+<div class="nav-item" onclick="location.href='masters.html'"><span class="icon">👷</span>师傅管理</div>
+<div class="nav-item" onclick="location.href='users.html'"><span class="icon">👤</span>用户管理</div>
+<div class="nav-item" onclick="location.href='parts.html'"><span class="icon">📦</span>配件管理</div>
+<div class="nav-item" onclick="location.href='quote-monitor.html'"><span class="icon">💰</span>报价监控</div>
+<div class="nav-item" onclick="location.href='warranty.html'"><span class="icon">🛡️</span>保修管理</div>
+<div class="nav-item active" onclick="location.href='complaints.html'"><span class="icon">🚨</span>投诉管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">运营</div>
+<div class="nav-item" onclick="location.href='finance.html'"><span class="icon">💰</span>财务管理</div>
+<div class="nav-item" onclick="location.href='marketing.html'"><span class="icon">🎁</span>营销管理</div>
+<div class="nav-item" onclick="location.href='content.html'"><span class="icon">📝</span>内容管理</div>
+<div class="nav-item" onclick="location.href='master-location.html'"><span class="icon">📍</span>位置管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">系统</div>
+<div class="nav-item" onclick="location.href='settings.html'"><span class="icon">⚙️</span>平台设置</div>
+<div class="nav-item" onclick="location.href='roles.html'"><span class="icon">🔐</span>权限管理</div>
+<div class="nav-item" onclick="location.href='logs.html'"><span class="icon">📋</span>操作日志</div>
+<div class="nav-item" onclick="location.href='export.html'"><span class="icon">📤</span>数据导出</div>
+</div>
+</div>
+<div class="main">
+<div class="topbar">
+<div class="breadcrumb">投诉管理 <span>客户投诉与纠纷处理</span></div>
+<div class="actions">
+<button class="btn outline">&#x1F4E5; 导出</button>
+<span class="avatar">管</span>
+</div>
+</div>
+
+<div class="stat-row">
+<div class="stat-card"><div class="s-icon" style="background:#fff1f0">&#x1F6A8;</div><div class="s-info"><div class="s-value">12</div><div class="s-label">待处理投诉</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#e6f4ff">&#x1F195;</div><div class="s-info"><div class="s-value">3</div><div class="s-label">今日新增</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#fff7e6">&#x23F3;</div><div class="s-info"><div class="s-value">8</div><div class="s-label">处理中</div></div></div>
+<div class="stat-card"><div class="s-icon" style="background:#f6ffed">&#x2705;</div><div class="s-info"><div class="s-value">156</div><div class="s-label">已完结</div></div></div>
+</div>
+
+<div class="filter-bar">
+<select id="filterType"><option>全部类型</option><option>乱收费</option><option>维修质量</option><option>态度问题</option><option>未按时上门</option><option>配件问题</option><option>其他</option></select>
+<select id="filterStatus"><option>全部状态</option><option>待处理</option><option>处理中</option><option>已完结</option><option>已关闭</option></select>
+<input type="text" placeholder="投诉编号 / 客户名 / 订单号">
+<button class="search-btn">&#x1F50D; 搜索</button>
+</div>
+
+<div class="table-card">
+<div class="table-toolbar">
+<div style="display:flex;gap:8px">
+<button class="btn export">&#x1F4E5; 导出</button>
+<button class="btn export">&#x1F504; 刷新</button>
+</div>
+<div style="font-size:13px;color:var(--text-3)">共 179 条记录</div>
+</div>
+<table class="data-table">
+<thead><tr><th>投诉编号</th><th>客户信息</th><th>投诉类型</th><th>关联订单</th><th>师傅</th><th>提交时间</th><th>状态</th><th>操作</th></tr></thead>
+<tbody id="tableBody">
+<tr>
+<td>CP-20260906-001</td>
+<td>张女士<br><span style="font-size:11px;color:var(--text-3)">138****5678</span></td>
+<td><span class="tag red">乱收费</span></td>
+<td>WSF20260905143001</td>
+<td>王建国</td>
+<td>09/06 09:23</td>
+<td><span class="tag red">待处理</span></td>
+<td><span class="action-link" onclick="showDetail(0)">查看</span><span class="action-link" onclick="handleComplaint(0)">处理</span></td>
+</tr>
+<tr>
+<td>CP-20260905-002</td>
+<td>李先生<br><span style="font-size:11px;color:var(--text-3)">139****1234</span></td>
+<td><span class="tag orange">维修质量</span></td>
+<td>WSF20260904102005</td>
+<td>陈伟</td>
+<td>09/05 16:45</td>
+<td><span class="tag red">待处理</span></td>
+<td><span class="action-link" onclick="showDetail(1)">查看</span><span class="action-link" onclick="handleComplaint(1)">处理</span></td>
+</tr>
+<tr>
+<td>CP-20260905-003</td>
+<td>赵女士<br><span style="font-size:11px;color:var(--text-3)">136****7890</span></td>
+<td><span class="tag purple">态度问题</span></td>
+<td>WSF20260903160001</td>
+<td>李志强</td>
+<td>09/05 11:20</td>
+<td><span class="tag orange">处理中</span></td>
+<td><span class="action-link" onclick="showDetail(2)">查看</span><span class="action-link" onclick="closeComplaint(2)">关闭</span></td>
+</tr>
+<tr>
+<td>CP-20260904-004</td>
+<td>王大爷<br><span style="font-size:11px;color:var(--text-3)">133****4567</span></td>
+<td><span class="tag blue">未按时上门</span></td>
+<td>WSF20260904180003</td>
+<td>张明</td>
+<td>09/04 19:30</td>
+<td><span class="tag orange">处理中</span></td>
+<td><span class="action-link" onclick="showDetail(3)">查看</span><span class="action-link" onclick="closeComplaint(3)">关闭</span></td>
+</tr>
+<tr>
+<td>CP-20260903-005</td>
+<td>孙小姐<br><span style="font-size:11px;color:var(--text-3)">135****2468</span></td>
+<td><span class="tag orange">配件问题</span></td>
+<td>WSF20260903110002</td>
+<td>王建国</td>
+<td>09/03 14:10</td>
+<td><span class="tag green">已完结</span></td>
+<td><span class="action-link" onclick="showDetail(4)">查看</span></td>
+</tr>
+<tr>
+<td>CP-20260902-006</td>
+<td>刘先生<br><span style="font-size:11px;color:var(--text-3)">137****1357</span></td>
+<td><span class="tag gray">其他</span></td>
+<td>WSF20260902150004</td>
+<td>李志强</td>
+<td>09/02 10:05</td>
+<td><span class="tag green">已完结</span></td>
+<td><span class="action-link" onclick="showDetail(5)">查看</span></td>
+</tr>
+<tr>
+<td>CP-20260901-007</td>
+<td>周女士<br><span style="font-size:11px;color:var(--text-3)">138****9876</span></td>
+<td><span class="tag red">乱收费</span></td>
+<td>WSF20260901120006</td>
+<td>陈伟</td>
+<td>09/01 20:45</td>
+<td><span class="tag gray">已关闭</span></td>
+<td><span class="action-link" onclick="showDetail(6)">查看</span></td>
+</tr>
+<tr>
+<td>CP-20260831-008</td>
+<td>吴先生<br><span style="font-size:11px;color:var(--text-3)">132****3579</span></td>
+<td><span class="tag purple">态度问题</span></td>
+<td>WSF20260831100007</td>
+<td>张明</td>
+<td>08/31 08:30</td>
+<td><span class="tag orange">处理中</span></td>
+<td><span class="action-link" onclick="showDetail(7)">查看</span><span class="action-link" onclick="closeComplaint(7)">关闭</span></td>
+</tr>
+</tbody>
+</table>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:16px">
+<button style="padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)">&#x2039;</button>
+<button style="padding:6px 12px;border:1px solid var(--primary);border-radius:4px;font-size:13px;cursor:pointer;background:var(--primary);color:#fff">1</button>
+<button style="padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)">2</button>
+<button style="padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)">3</button>
+<button style="padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:13px;cursor:pointer;background:#fff;color:var(--text-2)">&#x203A;</button>
+<span style="font-size:13px;color:var(--text-3);margin-left:12px">共 179 条，每页 8 条</span>
+</div>
+</div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<div class="modal-header"><h2 id="modalTitle">投诉详情</h2><span class="close" onclick="closeModal()">&#xD7;</span></div>
+<div class="modal-body" id="modalBody"></div>
+<div class="modal-footer" id="modalFooter">
+<button class="btn secondary" onclick="closeModal()">关闭</button>
+</div>
+</div>
+</div>
+
+<script>
+const complaints=[
+{code:"CP-20260906-001",customer:"张女士",phone:"138****5678",type:"乱收费",order:"WSF20260905143001",master:"王建国",time:"2026-09-06 09:23",status:"待处理",content:"师傅上门维修水管漏水，报价129元（人工80元+配件49元），但客户对配件费产生质疑，认为价格偏高。师傅已出示配件采购单据。",images:["图片1","图片2"],timeline:[{time:"2026-09-06 09:23",content:"客户提交投诉"},{time:"2026-09-06 09:25",content:"系统自动分配至运营部门"}]},
+{code:"CP-20260905-002",customer:"李先生",phone:"139****1234",type:"维修质量",order:"WSF20260904102005",master:"陈伟",time:"2026-09-05 16:45",status:"待处理",content:"电路维修后两天又跳闸，怀疑师傅未找到真正故障点，只是临时处理了表象。要求重新上门彻底排查。",images:["图片1"],timeline:[{time:"2026-09-05 16:45",content:"客户提交投诉"}]},
+{code:"CP-20260905-003",customer:"赵女士",phone:"136****7890",type:"态度问题",order:"WSF20260903160001",master:"李志强",time:"2026-09-05 11:20",status:"处理中",content:"师傅上门时态度冷漠，对提出的问题不耐烦，甚至说'你懂什么'。作为消费者感到非常不被尊重。",images:[],timeline:[{time:"2026-09-05 11:20",content:"客户提交投诉"},{time:"2026-09-05 14:00",content:"运营专员联系客户了解情况"},{time:"2026-09-05 15:30",content:"已通知师傅所属区域负责人约谈"}]},
+{code:"CP-20260904-004",customer:"王大爷",phone:"133****4567",type:"未按时上门",order:"WSF20260904180003",master:"张明",time:"2026-09-04 19:30",status:"处理中",content:"预约下午3点上门，师傅5点半才到，且未提前告知延误。老人在家等了2个多小时，非常不便。",images:[],timeline:[{time:"2026-09-04 19:30",content:"客户提交投诉"},{time:"2026-09-04 20:00",content:"运营联系师傅核实原因"}]},
+{code:"CP-20260903-005",customer:"孙小姐",phone:"135****2468",type:"配件问题",order:"WSF20260903110002",master:"王建国",time:"2026-09-03 14:10",status:"已完结",content:"更换的角阀不到一周就生锈滴水，明显是劣质配件。要求免费更换正品并赔偿损失。",images:["图片1","图片2","图片3"],timeline:[{time:"2026-09-03 14:10",content:"客户提交投诉"},{time:"2026-09-03 16:00",content:"核实配件批次，确认存在质量问题"},{time:"2026-09-04 10:00",content:"师傅上门免费更换品牌配件"},{time:"2026-09-05 09:00",content:"客户确认问题解决，投诉已完结"}]},
+{code:"CP-20260902-006",customer:"刘先生",phone:"137****1357",type:"其他",order:"WSF20260902150004",master:"李志强",time:"2026-09-02 10:05",status:"已完结",content:"维修后墙面有多处涂料滴落，师傅离开时未做清洁。希望平台加强服务规范培训。",images:["图片1"],timeline:[{time:"2026-09-02 10:05",content:"客户提交投诉"},{time:"2026-09-02 11:00",content:"联系师傅道歉并安排清洁"},{time:"2026-09-02 14:00",content:"清洁完成，客户满意"}]},
+{code:"CP-20260901-007",customer:"周女士",phone:"138****9876",type:"乱收费",order:"WSF20260901120006",master:"陈伟",time:"2026-09-01 20:45",status:"已关闭",content:"上门费收了50元，但平台上写的免上门费。感觉被套路。",images:[],timeline:[{time:"2026-09-01 20:45",content:"客户提交投诉"},{time:"2026-09-01 21:00",content:"核实客户位置在免费服务范围内"},{time:"2026-09-02 09:00",content:"退回上门费50元"},{time:"2026-09-02 10:00",content:"客户确认收款，投诉关闭"}]},
+{code:"CP-20260831-008",customer:"吴先生",phone:"132****3579",type:"态度问题",order:"WSF20260831100007",master:"张明",time:"2026-08-31 08:30",status:"处理中",content:"师傅在维修过程中一直在打电话，维修草草了事。对客户提出的检查请求置之不理。",images:[],timeline:[{time:"2026-08-31 08:30",content:"客户提交投诉"},{time:"2026-08-31 10:00",content:"联系师傅确认情况"},{time:"2026-08-31 14:00",content:"安排其他师傅二次上门检查"}]}
+];
+function showDetail(idx){
+const c=complaints[idx];
+let imagesHtml='';
+if(c.images.length){
+imagesHtml='<div class="detail-section"><h4>客户上传图片</h4><div class="image-grid">'+c.images.map(i=>`<div class="thumb">${i}</div>`).join('')+'</div></div>';
+}
+let timelineHtml='<div class="detail-section"><h4>处理记录</h4><div class="timeline">'+c.timeline.map(t=>`<div class="timeline-item"><div class="time">${t.time}</div><div class="content">${t.content}</div></div>`).join('')+'</div></div>';
+let statusTag=c.status==='待处理'?'<span class="tag red">待处理</span>':c.status==='处理中'?'<span class="tag orange">处理中</span>':c.status==='已完结'?'<span class="tag green">已完结</span>':'<span class="tag gray">已关闭</span>';
+let typeTag=c.type==='乱收费'?'<span class="tag red">乱收费</span>':c.type==='维修质量'?'<span class="tag orange">维修质量</span>':c.type==='态度问题'?'<span class="tag purple">态度问题</span>':c.type==='未按时上门'?'<span class="tag blue">未按时上门</span>':c.type==='配件问题'?'<span class="tag orange">配件问题</span>':'<span class="tag gray">其他</span>';
+
+const body=`<div class="detail-grid">
+<div class="detail-item"><div class="label">投诉编号</div><div class="value">${c.code}</div></div>
+<div class="detail-item"><div class="label">提交时间</div><div class="value">${c.time}</div></div>
+<div class="detail-item"><div class="label">客户</div><div class="value">${c.customer} / ${c.phone}</div></div>
+<div class="detail-item"><div class="label">关联订单</div><div class="value">${c.order}</div></div>
+<div class="detail-item"><div class="label">投诉类型</div><div class="value">${typeTag}</div></div>
+<div class="detail-item"><div class="label">状态</div><div class="value">${statusTag}</div></div>
+</div>
+<div class="detail-section"><h4>投诉内容</h4><p>${c.content}</p></div>
+${imagesHtml}
+${timelineHtml}`;
+
+let footer='<button class="btn secondary" onclick="closeModal()">关闭</button>';
+if(c.status==='待处理') footer+='<button class="btn primary" onclick="handleComplaint('+idx+')">处理</button>';
+if(c.status==='处理中') footer+='<button class="btn danger" onclick="closeComplaint('+idx+')">关闭投诉</button>';
+
+document.getElementById('modalTitle').textContent='投诉详情 - '+c.code;
+document.getElementById('modalBody').innerHTML=body;
+document.getElementById('modalFooter').innerHTML=footer;
+document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show');}
+function handleComplaint(idx){const c=complaints[idx];console.log('处理投诉: ' + c.code);}
+function closeComplaint(idx){const c=complaints[idx];if(confirm('确认关闭投诉 '+c.code+' 吗？')){complaints[idx].status='已关闭';console.log('投诉已关闭');location.reload();}}
+</script>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg){
+  var t=document.getElementById('toast');
+  if(!t){return;}
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3000);
+}
+</script>
+</body>
+</html>

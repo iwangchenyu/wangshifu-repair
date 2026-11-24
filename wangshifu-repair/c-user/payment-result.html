@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="在线支付维修费用，支持微信支付、支付宝等多种方式。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/c-user/payment-result.html">
+<meta property="og:title" content="支付结果 - 王师傅维修">
+<meta property="og:description" content="在线支付维修费用，支持微信支付、支付宝等多种方式。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/c-user/payment-result.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="支付结果 - 王师傅维修">
+<meta name="twitter:description" content="在线支付维修费用，支持微信支付、支付宝等多种方式。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<title>支付结果 - 王师傅维修</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f5f6fa;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#eee;--radius:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecef;color:var(--text);font-size:14px}
+.phone{max-width:375px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.status-icon{font-size:64px;margin-bottom:16px}
+.status-title{font-size:20px;font-weight:700;margin-bottom:8px}
+.status-desc{font-size:14px;color:var(--text-2);text-align:center;line-height:1.6;margin-bottom:24px;max-width:300px}
+.amount-card{background:var(--card);border-radius:var(--radius);padding:20px;width:100%;max-width:320px;margin-bottom:20px}
+.amount-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px}
+.amount-row .label{color:var(--text-3)}
+.amount-row .value{color:var(--text);font-weight:500}
+.amount-row.total{padding-top:12px;border-top:1px solid var(--border);margin-top:8px}
+.amount-row.total .value{font-size:18px;font-weight:700;color:var(--primary)}
+.btn-group{display:flex;gap:12px;width:100%;max-width:320px}
+.btn{flex:1;padding:13px 0;border-radius:22px;font-size:15px;font-weight:600;cursor:pointer;border:none;text-align:center}
+.btn.primary{background:linear-gradient(135deg,var(--primary),#4096ff);color:#fff}
+.btn.outline{background:#fff;border:1px solid var(--border);color:var(--text-2)}
+.receipt-tip{font-size:12px;color:var(--text-3);margin-top:16px;text-align:center}
+
+
+/* ========== PC Responsive Adaptation ========== */
+@media (min-width:768px){
+  .phone{max-width:900px;box-shadow:0 0 60px rgba(0,0,0,.1)}
+  body{font-size:15px}
+  .bottom-nav,.top-bar{max-width:900px}
+  .nav-item{padding:8px 0 10px}
+  .nav-item .icon{font-size:24px}
+  .nav-item .label{font-size:11px}
+  .content{padding:16px 24px;display:flex;flex-direction:column;gap:14px}
+  .card{padding:18px;margin-bottom:0}
+  .card-title{font-size:16px}
+  .info-row{padding:8px 0;font-size:14px}
+  .btn,.btn-sm{font-size:14px}
+  /* Detail specific: wider cards */
+  .status-banner,.warranty-hero,.pay-amount-card{padding:32px 24px}
+  .amount{font-size:40px}
+  .price-detail{font-size:15px}
+  .price-line.total{font-size:18px}
+  .photo-compare,.photo-box{gap:14px}
+  .photo-box .ph{font-size:48px}
+  .timeline{padding-left:20px}
+  .timeline-item{padding-bottom:18px}
+  .check-item{padding:12px 0}
+  .master-info-row{gap:16px}
+  .master-avatar{width:60px;height:60px;font-size:28px}
+  .bottom-bar{max-width:900px;padding:14px 24px}
+  .bottom-bar .btn{padding:14px 32px;font-size:15px}
+  .action-btns{flex-direction:row;gap:12px}
+  .action-btns .btn{flex:1}
+}
+@media (min-width:1200px){
+  .phone{max-width:1000px}
+  .bottom-nav,.top-bar{max-width:1000px}
+  body{font-size:16px}
+  .content{padding:20px 32px;gap:16px}
+  .card{padding:20px}
+  .status-banner,.warranty-hero,.pay-amount-card{padding:36px 28px}
+  .amount{font-size:44px}
+}
+</style>
+</head>
+<body>
+<div class="phone" id="resultPage">
+<!-- 支付成功状态 -->
+<div id="successState">
+<div class="status-icon">&#9989;</div>
+<div class="status-title" style="color:var(--success)">支付成功</div>
+<div class="status-desc">订单已支付完成，电子保修凭证已自动生成</div>
+<div class="amount-card">
+<div class="amount-row"><span class="label">订单编号</span><span class="value">WSF20260905143001</span></div>
+<div class="amount-row"><span class="label">支付金额</span><span class="value" style="color:var(--success);font-weight:700">&#165;69.00</span></div>
+<div class="amount-row"><span class="label">支付方式</span><span class="value">微信支付</span></div>
+<div class="amount-row"><span class="label">支付时间</span><span class="value">2026-09-05 16:32</span></div>
+<div class="amount-row total"><span class="label">实付合计</span><span class="value">&#165;69.00</span></div>
+</div>
+<div class="btn-group">
+<button class="btn outline" onclick="location.href='orders.html'">查看订单</button>
+<button class="btn primary" onclick="location.href='warranty.html'">查看保修卡</button>
+</div>
+<div class="receipt-tip">电子发票已发送至您的邮箱<br>如需帮助请联系客服 400-XXX-XXXX</div>
+</div>
+
+<!-- 支付失败状态（默认隐藏） -->
+<div id="failState" style="display:none">
+<div class="status-icon">&#10060;</div>
+<div class="status-title" style="color:var(--danger)">支付失败</div>
+<div class="status-desc" id="failReason">支付过程中出现问题，订单尚未完成支付</div>
+<div class="amount-card">
+<div class="amount-row"><span class="label">待付金额</span><span class="value" style="color:var(--danger);font-weight:700">&#165;59.00</span></div>
+<div class="amount-row"><span class="label">失败原因</span><span class="value" id="failDetail">余额不足</span></div>
+<div class="amount-row"><span class="label">订单编号</span><span class="value">WSF20260828140001</span></div>
+</div>
+<div class="btn-group">
+<button class="btn outline" onclick="location.href='orders.html'">返回订单</button>
+<button class="btn primary" onclick="location.href='payment.html'">重新支付</button>
+</div>
+<div class="receipt-tip">订单已保留15分钟，超时将自动取消<br>如有疑问请联系客服</div>
+</div>
+</div>
+
+<script>
+// 根据URL参数切换状态
+try{
+var params=new URLSearchParams(location.search);
+var state=params.get('state')||'success';
+var reason=params.get('reason')||'余额不足';
+if(state==='fail'){
+document.getElementById('successState').style.display='none';
+document.getElementById('failState').style.display='block';
+document.getElementById('failDetail').textContent=reason;
+if(reason==='网络异常'){
+document.getElementById('failReason').textContent='网络连接不稳定，支付请求未成功发送';
+}
+}
+}catch(e){}
+</script>
+</body>
+</html>

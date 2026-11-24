@@ -1,0 +1,92 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="profile-header">
+    <view class="user-info flex">
+      <image class="user-avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="user-meta">
+        <text class="user-name text-bold text-lg">{{userInfo.nickname || '未登录'}}</text>
+        <text class="user-phone text-sm text-secondary">{{userInfo.phone || ''}}</text>
+      </view>
+      <text class="edit-profile" bindtap="editProfile">编辑 ></text>
+    </view>
+    
+    <!-- 用户数据 -->
+    <view class="user-stats flex">
+      <view class="stat-item">
+        <text class="stat-num text-bold">{{userInfo.total_orders || 0}}</text>
+        <text class="stat-label text-sm text-secondary">累计订单</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-bold">{{userInfo.total_spent || 0}}</text>
+        <text class="stat-label text-sm text-secondary">累计消费</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-bold">{{userInfo.credit_score || 100}}</text>
+        <text class="stat-label text-sm text-secondary">信用分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu-card">
+    <view class="menu-item flex-between" bindtap="navigateToOrders">
+      <view class="flex">
+        <image class="menu-icon" src="/images/icon-orders.png" mode="aspectFit" />
+        <text>我的订单</text>
+      </view>
+      <text class="text-muted">></text>
+    </view>
+    <view class="menu-item flex-between" bindtap="navigateToAddresses">
+      <view class="flex">
+        <image class="menu-icon" src="/images/icon-address.png" mode="aspectFit" />
+        <text>地址管理</text>
+      </view>
+      <text class="text-muted">></text>
+    </view>
+    <view class="menu-item flex-between" bindtap="navigateToCoupons">
+      <view class="flex">
+        <image class="menu-icon" src="/images/icon-coupon.png" mode="aspectFit" />
+        <text>优惠券</text>
+      </view>
+      <text class="text-muted">></text>
+    </view>
+    <view class="menu-item flex-between" bindtap="navigateToWarranty">
+      <view class="flex">
+        <image class="menu-icon" src="/images/icon-warranty.png" mode="aspectFit" />
+        <text>保修记录</text>
+      </view>
+      <text class="text-muted">></text>
+    </view>
+  </view>
+
+  <!-- 其他 -->
+  <view class="card menu-card">
+    <view class="menu-item flex-between" bindtap="contactService">
+      <view class="flex">
+        <image class="menu-icon" src="/images/icon-service.png" mode="aspectFit" />
+        <text>联系客服</text>
+      </view>
+      <text class="text-muted">></text>
+    </view>
+    <view class="menu-item flex-between" bindtap="showAbout">
+      <view class="flex">
+        <image class="menu-icon" src="/images/icon-about.png" mode="aspectFit" />
+        <text>关于我们</text>
+      </view>
+      <text class="text-muted">></text>
+    </view>
+  </view>
+
+  <!-- 切换师傅端 -->
+  <view class="card switch-role" bindtap="switchToMaster">
+    <view class="flex-center">
+      <text class="text-primary text-sm">我是师傅，去工作台 ></text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="logout">
+    <text class="text-danger">退出登录</text>
+  </view>
+</view>

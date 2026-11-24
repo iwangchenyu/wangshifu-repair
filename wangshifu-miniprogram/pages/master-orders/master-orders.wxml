@@ -1,0 +1,48 @@
+<!--pages/master-orders/master-orders.wxml-->
+<view class="container">
+  <!-- 状态筛选 -->
+  <view class="status-tabs flex">
+    <view class="tab-item {{status === 'all' ? 'active' : ''}}" bindtap="switchTab" data-status="all">全部</view>
+    <view class="tab-item {{status === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-status="pending">待接单</view>
+    <view class="tab-item {{status === 'processing' ? 'active' : ''}}" bindtap="switchTab" data-status="processing">进行中</view>
+    <view class="tab-item {{status === 'completed' ? 'active' : ''}}" bindtap="switchTab" data-status="completed">已完成</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card card" wx:for="{{orders}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="order-header flex-between">
+        <text class="order-no text-sm text-muted">{{item.order_no}}</text>
+        <text class="status-badge {{item.status >= 80 ? 'success' : item.status >= 60 ? 'primary' : 'warning'}}">{{item.status_text}}</text>
+      </view>
+      
+      <view class="order-body">
+        <text class="service-name text-bold">{{item.service_name}}</text>
+        <view class="order-info mt-8">
+          <text class="text-sm text-secondary">{{item.appointment_date}} {{item.appointment_time}}</text>
+        </view>
+        <view class="order-address mt-8">
+          <text class="text-sm text-secondary">{{item.address}}</text>
+        </view>
+      </view>
+
+      <view class="order-footer flex-between">
+        <text class="order-amount text-bold">¥{{item.total_amount}}</text>
+        <view class="order-actions" wx:if="{{item.status === 10}}">
+          <view class="btn btn-sm btn-primary" catchtap="acceptOrder" data-id="{{item.id}}">接单</view>
+          <view class="btn btn-sm btn-outline" catchtap="rejectOrder" data-id="{{item.id}}">拒绝</view>
+        </view>
+        <view class="order-actions" wx:if="{{item.status === 30}}">
+          <view class="btn btn-sm btn-primary" catchtap="submitQuote" data-id="{{item.id}}">去报价</view>
+        </view>
+        <view class="order-actions" wx:if="{{item.status === 60}}">
+          <view class="btn btn-sm btn-primary" catchtap="completeOrder" data-id="{{item.id}}">完工</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{orders.length === 0 && !loading}}">
+    <text class="text-muted">暂无订单</text>
+  </view>
+</view>

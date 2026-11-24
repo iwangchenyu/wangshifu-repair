@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="keywords" content="西安维修,上门维修,家庭维修,水电维修,管道疏通,卫浴维修,门窗维修,墙面翻新,王师傅维修,旧房翻新">
+<link rel="canonical" href="https://wangshifu.com/admin/dashboard.html">
+<meta property="og:title" content="数据看板 - 王师傅维修管理后台">
+<meta property="og:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wangshifu.com/admin/dashboard.html">
+<meta property="og:site_name" content="王师傅维修 - 西安上门维修平台">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数据看板 - 王师傅维修管理后台">
+<meta name="twitter:description" content="王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。">
+<meta name="geo.region" content="CN-SX">
+<meta name="geo.placename" content="西安">
+<meta name="ICBM" content="34.3416,108.9398">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "王师傅维修",
+  "description": "王师傅维修平台管理后台，实时数据看板、订单管理、师傅管理、用户管理、财务管理。",
+  "url": "https://wangshifu.com/admin/dashboard.html",
+  "telephone": "+86-29-8888-XXXX",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "西安",
+    "addressRegion": "陕西",
+    "addressCountry": "CN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "34.3416",
+    "longitude": "108.9398"
+  },
+  "areaServed": "西安市（雁塔区、碑林区、未央区、莲湖区、新城区等）",
+  "priceRange": "¥30起",
+  "openingHours": "Mo-Su 08:00-22:00"
+}
+</script>
+<title>数据看板 - 王师傅维修管理后台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1677ff;--accent:#ff8c00;--success:#00b578;--danger:#ff4d4f;--warning:#ff9500;--bg:#f0f2f5;--card:#fff;--text:#1a1a1a;--text-2:#666;--text-3:#999;--border:#e8e8e8;--sidebar:#001529;--sidebar-active:#1677ff}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--sidebar);color:rgba(255,255,255,.65);position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+.sidebar .logo{padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar .logo h1{color:#fff;font-size:18px;font-weight:700}
+.sidebar .logo p{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+.nav-group{padding:8px 0}
+.nav-group .group-title{padding:8px 20px;font-size:11px;color:rgba(255,255,255,.35);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;font-size:14px;transition:all .2s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--sidebar-active);color:#fff}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+.main{flex:1;margin-left:220px;padding:20px}
+.topbar{background:#fff;border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.topbar .breadcrumb{font-size:16px;font-weight:600}
+.topbar .breadcrumb span{color:var(--text-3);font-weight:400;font-size:13px;margin-left:8px}
+.topbar .actions{display:flex;align-items:center;gap:12px}
+.topbar .actions .date-range{background:#f5f5f5;border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:13px;color:var(--text-2);cursor:pointer}
+.topbar .actions .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.stat-card .s-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.stat-card .s-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.stat-card .s-trend{font-size:12px;padding:2px 8px;border-radius:4px}
+.stat-card .s-trend.up{background:#f6ffed;color:var(--success)}
+.stat-card .s-trend.down{background:#fff1f0;color:var(--danger)}
+.stat-card .s-value{font-size:28px;font-weight:700;margin-bottom:4px}
+.stat-card .s-label{font-size:13px;color:var(--text-3)}
+.chart-row{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px}
+.chart-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.chart-card .c-title{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.chart-card .c-title .tabs{display:flex;gap:4px}
+.chart-card .c-title .tab{font-size:12px;padding:4px 12px;border-radius:4px;cursor:pointer;color:var(--text-3)}
+.chart-card .c-title .tab.active{background:var(--primary);color:#fff}
+.line-chart{height:240px;position:relative;padding:10px 0}
+.line-chart .grid-lines{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
+.line-chart .grid-line{height:1px;background:var(--border)}
+.line-chart .area{position:absolute;bottom:30px;left:0;right:0;height:180px}
+.line-chart svg{width:100%;height:100%}
+.line-chart .x-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);padding:0 4px}
+.pie-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pie-card .p-title{font-size:15px;font-weight:600;margin-bottom:16px}
+.pie-container{display:flex;align-items:center;gap:16px}
+.pie-chart{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--primary) 0% 35%,var(--accent) 35% 60%,var(--success) 60% 80%,var(--warning) 80% 95%,#ccc 95% 100%);flex-shrink:0;position:relative}
+.pie-chart::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:#fff}
+.pie-chart .p-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:18px;font-weight:700;z-index:1;text-align:center}
+.pie-chart .p-center small{font-size:11px;font-weight:400;color:var(--text-3);display:block}
+.pie-legend{flex:1;display:flex;flex-direction:column;gap:8px}
+.pie-legend .l-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.pie-legend .l-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.pie-legend .l-val{margin-left:auto;font-weight:600}
+.table-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.table-card .t-title{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.table-card .t-title .more{font-size:13px;color:var(--primary);cursor:pointer}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:10px 12px;font-size:12px;color:var(--text-3);font-weight:500;border-bottom:1px solid var(--border);background:#fafafa}
+.data-table td{padding:10px 12px;font-size:13px;border-bottom:1px solid var(--border)}
+.data-table tr:hover td{background:#fafafa}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px}
+.tag.blue{background:#e6f4ff;color:var(--primary)}
+.tag.green{background:#f6ffed;color:var(--success)}
+.tag.orange{background:#fff7e6;color:#d48806}
+.tag.red{background:#fff1f0;color:var(--danger)}
+.tag.gray{background:#f5f5f5;color:var(--text-3)}
+.bar-chart{height:200px;display:flex;align-items:flex-end;gap:8px;padding:10px 0}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bar-col .bar{width:60%;border-radius:4px 4px 0 0;min-height:8px}
+.bar-col .bar.blue{background:linear-gradient(180deg,#4096ff,#1677ff)}
+.bar-col .bar.orange{background:linear-gradient(180deg,#ff8c00,#ff6b35)}
+.bar-col .val{font-size:11px;color:var(--text-2);margin-bottom:2px}
+.bar-col .label{font-size:11px;color:var(--text-3);margin-top:4px}
+a{text-decoration:none;color:inherit}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo"><h1>🔧 王师傅维修</h1><p>管理后台</p></div>
+<div class="nav-group">
+<div class="group-title">核心管理</div>
+<div class="nav-item active" onclick="location.href='dashboard.html'"><span class="icon">📊</span>数据看板</div>
+<div class="nav-item" onclick="location.href='orders.html'"><span class="icon">📋</span>订单管理</div>
+<div class="nav-item" onclick="location.href='masters.html'"><span class="icon">👷</span>师傅管理</div>
+<div class="nav-item" onclick="location.href='users.html'"><span class="icon">👤</span>用户管理</div>
+<div class="nav-item" onclick="location.href='parts.html'"><span class="icon">📦</span>配件管理</div>
+<div class="nav-item" onclick="location.href='quote-monitor.html'"><span class="icon">💰</span>报价监控</div>
+<div class="nav-item" onclick="location.href='warranty.html'"><span class="icon">🛡️</span>保修管理</div>
+<div class="nav-item" onclick="location.href='complaints.html'"><span class="icon">🚨</span>投诉管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">运营</div>
+<div class="nav-item" onclick="location.href='finance.html'"><span class="icon">💰</span>财务管理</div>
+<div class="nav-item" onclick="location.href='marketing.html'"><span class="icon">🎁</span>营销管理</div>
+<div class="nav-item" onclick="location.href='content.html'"><span class="icon">📝</span>内容管理</div>
+<div class="nav-item" onclick="location.href='master-location.html'"><span class="icon">📍</span>位置管理</div>
+</div>
+<div class="nav-group">
+<div class="group-title">系统</div>
+<div class="nav-item" onclick="location.href='settings.html'"><span class="icon">⚙️</span>平台设置</div>
+<div class="nav-item" onclick="location.href='roles.html'"><span class="icon">🔐</span>权限管理</div>
+<div class="nav-item" onclick="location.href='logs.html'"><span class="icon">📋</span>操作日志</div>
+<div class="nav-item" onclick="location.href='export.html'"><span class="icon">📤</span>数据导出</div>
+</div>
+</div>
+<div class="main">
+<div class="topbar">
+<div class="breadcrumb">数据看板 <span>2026年9月5日 实时数据</span></div>
+<div class="actions">
+<span class="date-range">📅 2026/09/01 - 2026/09/05 ▾</span>
+<span class="avatar">管</span>
+</div>
+</div>
+<div class="stat-row">
+<div class="stat-card">
+<div class="s-top">
+<div class="s-icon" style="background:#e6f4ff">📋</div>
+<span class="s-trend up">↑12.5%</span>
+</div>
+<div class="s-value">1,286</div>
+<div class="s-label">本月订单总数</div>
+</div>
+<div class="stat-card">
+<div class="s-top">
+<div class="s-icon" style="background:#fff7e6">💰</div>
+<span class="s-trend up">↑8.3%</span>
+</div>
+<div class="s-value">¥186,420</div>
+<div class="s-label">本月交易额</div>
+</div>
+<div class="stat-card">
+<div class="s-top">
+<div class="s-icon" style="background:#f6ffed">✅</div>
+<span class="s-trend up">↑5.2%</span>
+</div>
+<div class="s-value">91.0%</div>
+<div class="s-label">报价接受率</div>
+</div>
+<div class="stat-card">
+<div class="s-top">
+<div class="s-icon" style="background:#fff1f0">🛡️</div>
+<span class="s-trend up">↑3.1%</span>
+</div>
+<div class="s-value">186</div>
+<div class="s-label">有效保修数</div>
+</div>
+<div class="stat-card">
+<div class="s-top">
+<div class="s-icon" style="background:#f9f0ff">📦</div>
+<span class="s-trend down">↓2.1%</span>
+</div>
+<div class="s-value">8</div>
+<div class="s-label">缺货配件数</div>
+</div>
+</div>
+<div class="chart-row">
+<div class="chart-card">
+<div class="c-title">
+<span>📈 订单与交易趋势</span>
+<div class="tabs"><span class="tab active">近7天</span><span class="tab">近30天</span><span class="tab">近90天</span></div>
+</div>
+<div class="line-chart">
+<div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+<div class="area">
+<svg viewBox="0 0 700 180" preserveAspectRatio="none">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1677ff" stop-opacity=".2"/><stop offset="100%" stop-color="#1677ff" stop-opacity="0"/></linearGradient></defs>
+<path d="M0,120 L100,90 L200,110 L300,60 L400,80 L500,40 L600,55 L700,30 L700,180 L0,180 Z" fill="url(#g1)"/>
+<polyline points="0,120 100,90 200,110 300,60 400,80 500,40 600,55 700,30" fill="none" stroke="#1677ff" stroke-width="2"/>
+<polyline points="0,140 100,130 200,135 300,110 400,120 500,90 600,100 700,80" fill="none" stroke="#ff8c00" stroke-width="2" stroke-dasharray="4,2"/>
+</svg>
+</div>
+<div class="x-labels"><span>08/30</span><span>08/31</span><span>09/01</span><span>09/02</span><span>09/03</span><span>09/04</span><span>09/05</span></div>
+</div>
+<div style="display:flex;gap:16px;margin-top:8px;font-size:12px">
+<span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:2px;background:#1677ff"></span>订单数</span>
+<span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:2px;background:#ff8c00;border-top:1px dashed"></span>交易额(¥百)</span>
+</div>
+</div>
+<div class="pie-card">
+<div class="p-title">🥧 服务类型分布</div>
+<div class="pie-container">
+<div class="pie-chart"><div class="p-center">1,286<small>总订单</small></div></div>
+<div class="pie-legend">
+<div class="l-row"><span class="l-dot" style="background:var(--primary)"></span>水电维修<span class="l-val">450</span></div>
+<div class="l-row"><span class="l-dot" style="background:var(--accent)"></span>门窗家具<span class="l-val">322</span></div>
+<div class="l-row"><span class="l-dot" style="background:var(--success)"></span>墙面翻新<span class="l-val">258</span></div>
+<div class="l-row"><span class="l-dot" style="background:var(--warning)"></span>卫浴洁具<span class="l-val">193</span></div>
+<div class="l-row"><span class="l-dot" style="background:#ccc"></span>其他<span class="l-val">63</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="chart-row" style="grid-template-columns:1fr 1fr">
+<div class="chart-card">
+<div class="c-title"><span>📊 各区订单分布</span></div>
+<div class="bar-chart">
+<div class="bar-col"><span class="val">386</span><div class="bar blue" style="height:80%"></div><span class="label">雁塔区</span></div>
+<div class="bar-col"><span class="val">295</span><div class="bar blue" style="height:61%"></div><span class="label">碑林区</span></div>
+<div class="bar-col"><span class="val">248</span><div class="bar blue" style="height:51%"></div><span class="label">未央区</span></div>
+<div class="bar-col"><span class="val">186</span><div class="bar blue" style="height:38%"></div><span class="label">莲湖区</span></div>
+<div class="bar-col"><span class="val">120</span><div class="bar blue" style="height:25%"></div><span class="label">新城区</span></div>
+<div class="bar-col"><span class="val">51</span><div class="bar blue" style="height:11%"></div><span class="label">灞桥区</span></div>
+</div>
+</div>
+<div class="chart-card">
+<div class="c-title"><span>⏰ 时段订单分布</span></div>
+<div class="bar-chart">
+<div class="bar-col"><span class="val">85</span><div class="bar orange" style="height:18%"></div><span class="label">8-10</span></div>
+<div class="bar-col"><span class="val">220</span><div class="bar orange" style="height:46%"></div><span class="label">10-12</span></div>
+<div class="bar-col"><span class="val">310</span><div class="bar orange" style="height:65%"></div><span class="label">14-16</span></div>
+<div class="bar-col"><span class="val">280</span><div class="bar orange" style="height:58%"></div><span class="label">16-18</span></div>
+<div class="bar-col"><span class="val">195</span><div class="bar orange" style="height:41%"></div><span class="label">18-20</span></div>
+<div class="bar-col"><span class="val">96</span><div class="bar orange" style="height:20%"></div><span class="label">20-22</span></div>
+</div>
+</div>
+</div>
+<div class="table-card">
+<div class="t-title"><span>📋 最新订单</span><span class="more" onclick="location.href='orders.html'">查看全部 ›</span></div>
+<table class="data-table">
+<thead><tr><th>订单号</th><th>服务项目</th><th>客户</th><th>师傅</th><th>金额</th><th>状态</th><th>时间</th></tr></thead>
+<tbody>
+<tr><td>WSF20260905143001</td><td>水管漏水维修</td><td>王先生</td><td>王建国</td><td>¥129.00</td><td><span class="tag blue">进行中</span></td><td>14:30</td></tr>
+<tr><td>WSF20260904102001</td><td>家庭电路维修</td><td>李先生</td><td>李志强</td><td>¥69.00</td><td><span class="tag blue">施工中</span></td><td>10:20</td></tr>
+<tr><td>WSF20260903160001</td><td>门窗维修调整</td><td>赵女士</td><td>张明</td><td>¥79.00</td><td><span class="tag orange">待评价</span></td><td>16:00</td></tr>
+<tr><td>WSF20260828140001</td><td>水龙头更换</td><td>王先生</td><td>王建国</td><td>¥59.00</td><td><span class="tag green">已完成</span></td><td>08/28</td></tr>
+<tr><td>WSF20260820100001</td><td>墙面修补刷漆</td><td>孙先生</td><td>李志强</td><td>¥129.00</td><td><span class="tag green">已完成</span></td><td>08/20</td></tr>
+<tr><td>WSF20260818150001</td><td>马桶维修安装</td><td>周女士</td><td>王建国</td><td>¥99.00</td><td><span class="tag green">已完成</span></td><td>08/18</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>
